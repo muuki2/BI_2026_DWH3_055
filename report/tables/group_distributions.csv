@@ -1,0 +1,17 @@
+grouping,group,n,share_of_rows,median_shares,mean_shares,pct_popular_ge_1400
+channel,Lifestyle,2099,0.0529,1700.0,3682.1,0.6112
+channel,Entertainment,7057,0.178,1200.0,2970.5,0.4112
+channel,Business,6258,0.1579,1400.0,3063.0,0.5292
+channel,Social Media,2323,0.0586,2100.0,3629.4,0.7576
+channel,Tech,7346,0.1853,1700.0,3072.3,0.6412
+channel,World,8427,0.2126,1100.0,2287.7,0.3855
+channel,Other/none,6134,0.1547,1900.0,5945.2,0.642
+weekday,Mon,6661,0.168,1400.0,3647.0,0.5091
+weekday,Tue,7390,0.1864,1300.0,3202.5,0.494
+weekday,Wed,7435,0.1875,1300.0,3303.4,0.487
+weekday,Thu,7267,0.1833,1400.0,3178.6,0.5049
+weekday,Fri,5701,0.1438,1500.0,3285.2,0.546
+weekday,Sat,2453,0.0619,2000.0,4078.2,0.7452
+weekday,Sun,2737,0.069,1900.0,3746.7,0.6872
+weekend,Weekend,5190,0.1309,1900.0,3903.4,0.7146
+weekend,Weekday,34454,0.8691,1400.0,3318.9,0.5063

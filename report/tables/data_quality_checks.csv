@@ -1,0 +1,10 @@
+check,n_rows,note
+duplicate URLs,0,rows sharing a URL (0 = each article once)
+duplicate feature rows,0,identical rows ignoring the URL
+missing values,0,dataset is fully populated
+impossible token rates,1,"n_unique_tokens/n_non_stop_words are rates but exceed 1 (known corrupt row, max n_unique_tokens = 701)"
+zero-content articles,1181,n_tokens_content = 0 (3.0%); text features of these rows are all 0
+articles without channel,6134,"all six data_channel_is_* are 0 (15.5%); channel is incomplete, not binary-clean"
+negative keyword shares,22980,"kw_*_min/kw_min_avg contain -1 used as a missing-value sentinel, not a real share count"
+extreme target outliers,397,"shares above the 99th percentile (31657); max = 843,300"
+timedelta censoring,1187,articles crawled <30 days after publication had less time to accumulate shares
