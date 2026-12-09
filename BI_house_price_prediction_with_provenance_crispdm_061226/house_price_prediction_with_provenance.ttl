@@ -1,0 +1,209 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix beamr: <http://w3id.org/beam/risk#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr999/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:bi2025_project a beam:Project ;
+    rdfs:label "House Price Prediction with Provenance"@en ;
+    beam:hasBusinessObjective res:increaseCustomerSatisfaction ;
+    beam:hasStakeholder res:student_a,
+        res:student_b ;
+    beam:hasSystem res:bi2025_pipeline ;
+    bi:groupNumber "999" ;
+    bi:hasStudent res:student_a,
+        res:student_b .
+
+res:accuracyOf85OrHigherInPricePrediction a beam:SuccessCriteria ;
+    rdfs:label "Accuracy of 85% or higher in price prediction"@en ;
+    beam:evaluationMetric res:pricePredictionAccuracy ;
+    rdfs:comment "On the held-out test data"@en .
+
+res:bi2025_pipeline a beam:System ;
+    rdfs:label "Diagram"@en ;
+    beam:hasData res:featureData,
+        res:houseSalesCSV,
+        res:predictionResults,
+        res:processedData,
+        res:rawData,
+        res:testData ;
+    beam:hasModel res:pricePredictionModel ;
+    beam:hasProcess res:dataIngestion,
+        res:dataProcessing,
+        res:dataVisualization,
+        res:featureEngineering,
+        res:modelEvaluation,
+        res:modelTraining ;
+    beam:hasTechnicalObjective res:predictHousePrice ;
+    beam:hasTechnicalRisk res:dataQualityIssues ;
+    beam:profileMetric beam:distinctValues,
+        beam:maximum,
+        beam:mean,
+        beam:median,
+        beam:minimum,
+        beam:missingValues,
+        beam:rowCount,
+        beam:standardDeviation .
+
+res:customerSatisfactionScore a beam:EvaluationMetric ;
+    rdfs:label "Customer Satisfaction Score"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:minInclusive 90.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Share of satisfied customers"@en .
+
+res:customerSatisfactionScoreOf90OrHigher a beam:SuccessCriteria ;
+    rdfs:label "Customer satisfaction score of 90% or higher"@en ;
+    beam:evaluationMetric res:customerSatisfactionScore ;
+    rdfs:comment "Measured in the yearly survey"@en .
+
+res:dataQualityIssues a beamr:Risk ;
+    rdfs:label "Data quality issues"@en ;
+    beam:impact "High" ;
+    beam:likelihood "Medium" ;
+    beam:successCriteria res:dataQualityScoreOf70OrHigher ;
+    rdfs:comment "Missing or wrong sale prices"@en .
+
+res:dataQualityScore a beam:EvaluationMetric ;
+    rdfs:label "Data Quality Score"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:minInclusive 70.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Share of complete rows"@en .
+
+res:dataQualityScoreOf70OrHigher a beam:SuccessCriteria ;
+    rdfs:label "Data Quality Score of 70% or higher"@en ;
+    beam:evaluationMetric res:dataQualityScore ;
+    rdfs:comment "Enough complete rows to trust the training data"@en .
+
+res:fastEnoughForTheWebsite a beam:SuccessCriteria ;
+    rdfs:label "Fast enough for the website"@en ;
+    beam:evaluationMetric res:predictionTimePerHouse ;
+    rdfs:comment "A price must appear while the visitor waits"@en .
+
+res:notBiasedUpOrDown a beam:SuccessCriteria ;
+    rdfs:label "Not biased up or down"@en ;
+    beam:evaluationMetric res:shareOfOverPredictions ;
+    rdfs:comment "The model must not systematically over- or under-price"@en .
+
+res:predictHousePrice a beam:TechnicalObjective ;
+    rdfs:label "Predict house price"@en ;
+    beam:contributesTo res:increaseCustomerSatisfaction ;
+    beam:successCriteria res:accuracyOf85OrHigherInPricePrediction,
+        res:fastEnoughForTheWebsite,
+        res:notBiasedUpOrDown ;
+    rdfs:comment "Regression on sale records"@en .
+
+res:predictionTimePerHouse a beam:EvaluationMetric ;
+    rdfs:label "Prediction Time per House"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:maxExclusive 5.0 ;
+            qudt:unit unit:MilliSEC ] ;
+    rdfs:comment "Average time to price one house"@en .
+
+res:pricePredictionAccuracy a beam:EvaluationMetric ;
+    rdfs:label "Price Prediction Accuracy"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:minInclusive 85.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Share of predictions within 10%"@en .
+
+res:shareOfOverPredictions a beam:EvaluationMetric ;
+    rdfs:label "Share of Over-predictions"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:maxExclusive 60.0 ;
+            qudt:minExclusive 40.0 ;
+            qudt:unit unit:PERCENT ] ;
+    rdfs:comment "Share of test houses priced above their sale price"@en .
+
+res:dataVisualization a beam:Process ;
+    rdfs:label "Data Visualization"@en ;
+    beam:use res:predictionResults .
+
+res:houseSalesCSV a beam:Data,
+        sc:Dataset ;
+    rdfs:label "House Sales CSV"@en ;
+    beam:usedBy res:dataIngestion ;
+    sc:description "Home sale records for King County, Washington, May 2014 to May 2015."@en ;
+    sc:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    sc:name "kc_house_data"@en ;
+    sc:url <https://www.kaggle.com/datasets/harlfoxem/housesalesprediction> .
+
+res:increaseCustomerSatisfaction a beam:BusinessObjective ;
+    rdfs:label "Increase customer satisfaction"@en ;
+    beam:successCriteria res:customerSatisfactionScoreOf90OrHigher ;
+    rdfs:comment "Customers trust our price estimates"@en .
+
+res:student_a a beam:Stakeholder,
+        bi:Student ;
+    rdfs:label "Student A"@en ;
+    bi:studentId "12345678" ;
+    bi:studentRole bi:StudentA .
+
+res:student_b a beam:Stakeholder,
+        bi:Student ;
+    rdfs:label "Student B"@en ;
+    bi:studentId "87654321" ;
+    bi:studentRole bi:StudentB .
+
+res:dataIngestion a beam:Process ;
+    rdfs:label "Data Ingestion"@en ;
+    beam:produce res:rawData ;
+    beam:use res:houseSalesCSV .
+
+res:featureData a beam:Data ;
+    rdfs:label "Feature Data"@en ;
+    beam:producedBy res:featureEngineering ;
+    beam:usedBy res:modelTraining .
+
+res:featureEngineering a beam:Engineer ;
+    rdfs:label "Feature Engineering"@en ;
+    beam:produce res:featureData ;
+    beam:use res:processedData .
+
+res:modelTraining a beam:Train ;
+    rdfs:label "Model Training"@en ;
+    beam:produce res:pricePredictionModel ;
+    beam:use res:featureData .
+
+res:predictionResults a beam:Data ;
+    rdfs:label "Prediction Results"@en ;
+    beam:producedBy res:modelEvaluation ;
+    beam:usedBy res:dataVisualization .
+
+res:pricePredictionModel a beam:Model ;
+    rdfs:label "Price Prediction Model"@en ;
+    beam:producedBy res:modelTraining ;
+    beam:usedBy res:modelEvaluation .
+
+res:processedData a beam:Data ;
+    rdfs:label "Processed Data"@en ;
+    beam:producedBy res:dataProcessing ;
+    beam:usedBy res:featureEngineering .
+
+res:rawData a beam:Data ;
+    rdfs:label "Raw Data"@en ;
+    beam:producedBy res:dataIngestion ;
+    beam:usedBy res:dataProcessing .
+
+res:testData a beam:Data ;
+    rdfs:label "Test Data"@en ;
+    beam:producedBy res:dataProcessing ;
+    beam:usedBy res:modelEvaluation .
+
+res:dataProcessing a beam:Transform ;
+    rdfs:label "Data Processing"@en ;
+    beam:produce res:processedData,
+        res:testData ;
+    beam:use res:rawData .
+
+res:modelEvaluation a beam:Infer ;
+    rdfs:label "Model Evaluation"@en ;
+    beam:produce res:predictionResults ;
+    beam:use res:pricePredictionModel,
+        res:testData .
+
