@@ -20,8 +20,8 @@ MODEL_FILL, MODEL_EDGE = "#f2e4c9", "#8a6d1a"
 PROC_FILL, PROC_EDGE = "#ffffff", "#666666"
 BAND_FILL = "#f4f6f8"
 
-fig, ax = plt.subplots(figsize=(12.5, 7.2), dpi=150)
-ax.set_xlim(0, 100)
+fig, ax = plt.subplots(figsize=(13.2, 7.2), dpi=150)
+ax.set_xlim(-10.5, 101.5)
 ax.set_ylim(0, 100)
 ax.axis("off")
 
@@ -35,11 +35,11 @@ BANDS = [
 ]
 for i, (y0, y1, label) in enumerate(BANDS):
     if i % 2 == 0:
-        ax.add_patch(plt.Rectangle((0, y0), 100, y1 - y0, facecolor=BAND_FILL,
+        ax.add_patch(plt.Rectangle((-10.5, y0), 112, y1 - y0, facecolor=BAND_FILL,
                                    edgecolor="none", zorder=0))
     ax.axhline(y1, color=BASE, linewidth=0.6, zorder=1)
-    ax.text(1.2, y1 - 1.6, label.replace("\n", " "), ha="left", va="top",
-            fontsize=8, color=INK2, style="italic", zorder=3)
+    ax.text(-9.8, (y0 + y1) / 2, label, ha="left", va="center",
+            fontsize=7.5, color=INK2, style="italic", zorder=3)
 
 NODES = {}  # name -> (x, y, semi_x, semi_y) for edge-anchored arrows
 
@@ -98,10 +98,10 @@ def arrow(a, b, rad=0.0):
 
 # --- Data Understanding ------------------------------------------------------
 data_box(16, 90, "Online News CSV", "beam:Data, sc:Dataset")
-proc_box(35, 90, "Data Ingestion", "beam:Process")
-data_box(54, 90, "Raw Data")
-proc_box(73, 90, "Data Exploration", "beam:Process")
-data_box(91, 90, "Data Profile")
+proc_box(34.5, 90, "Data Ingestion", "beam:Process")
+data_box(52.5, 90, "Raw Data")
+proc_box(74.5, 90, "Data Exploration", "beam:Process")
+data_box(92, 90, "Data Profile")
 
 # --- Data Preparation (flow right-to-left) -----------------------------------
 proc_box(73, 68, "Data Cleaning", "beam:Transform")
@@ -120,6 +120,30 @@ data_box(82, 29, "Prediction Results")
 
 # --- Deployment --------------------------------------------------------------
 proc_box(82, 10, "Results Visualization", "beam:Process (no output)", w=17.5)
+
+# --- Clusters: one per process box (T4B rule: exactly ONE process each) -----
+CLUSTERS = [
+    ("C1", ["Online News CSV", "Data Ingestion", "Raw Data"]),
+    ("C2", ["Data Exploration", "Data Profile"]),
+    ("C3", ["Data Cleaning", "Clean Data"]),
+    ("C4", ["Feature Engineering", "Feature Data", "Test Data"]),
+    ("C5", ["Model Training", "Shares Prediction Model"]),
+    ("C6", ["Model Evaluation", "Prediction Results"]),
+    ("C7", ["Results Visualization"]),
+]
+for cname, members in CLUSTERS:
+    xs0 = min(NODES[m][0] - NODES[m][2] for m in members)
+    xs1 = max(NODES[m][0] + NODES[m][2] for m in members)
+    ys0 = min(NODES[m][1] - NODES[m][3] for m in members)
+    ys1 = max(NODES[m][1] + NODES[m][3] for m in members)
+    pad = 1.0
+    ax.add_patch(FancyBboxPatch((xs0 - pad, ys0 - pad),
+                                (xs1 - xs0) + 2 * pad, (ys1 - ys0) + 2 * pad,
+                                boxstyle="round,pad=0.3,rounding_size=1.2",
+                                facecolor="none", edgecolor="#9aa0a8",
+                                linewidth=0.9, linestyle=(0, (4, 3)), zorder=1.6))
+    ax.text(xs0 - pad + 0.8, ys1 + pad - 0.4, cname, ha="left", va="top",
+            fontsize=6.8, color=INK2, fontweight="bold", zorder=5)
 
 # --- Arrows: beam:use into a process, beam:produce out of it -----------------
 arrow("Online News CSV", "Data Ingestion")

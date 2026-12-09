@@ -151,6 +151,29 @@ its own box with an arrow into the Infer step; one process may have several
 outputs (Feature Engineering → Feature Data + Test Data). Our pipeline:
 **15 boxes, 16 arrows.**
 
+### Clusters: one per process box (shown as dashed outlines C1–C7 in the diagram)
+
+T4B's rule: a cluster holds **exactly one process component** plus its related
+data boxes — a cluster is one *step*, never a CRISP-DM phase. Pattern: each
+cluster = one process + the data boxes it **produces**; a source file with no
+producer (the dataset) joins its consumer's cluster. Every box is in exactly
+one cluster; arrows crossing cluster borders are normal.
+
+| Cluster | Members |
+|---|---|
+| C1 | Online News CSV, **Data Ingestion**, Raw Data |
+| C2 | **Data Exploration**, Data Profile |
+| C3 | **Data Cleaning**, Clean Data |
+| C4 | **Feature Engineering**, Feature Data, Test Data |
+| C5 | **Model Training**, Shares Prediction Model |
+| C6 | **Model Evaluation**, Prediction Results |
+| C7 | **Results Visualization** (alone) |
+
+Clusters are not part of the manual's CRISP-DM workflow (phases come from the
+process types), so they are optional for the notebook export — but if used,
+they must follow this pattern, and a phase-sized cluster (e.g. all of data
+preparation) is rejected or breaks KG generation.
+
 Notes:
 - Data Profile flows into Data Cleaning on purpose: the exploration findings
   (broken row, zero-content articles, keyword sentinels) justify the cleaning
