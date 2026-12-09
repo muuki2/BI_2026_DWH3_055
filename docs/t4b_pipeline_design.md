@@ -138,8 +138,8 @@ download-form entries) — it is part of the final submission zip.
 Plus the **cards** (palette sections *BEAM Annotation* and *BEAM Risk*):
 1 System card, 1 Business Objective, 1 Technical Objective (both are Context
 cards — pick the subtype with the badge above the card), 3 Risk cards
-(impact/likelihood by double-click), 6 Success Criteria cards, 7 Evaluation
-Metric cards — contents in section 4, connected objective/risk → success
+(impact/likelihood by double-click), 8 Success Criteria cards, 8 Evaluation
+Metric cards (22 cards, 17 connectors) — contents in section 4, connected objective/risk → success
 criterion → metric. Thresholds: double-click the metric → Add property →
 threshold → enter the bare number (`85`, not `85%`), pick the comparison,
 *Add other bound* for the 40–60 range; unit `%`, a QUDT code like `MilliSEC`,
