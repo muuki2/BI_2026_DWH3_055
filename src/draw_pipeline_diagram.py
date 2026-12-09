@@ -122,6 +122,9 @@ data_box(82, 29, "Prediction Results")
 proc_box(82, 10, "Results Visualization", "beam:Process (no output)", w=17.5)
 
 # --- Clusters: one per process box (T4B rule: exactly ONE process each) -----
+# Optional overlay: we do not use clusters in the T4B drawing; set True only
+# if the export ever demands them (membership table in docs/t4b_pipeline_design.md).
+DRAW_CLUSTERS = False
 CLUSTERS = [
     ("C1", ["Online News CSV", "Data Ingestion", "Raw Data"]),
     ("C2", ["Data Exploration", "Data Profile"]),
@@ -131,7 +134,7 @@ CLUSTERS = [
     ("C6", ["Model Evaluation", "Prediction Results"]),
     ("C7", ["Results Visualization"]),
 ]
-for cname, members in CLUSTERS:
+for cname, members in (CLUSTERS if DRAW_CLUSTERS else []):
     xs0 = min(NODES[m][0] - NODES[m][2] for m in members)
     xs1 = max(NODES[m][0] + NODES[m][2] for m in members)
     ys0 = min(NODES[m][1] - NODES[m][3] for m in members)
