@@ -1,0 +1,303 @@
+\documentclass[sigplan,screen,nonacm]{acmart}
+\usepackage{longtable,tabularx,multicol,balance}
+\definecolor{met}{HTML}{1A7F37}
+\definecolor{notmet}{HTML}{CF222E}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\settopmatter{printfolios=true}
+\begin{document}
+\title{Online News Popularity Prediction}
+\subtitle{CRISP-DM project report}
+\author{Student A}
+\affiliation{\department{Student ID 12551216}\country{}}
+\renewcommand{\shortauthors}{Student A}
+\keywords{CRISP-DM, provenance, PROV-O}
+\maketitle
+\balance
+
+\section{Run summary}
+This report was generated from the PROV-O execution bundle of run \texttt{6c0cbe5a0af9}. The run executed 9 notebook cells without errors. 0 of 0 metrics met their threshold. The project was drawn in the BEAM notation~\cite{beam} with Tool4Boxology~\cite{tool4boxology}; the notebook follows the phases of CRISP-DM~\cite{crispdm} and records every cell's run with PROV-O~\cite{provo}. Appendix~\ref{app:pipeline} lists every cell's run, Appendix~\ref{app:values} the values the cells produced, Appendix~\ref{app:profiles} the data profiles of the tables, and Appendices~\ref{app:environment} and~\ref{app:files} the software environment and the provenance files.
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\captionof{table}{The run this report is about}
+\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Project & Online News Popularity Prediction (\texttt{res:\allowbreak{}bi2025\_\allowbreak{}project}) \\
+Students & Student A (12551216) and Student B (12402398), group 055 \\
+Run & \texttt{6c0cbe5a0af9} \\
+Execution bundle & \texttt{provenance/\allowbreak{}6c0cbe5a0af9/\allowbreak{}execution\_\allowbreak{}bundle.\allowbreak{}ttl} (3,236 triples) \\
+Generated & 2026-12-10 00:50:40+01:00 \\
+Git commit & \texttt{0f6d9697\allowbreak{}26962db3\allowbreak{}2ddbcfff\allowbreak{}d4a2df31\allowbreak{}c0008cb3} \\
+Environment & Python 3.10.11 on macOS-26.6.2-arm64-arm-64bit \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\section{Business understanding}
+\subsection{Stakeholders}
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\captionof{table}{The project's stakeholders and the cells each of them ran}
+\small
+\begin{tabularx}{\linewidth}{@{}L{1.6cm}L{2cm}Y@{}}
+\toprule
+\textbf{Name} & \textbf{IRI} & \textbf{Cells run} \\
+\midrule
+Student A & \texttt{res:\allowbreak{}student\_\allowbreak{}a} & Describe the datasets, Data Ingestion, Data Exploration \\
+Student B & \texttt{res:\allowbreak{}student\_\allowbreak{}b} & -- \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\subsection{Business objectives}
+\begin{itemize}
+\item \textbf{Increase audience reach of published articles}
+\begin{itemize}
+\item Average shares per article up 10 percent (measured by Average Shares Uplift): \emph{not evaluated}
+\end{itemize}
+\end{itemize}
+\subsection{Technical objectives}
+\begin{itemize}
+\item \textbf{Predict article shares before publication}
+\begin{itemize}
+\item Clearly better than the mean baseline (measured by R2 on log shares): \emph{not evaluated}
+\item Fast enough for the editorial dashboard (measured by Prediction time per article): \emph{not evaluated}
+\item No systematic over- or under-prediction (measured by Share of over predictions): \emph{not evaluated}
+\item Within factor 2 for at least half of the articles (measured by Share within factor 2): \emph{not evaluated}
+\end{itemize}
+\end{itemize}
+\subsection{Risks}
+\begin{itemize}
+\item \textbf{Data quality issues}, impact Medium, likelihood High
+\begin{itemize}
+\item Enough plausible rows to trust training (measured by Data quality score): \emph{not evaluated}
+\end{itemize}
+\item \textbf{Heavy-tailed target distorts training}, impact High, likelihood High
+\begin{itemize}
+\item Robust on typical articles (measured by Median absolute percentage error): \emph{not evaluated}
+\end{itemize}
+\item \textbf{Popularity bias against small channels}, impact High, likelihood Medium
+\begin{itemize}
+\item Comparable error across channels (measured by Channel error ratio): \emph{not evaluated}
+\end{itemize}
+\end{itemize}
+\section{Data understanding}
+The data profiles of the tables the cells produced from these datasets are in Appendix~\ref{app:profiles}.
+\subsection{Source datasets}
+\paragraph{Online News Popularity}
+Statistics of 39,644 Mashable.com articles published Jan 2013 - Jan 2015 with their number of social shares; 61 attributes (58 predictive, url and timedelta non-predictive, target = shares); no missing values. Fernandes, Vinagre \& Cortez, EPIA 2015. Source:~\cite{data:onlineNewsCSV}.
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\captionof{table}{Source dataset: Online News Popularity}
+\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Dataset & \texttt{res:\allowbreak{}onlineNewsCSV} \\
+URL & \url{https://archive.ics.uci.edu/dataset/332/online+news+popularity} \\
+License & \url{https://creativecommons.org/licenses/by/4.0/} \\
+File & \texttt{OnlineNewsPopularity.\allowbreak{}csv} \\
+Size & 24311769 B, 39,644 rows, 61 columns \\
+SHA-256 & \texttt{b66d9088\allowbreak{}632308cc\allowbreak{}27fa35af\allowbreak{}847650d1\allowbreak{}74a5a505\allowbreak{}03987c4e\allowbreak{}511de94a\allowbreak{}99d1c218} \\
+Note & Fetched as zip from the UCI static endpoint https://archive.ics.uci.edu/static/public/332/online+news+popularity.zip; SHA-256 of the CSV verified against the value recorded at first download (2026-12-09). License CC BY 4.0. Cite: Fernandes, Vinagre \& Cortez, A Proactive Intelligent Decision Support System for Predicting the Popularity of Online News, EPIA 2015. \\
+Note & 39,644 articles x 61 attributes: 58 predictive, 2 non-predictive (url, timedelta), target = shares. All numeric, no missing values. Articles published on Mashable.com Jan 2013 - Jan 2015, shares counted at crawl time (2015-01-08). \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\section{Evaluation}
+0 of 0 metrics met their threshold. The values they were computed from, and where those came from, are in Appendix~\ref{app:values}.
+\emph{None.}
+
+\begin{thebibliography}{99}
+\bibitem{beam} F.~J. Ekaputra, A. Prock, and E. Kiesling. 2025. Towards Supporting AI System Engineering with an Extended Boxology Notation. In \emph{KG-STAR Workshop at ESWC 2025} (CEUR Workshop Proceedings, Vol.~4018). \url{https://ceur-ws.org/Vol-4018/}
+\bibitem{tool4boxology} J.~E. Bendler, Y. Chudasama, M. Forghani, E. Iglesias, D. Purohit, J. Roney, A. ten Teije, F. van Harmelen, and M.-E. Vidal. 2026. Tool4Boxology: A Semantic Toolbox for Constructing and Analysing Neuro-Symbolic Architectures. In \emph{The Semantic Web: 23rd European Semantic Web Conference, ESWC 2026}. Springer, 191--211. \url{https://doi.org/10.1007/978-3-032-25159-6_11}
+\bibitem{crispdm} P. Chapman, J. Clinton, R. Kerber, T. Khabaza, T. Reinartz, C. Shearer, and R. Wirth. 2000. \emph{CRISP-DM 1.0: Step-by-step data mining guide}. SPSS.
+\bibitem{provo} T. Lebo, S. Sahoo, and D. McGuinness (Eds.). 2013. \emph{PROV-O: The PROV Ontology}. W3C Recommendation. \url{https://www.w3.org/TR/prov-o/}
+\bibitem{data:onlineNewsCSV} \emph{Online News Popularity}. Dataset. \url{https://archive.ics.uci.edu/dataset/332/online+news+popularity} License: \url{https://creativecommons.org/licenses/by/4.0/}
+\end{thebibliography}
+\appendix
+\onecolumn
+\section{Pipeline execution}\label{app:pipeline}
+Every cell's run is a \texttt{prov:Activity}; the values it produces are entities generated by it. Times are wall-clock start times; CPU is the cell's CPU time in seconds.
+{\footnotesize
+\begin{longtable}{@{}L{3cm}L{2.3cm}L{2.2cm}rrL{4.4cm}@{}}
+\toprule
+\textbf{Cell} & \textbf{Phase} & \textbf{By} & \textbf{Start} & \textbf{CPU s} & \textbf{Inputs $\rightarrow$ outputs} \\
+\midrule
+\endhead
+Describe the datasets & Data Understanding & Student A & 00:50:31 & -- & OnlineNewsPopularity.csv $\rightarrow$ -- \\
+Data Ingestion & Data Understanding & Student A & 00:50:32 & 0.1004 & OnlineNewsPopularity.csv $\rightarrow$ raw\_\allowbreak{}data \\
+Data Exploration & Data Preparation & Student A & 00:50:36 & 1.491 & raw\_\allowbreak{}data $\rightarrow$ data\_\allowbreak{}profile \\
+Data Cleaning & Data Preparation & -- & 00:50:38 & 9e-06 & raw\_\allowbreak{}data, data\_\allowbreak{}profile $\rightarrow$ -- \\
+Feature Engineering & Data Preparation & -- & 00:50:39 & 5.1e-05 & -- $\rightarrow$ -- \\
+Model Training & Modeling & -- & 00:50:39 & 3.4e-05 & -- $\rightarrow$ -- \\
+Model Evaluation & Evaluation & -- & 00:50:39 & 4.1e-05 & -- $\rightarrow$ -- \\
+Result Visualisation & Deployment & -- & 00:50:40 & 4.2e-05 & -- $\rightarrow$ -- \\
+Compile results & Results & -- & 00:50:40 & 0.000185 & raw\_\allowbreak{}data, data\_\allowbreak{}profile $\rightarrow$ -- \\
+\bottomrule
+\end{longtable}}
+
+\subsection{Notes recorded with the runs}
+\begin{description}
+\item[{Data Ingestion}] Read with pandas.read\_csv, no type coercion needed: all 60 non-url attributes parse as numeric. Header names in the raw CSV have a leading space (e.g. ' timedelta'); stripped on ingestion so that attribute names are clean in all downstream traces. \newline Row count 39,644 matches the UCI documentation; url is unique per row, so one row = one article.
+\item[{Data Exploration}] Target shares is extremely right-skewed (median 1,400, mean 3,395, max 843,300, skewness 34): modeling and error metrics work on log10(shares); 53.4\% of articles reach the literature popularity threshold of 1,400. \newline Data quality: no missing values and no duplicate URLs, but 1 corrupt row (token rates \textgreater{} 1, n\_unique\_tokens = 701), 1,181 zero-content articles (3.0\%) whose text statistics are all zero, 6,134 articles (15.5\%) with no channel flag, and -1 used as a missing-value sentinel in the kw\_* attributes (22,980 rows). These findings flow into Data Cleaning via the Data Profile box. \newline No strong single predictor: best |Spearman| with shares is kw\_avg\_avg at +0.26, then kw\_max\_avg +0.22 and self\_reference\_avg\_sharess +0.19; channel and weekend membership also matter (World -0.17, is\_weekend +0.15). Signal is spread over many weak attributes, so the task is genuinely hard and multivariate models are required. \newline Group structure relevant for bias (items 2e/2f): Lifestyle (5.3\%) and Social Media (5.9\%) are small minorities; median shares range from 1,100 (World) to 2,100 (Social Media); weekend articles have median 1,900 vs 1,400 on weekdays. Channel is our protected-attribute analogue for the Section 5 bias evaluation.
+\end{description}
+\section{Values produced}\label{app:values}
+Each value a cell produced, the cell that generated it, what it was derived from, and the first 12 hex digits of its SHA-256 fingerprint.
+{\footnotesize
+\begin{longtable}{@{}L{2.8cm}L{2.8cm}L{3cm}L{2cm}L{4cm}@{}}
+\toprule
+\textbf{Value} & \textbf{Generated by} & \textbf{Derived from} & \textbf{SHA-256} & \textbf{Description} \\
+\midrule
+\endhead
+\texttt{raw\_\allowbreak{}data} & Data Ingestion & OnlineNewsPopularity.csv & \texttt{33d0e6394120} & -- \\
+\texttt{data\_\allowbreak{}profile} & Data Exploration & raw\_\allowbreak{}data & \texttt{22d8b09a39fd} & -- \\
+\bottomrule
+\end{longtable}}
+
+\section{Data profiles}\label{app:profiles}
+The columns of every table a cell produced (Croissant) and the statistics computed on them (DQV measurements).
+\subsection{raw\_data}
+39,644 rows, 61 columns; generated by Data Ingestion.
+{\footnotesize
+\begin{longtable}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Median} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{url} & Text & 0 & 39,644 & -- & -- & -- & -- & -- \\
+\texttt{timedelta} & Float & 0 & 724 & 8 & 731 & 354.5 & 339 & 214.2 \\
+\texttt{n\_\allowbreak{}tokens\_\allowbreak{}title} & Float & 0 & 20 & 2 & 23 & 10.4 & 10 & 2.114 \\
+\texttt{n\_\allowbreak{}tokens\_\allowbreak{}content} & Float & 0 & 2406 & 0 & 8474 & 546.5 & 409 & 471.1 \\
+\texttt{n\_\allowbreak{}unique\_\allowbreak{}tokens} & Float & 0 & 27,281 & 0 & 701 & 0.5482 & 0.5392 & 3.521 \\
+\texttt{n\_\allowbreak{}non\_\allowbreak{}stop\_\allowbreak{}words} & Float & 0 & 1451 & 0 & 1042 & 0.9965 & 1 & 5.231 \\
+\texttt{n\_\allowbreak{}non\_\allowbreak{}stop\_\allowbreak{}unique\_\allowbreak{}tokens} & Float & 0 & 22,930 & 0 & 650 & 0.6892 & 0.6905 & 3.265 \\
+\texttt{num\_\allowbreak{}hrefs} & Float & 0 & 133 & 0 & 304 & 10.88 & 8 & 11.33 \\
+\texttt{num\_\allowbreak{}self\_\allowbreak{}hrefs} & Float & 0 & 59 & 0 & 116 & 3.294 & 3 & 3.855 \\
+\texttt{num\_\allowbreak{}imgs} & Float & 0 & 91 & 0 & 128 & 4.544 & 1 & 8.309 \\
+\texttt{num\_\allowbreak{}videos} & Float & 0 & 53 & 0 & 91 & 1.25 & 0 & 4.108 \\
+\texttt{average\_\allowbreak{}token\_\allowbreak{}length} & Float & 0 & 30,136 & 0 & 8.042 & 4.548 & 4.664 & 0.8444 \\
+\texttt{num\_\allowbreak{}keywords} & Float & 0 & 10 & 1 & 10 & 7.224 & 7 & 1.909 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}lifestyle} & Float & 0 & 2 & 0 & 1 & 0.05295 & 0 & 0.2239 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}entertainment} & Float & 0 & 2 & 0 & 1 & 0.178 & 0 & 0.3825 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}bus} & Float & 0 & 2 & 0 & 1 & 0.1579 & 0 & 0.3646 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}socmed} & Float & 0 & 2 & 0 & 1 & 0.0586 & 0 & 0.2349 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}tech} & Float & 0 & 2 & 0 & 1 & 0.1853 & 0 & 0.3885 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}world} & Float & 0 & 2 & 0 & 1 & 0.2126 & 0 & 0.4091 \\
+\texttt{kw\_\allowbreak{}min\_\allowbreak{}min} & Float & 0 & 26 & -1 & 377 & 26.11 & -1 & 69.63 \\
+\texttt{kw\_\allowbreak{}max\_\allowbreak{}min} & Float & 0 & 1076 & 0 & 298,400 & 1154 & 660 & 3858 \\
+\texttt{kw\_\allowbreak{}avg\_\allowbreak{}min} & Float & 0 & 17,003 & -1 & 42,828 & 312.4 & 235.5 & 620.8 \\
+\texttt{kw\_\allowbreak{}min\_\allowbreak{}max} & Float & 0 & 1021 & 0 & 843,300 & 13,612 & 1400 & 57,986 \\
+\texttt{kw\_\allowbreak{}max\_\allowbreak{}max} & Float & 0 & 35 & 0 & 843,300 & 752,324 & 843,300 & 214,502 \\
+\texttt{kw\_\allowbreak{}avg\_\allowbreak{}max} & Float & 0 & 30,834 & 0 & 843,300 & 259,282 & 244,572 & 135,102 \\
+\texttt{kw\_\allowbreak{}min\_\allowbreak{}avg} & Float & 0 & 15,982 & -1 & 3613 & 1117 & 1024 & 1137 \\
+\texttt{kw\_\allowbreak{}max\_\allowbreak{}avg} & Float & 0 & 19,438 & 0 & 298,400 & 5657 & 4356 & 6099 \\
+\texttt{kw\_\allowbreak{}avg\_\allowbreak{}avg} & Float & 0 & 39,300 & 0 & 43,568 & 3136 & 2870 & 1318 \\
+\texttt{self\_\allowbreak{}reference\_\allowbreak{}min\_\allowbreak{}shares} & Float & 0 & 1255 & 0 & 843,300 & 3999 & 1200 & 19,739 \\
+\texttt{self\_\allowbreak{}reference\_\allowbreak{}max\_\allowbreak{}shares} & Float & 0 & 1137 & 0 & 843,300 & 10,329 & 2800 & 41,028 \\
+\texttt{self\_\allowbreak{}reference\_\allowbreak{}avg\_\allowbreak{}sharess} & Float & 0 & 8626 & 0 & 843,300 & 6402 & 2200 & 24,211 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}monday} & Float & 0 & 2 & 0 & 1 & 0.168 & 0 & 0.3739 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}tuesday} & Float & 0 & 2 & 0 & 1 & 0.1864 & 0 & 0.3894 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}wednesday} & Float & 0 & 2 & 0 & 1 & 0.1875 & 0 & 0.3904 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}thursday} & Float & 0 & 2 & 0 & 1 & 0.1833 & 0 & 0.3869 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}friday} & Float & 0 & 2 & 0 & 1 & 0.1438 & 0 & 0.3509 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}saturday} & Float & 0 & 2 & 0 & 1 & 0.06188 & 0 & 0.2409 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}sunday} & Float & 0 & 2 & 0 & 1 & 0.06904 & 0 & 0.2535 \\
+\texttt{is\_\allowbreak{}weekend} & Float & 0 & 2 & 0 & 1 & 0.1309 & 0 & 0.3373 \\
+\texttt{LDA\_\allowbreak{}00} & Float & 0 & 39,337 & 0 & 0.927 & 0.1846 & 0.03339 & 0.263 \\
+\texttt{LDA\_\allowbreak{}01} & Float & 0 & 39,098 & 0 & 0.9259 & 0.1413 & 0.03335 & 0.2197 \\
+\texttt{LDA\_\allowbreak{}02} & Float & 0 & 39,525 & 0 & 0.92 & 0.2163 & 0.04 & 0.2821 \\
+\texttt{LDA\_\allowbreak{}03} & Float & 0 & 38,963 & 0 & 0.9265 & 0.2238 & 0.04 & 0.2952 \\
+\texttt{LDA\_\allowbreak{}04} & Float & 0 & 39,370 & 0 & 0.9272 & 0.234 & 0.04073 & 0.2892 \\
+\texttt{global\_\allowbreak{}subjectivity} & Float & 0 & 34,501 & 0 & 1 & 0.4434 & 0.4535 & 0.1167 \\
+\texttt{global\_\allowbreak{}sentiment\_\allowbreak{}polarity} & Float & 0 & 34,695 & -0.3937 & 0.7278 & 0.1193 & 0.1191 & 0.09693 \\
+\texttt{global\_\allowbreak{}rate\_\allowbreak{}positive\_\allowbreak{}words} & Float & 0 & 13,159 & 0 & 0.1555 & 0.03962 & 0.03902 & 0.01743 \\
+\texttt{global\_\allowbreak{}rate\_\allowbreak{}negative\_\allowbreak{}words} & Float & 0 & 10,271 & 0 & 0.1849 & 0.01661 & 0.01534 & 0.01083 \\
+\texttt{rate\_\allowbreak{}positive\_\allowbreak{}words} & Float & 0 & 2284 & 0 & 1 & 0.6822 & 0.7105 & 0.1902 \\
+\texttt{rate\_\allowbreak{}negative\_\allowbreak{}words} & Float & 0 & 2284 & 0 & 1 & 0.2879 & 0.28 & 0.1562 \\
+\texttt{avg\_\allowbreak{}positive\_\allowbreak{}polarity} & Float & 0 & 27,301 & 0 & 1 & 0.3538 & 0.3588 & 0.1045 \\
+\texttt{min\_\allowbreak{}positive\_\allowbreak{}polarity} & Float & 0 & 33 & 0 & 1 & 0.09545 & 0.1 & 0.07131 \\
+\texttt{max\_\allowbreak{}positive\_\allowbreak{}polarity} & Float & 0 & 38 & 0 & 1 & 0.7567 & 0.8 & 0.2478 \\
+\texttt{avg\_\allowbreak{}negative\_\allowbreak{}polarity} & Float & 0 & 13,841 & -1 & 0 & -0.2595 & -0.2533 & 0.1277 \\
+\texttt{min\_\allowbreak{}negative\_\allowbreak{}polarity} & Float & 0 & 54 & -1 & 0 & -0.5219 & -0.5 & 0.2903 \\
+\texttt{max\_\allowbreak{}negative\_\allowbreak{}polarity} & Float & 0 & 49 & -1 & 0 & -0.1075 & -0.1 & 0.09537 \\
+\texttt{title\_\allowbreak{}subjectivity} & Float & 0 & 673 & 0 & 1 & 0.2824 & 0.15 & 0.3242 \\
+\texttt{title\_\allowbreak{}sentiment\_\allowbreak{}polarity} & Float & 0 & 813 & -1 & 1 & 0.07143 & 0 & 0.2655 \\
+\texttt{abs\_\allowbreak{}title\_\allowbreak{}subjectivity} & Float & 0 & 532 & 0 & 0.5 & 0.3418 & 0.5 & 0.1888 \\
+\texttt{abs\_\allowbreak{}title\_\allowbreak{}sentiment\_\allowbreak{}polarity} & Float & 0 & 653 & 0 & 1 & 0.1561 & 0 & 0.2263 \\
+\texttt{shares} & Integer & 0 & 1454 & 1 & 843,300 & 3395 & 1400 & 11,627 \\
+\bottomrule
+\end{longtable}}
+
+\subsection{data\_profile}
+60 rows, 11 columns; generated by Data Exploration.
+{\footnotesize
+\begin{longtable}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Median} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{count} & Integer & 0 & 1 & 39,644 & 39,644 & 39,644 & 39,644 & 0 \\
+\texttt{missing} & Integer & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+\texttt{distinct} & Integer & 0 & 46 & 2 & 39,525 & 9333 & 768.5 & 14,135 \\
+\texttt{min} & Float & 0 & 6 & -1 & 8 & 0.07677 & 0 & 1.141 \\
+\texttt{q25} & Float & 0 & 36 & -1 & 843,300 & 17,113 & 0.0286 & 110,736 \\
+\texttt{median} & Float & 0 & 41 & -1 & 843,300 & 18,447 & 0.1346 & 112,792 \\
+\texttt{q75} & Float & 0 & 42 & -0.3 & 843,300 & 20,252 & 0.4557 & 116,176 \\
+\texttt{max} & Float & 0 & 29 & 0 & 843,300 & 110,043 & 1 & 274,122 \\
+\texttt{mean} & Float & 0 & 60 & -0.5219 & 752,324 & 17,695 & 0.3148 & 102,083 \\
+\texttt{std} & Float & 0 & 60 & 0.0108 & 214,502 & 8634 & 0.3847 & 33,447 \\
+\texttt{skewness} & Float & 0 & 60 & -4.576 & 198.8 & 14.09 & 1.66 & 43.52 \\
+\bottomrule
+\end{longtable}}
+
+\section{Software environment}\label{app:environment}
+Python 3.10.11 on macOS-26.6.2-arm64-arm-64bit, with these imported packages:
+\begin{multicols}{3}\footnotesize
+asttokens \hfill 3.0.2\\
+charset-normalizer \hfill 3.5.3\\
+cycler \hfill 0.12.1\\
+debugpy \hfill 1.8.22\\
+decorator \hfill 5.3.2\\
+defusedxml \hfill 0.7.1\\
+executing \hfill 2.3.0\\
+ipython \hfill 8.39.0\\
+isodate \hfill 0.7.2\\
+jedi \hfill 0.20.2\\
+kiwisolver \hfill 1.5.1\\
+parso \hfill 0.8.8\\
+pillow \hfill 12.3.0\\
+prompt\_toolkit \hfill 3.0.53\\
+psutil \hfill 7.2.2\\
+pure\_eval \hfill 0.2.4\\
+python-dateutil \hfill 3.0.0\\
+pytz \hfill 2026.6\\
+rdflib \hfill 6.2.0\\
+setuptools \hfill 65.4.0\\
+six \hfill 1.17.0\\
+SPARQLWrapper \hfill 2.0.0\\
+stack-data \hfill 0.6.3\\
+starvers \hfill 0.8.5\\
+tornado \hfill 6.5.10\\
+wcwidth \hfill 0.9.6\\
+\end{multicols}
+\section{Provenance files}\label{app:files}
+The traces this report was made from, in \texttt{provenance/\allowbreak{}6c0cbe5a0af9}.
+{\small
+\begin{longtable}{@{}lr@{}}
+\toprule
+\textbf{File} & \textbf{Bytes} \\
+\midrule
+\endhead
+\texttt{01\_\allowbreak{}dataIngestion.\allowbreak{}trace.\allowbreak{}ttl} & 147,775 \\
+\texttt{02\_\allowbreak{}dataExploration.\allowbreak{}trace.\allowbreak{}ttl} & 28,392 \\
+\texttt{03\_\allowbreak{}dataCleaning.\allowbreak{}trace.\allowbreak{}ttl} & 1153 \\
+\texttt{04\_\allowbreak{}featureEngineering.\allowbreak{}trace.\allowbreak{}ttl} & 1090 \\
+\texttt{05\_\allowbreak{}modelTraining.\allowbreak{}trace.\allowbreak{}ttl} & 1067 \\
+\texttt{06\_\allowbreak{}modelEvaluation.\allowbreak{}trace.\allowbreak{}ttl} & 1075 \\
+\texttt{07\_\allowbreak{}resultVisualisation.\allowbreak{}trace.\allowbreak{}ttl} & 1087 \\
+\texttt{compile\_\allowbreak{}results.\allowbreak{}trace.\allowbreak{}ttl} & 1077 \\
+\texttt{data\_\allowbreak{}collection.\allowbreak{}trace.\allowbreak{}ttl} & 13,883 \\
+\texttt{execution\_\allowbreak{}bundle.\allowbreak{}ttl} & 197,424 \\
+\bottomrule
+\end{longtable}}
+
+\end{document}

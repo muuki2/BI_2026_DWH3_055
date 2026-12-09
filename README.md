@@ -8,9 +8,9 @@ Tool4Boxology (T4B).
   39,644 articles × 61 attributes, CC BY 4.0.
   Citation: K. Fernandes, P. Vinagre, P. Cortez — *A Proactive Intelligent
   Decision Support System for Predicting the Popularity of Online News*, EPIA 2015.
-- **Student A**: Murat (TODO: matriculation no.) — setup, T4B pipeline &
+- **Student A**: Murat (12551216) — setup, T4B pipeline &
   provenance, Section 2 technical exploration, Section 4 modeling.
-- **Student B**: (TODO: name, matriculation no.) — Sections 1 & 3, data
+- **Student B**: (12402398; name TBD in report) — Sections 1 & 3, data
   registration, interpretation, Section 5 evaluation, report.
 
 ## Repository layout

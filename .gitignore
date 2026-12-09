@@ -8,6 +8,11 @@ __pycache__/
 # raw data is downloaded by src/download_data.py (and by the notebook's
 # Initial data collection cell) - not versioned, 24 MB
 data/raw/
+online_news_popularity_prediction_crispdm/OnlineNewsPopularity/
+online_news_popularity_prediction_crispdm/online_news_popularity.zip
+
+# T4B export zip (its contents are versioned as the unzipped folder)
+online_news_popularity_prediction_crispdm.zip
 
 # LaTeX build artifacts
 report/*.aux

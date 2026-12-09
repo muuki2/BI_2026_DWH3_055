@@ -1,0 +1,290 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr055/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:exec_6c0cbe5a0af9_data_collection
+    a prov:Activity ;
+    rdfs:label "Describe the datasets"@en ;
+    prov:startedAtTime "2026-12-10T00:50:31+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-10T00:50:31+01:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith res:student_a, res:exec_6c0cbe5a0af9_environment ;
+    prov:used res:exec_6c0cbe5a0af9_onlineNewsCSV_file .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file
+    a prov:Entity, cr:FileObject ;
+    sc:name "OnlineNewsPopularity.csv" ;
+    sc:contentSize "24311769 B" ;
+    sc:sha256 "b66d9088632308cc27fa35af847650d174a5a50503987c4e511de94a99d1c218" ;
+    sc:encodingFormat "text/csv" ;
+    cr:recordSet res:exec_6c0cbe5a0af9_onlineNewsCSV_file_records ;
+    rdfs:comment "Fetched as zip from the UCI static endpoint https://archive.ics.uci.edu/static/public/332/online+news+popularity.zip; SHA-256 of the CSV verified against the value recorded at first download (2026-12-09). License CC BY 4.0. Cite: Fernandes, Vinagre & Cortez, A Proactive Intelligent Decision Support System for Predicting the Popularity of Online News, EPIA 2015."@en ;
+    rdfs:comment "39,644 articles x 61 attributes: 58 predictive, 2 non-predictive (url, timedelta), target = shares. All numeric, no missing values. Articles published on Mashable.com Jan 2013 - Jan 2015, shares counted at crawl time (2015-01-08)."@en .
+
+res:onlineNewsCSV
+    sc:distribution res:exec_6c0cbe5a0af9_onlineNewsCSV_file .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_records
+    a cr:RecordSet ;
+    cr:field res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_url_1, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_timedelta_2, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_n_tokens_title_3, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_n_tokens_content_4, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_n_unique_tokens_5, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_n_non_stop_words_6, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_n_non_stop_unique_tokens_7, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_num_hrefs_8, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_num_self_hrefs_9, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_num_imgs_10, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_num_videos_11, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_average_token_length_12, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_num_keywords_13, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_data_channel_is_lifestyle_14, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_data_channel_is_entertainment_15, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_data_channel_is_bus_16, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_data_channel_is_socmed_17, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_data_channel_is_tech_18, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_data_channel_is_world_19, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_kw_min_min_20, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_kw_max_min_21, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_kw_avg_min_22, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_kw_min_max_23, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_kw_max_max_24, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_kw_avg_max_25, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_kw_min_avg_26, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_kw_max_avg_27, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_kw_avg_avg_28, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_self_reference_min_shares_29, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_self_reference_max_shares_30, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_self_reference_avg_sharess_31, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_weekday_is_monday_32, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_weekday_is_tuesday_33, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_weekday_is_wednesday_34, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_weekday_is_thursday_35, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_weekday_is_friday_36, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_weekday_is_saturday_37, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_weekday_is_sunday_38, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_is_weekend_39, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_LDA_00_40, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_LDA_01_41, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_LDA_02_42, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_LDA_03_43, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_LDA_04_44, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_global_subjectivity_45, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_global_sentiment_polarity_46, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_global_rate_positive_words_47, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_global_rate_negative_words_48, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_rate_positive_words_49, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_rate_negative_words_50, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_avg_positive_polarity_51, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_min_positive_polarity_52, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_max_positive_polarity_53, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_avg_negative_polarity_54, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_min_negative_polarity_55, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_max_negative_polarity_56, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_title_subjectivity_57, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_title_sentiment_polarity_58, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_abs_title_subjectivity_59, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_abs_title_sentiment_polarity_60, res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_shares_61 .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_url_1
+    a cr:Field ;
+    sc:name "url" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_timedelta_2
+    a cr:Field ;
+    sc:name " timedelta" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_n_tokens_title_3
+    a cr:Field ;
+    sc:name " n_tokens_title" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_n_tokens_content_4
+    a cr:Field ;
+    sc:name " n_tokens_content" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_n_unique_tokens_5
+    a cr:Field ;
+    sc:name " n_unique_tokens" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_n_non_stop_words_6
+    a cr:Field ;
+    sc:name " n_non_stop_words" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_n_non_stop_unique_tokens_7
+    a cr:Field ;
+    sc:name " n_non_stop_unique_tokens" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_num_hrefs_8
+    a cr:Field ;
+    sc:name " num_hrefs" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_num_self_hrefs_9
+    a cr:Field ;
+    sc:name " num_self_hrefs" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_num_imgs_10
+    a cr:Field ;
+    sc:name " num_imgs" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_num_videos_11
+    a cr:Field ;
+    sc:name " num_videos" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_average_token_length_12
+    a cr:Field ;
+    sc:name " average_token_length" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_num_keywords_13
+    a cr:Field ;
+    sc:name " num_keywords" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_data_channel_is_lifestyle_14
+    a cr:Field ;
+    sc:name " data_channel_is_lifestyle" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_data_channel_is_entertainment_15
+    a cr:Field ;
+    sc:name " data_channel_is_entertainment" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_data_channel_is_bus_16
+    a cr:Field ;
+    sc:name " data_channel_is_bus" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_data_channel_is_socmed_17
+    a cr:Field ;
+    sc:name " data_channel_is_socmed" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_data_channel_is_tech_18
+    a cr:Field ;
+    sc:name " data_channel_is_tech" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_data_channel_is_world_19
+    a cr:Field ;
+    sc:name " data_channel_is_world" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_kw_min_min_20
+    a cr:Field ;
+    sc:name " kw_min_min" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_kw_max_min_21
+    a cr:Field ;
+    sc:name " kw_max_min" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_kw_avg_min_22
+    a cr:Field ;
+    sc:name " kw_avg_min" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_kw_min_max_23
+    a cr:Field ;
+    sc:name " kw_min_max" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_kw_max_max_24
+    a cr:Field ;
+    sc:name " kw_max_max" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_kw_avg_max_25
+    a cr:Field ;
+    sc:name " kw_avg_max" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_kw_min_avg_26
+    a cr:Field ;
+    sc:name " kw_min_avg" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_kw_max_avg_27
+    a cr:Field ;
+    sc:name " kw_max_avg" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_kw_avg_avg_28
+    a cr:Field ;
+    sc:name " kw_avg_avg" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_self_reference_min_shares_29
+    a cr:Field ;
+    sc:name " self_reference_min_shares" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_self_reference_max_shares_30
+    a cr:Field ;
+    sc:name " self_reference_max_shares" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_self_reference_avg_sharess_31
+    a cr:Field ;
+    sc:name " self_reference_avg_sharess" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_weekday_is_monday_32
+    a cr:Field ;
+    sc:name " weekday_is_monday" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_weekday_is_tuesday_33
+    a cr:Field ;
+    sc:name " weekday_is_tuesday" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_weekday_is_wednesday_34
+    a cr:Field ;
+    sc:name " weekday_is_wednesday" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_weekday_is_thursday_35
+    a cr:Field ;
+    sc:name " weekday_is_thursday" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_weekday_is_friday_36
+    a cr:Field ;
+    sc:name " weekday_is_friday" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_weekday_is_saturday_37
+    a cr:Field ;
+    sc:name " weekday_is_saturday" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_weekday_is_sunday_38
+    a cr:Field ;
+    sc:name " weekday_is_sunday" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_is_weekend_39
+    a cr:Field ;
+    sc:name " is_weekend" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_LDA_00_40
+    a cr:Field ;
+    sc:name " LDA_00" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_LDA_01_41
+    a cr:Field ;
+    sc:name " LDA_01" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_LDA_02_42
+    a cr:Field ;
+    sc:name " LDA_02" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_LDA_03_43
+    a cr:Field ;
+    sc:name " LDA_03" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_LDA_04_44
+    a cr:Field ;
+    sc:name " LDA_04" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_global_subjectivity_45
+    a cr:Field ;
+    sc:name " global_subjectivity" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_global_sentiment_polarity_46
+    a cr:Field ;
+    sc:name " global_sentiment_polarity" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_global_rate_positive_words_47
+    a cr:Field ;
+    sc:name " global_rate_positive_words" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_global_rate_negative_words_48
+    a cr:Field ;
+    sc:name " global_rate_negative_words" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_rate_positive_words_49
+    a cr:Field ;
+    sc:name " rate_positive_words" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_rate_negative_words_50
+    a cr:Field ;
+    sc:name " rate_negative_words" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_avg_positive_polarity_51
+    a cr:Field ;
+    sc:name " avg_positive_polarity" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_min_positive_polarity_52
+    a cr:Field ;
+    sc:name " min_positive_polarity" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_max_positive_polarity_53
+    a cr:Field ;
+    sc:name " max_positive_polarity" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_avg_negative_polarity_54
+    a cr:Field ;
+    sc:name " avg_negative_polarity" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_min_negative_polarity_55
+    a cr:Field ;
+    sc:name " min_negative_polarity" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_max_negative_polarity_56
+    a cr:Field ;
+    sc:name " max_negative_polarity" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_title_subjectivity_57
+    a cr:Field ;
+    sc:name " title_subjectivity" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_title_sentiment_polarity_58
+    a cr:Field ;
+    sc:name " title_sentiment_polarity" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_abs_title_subjectivity_59
+    a cr:Field ;
+    sc:name " abs_title_subjectivity" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_abs_title_sentiment_polarity_60
+    a cr:Field ;
+    sc:name " abs_title_sentiment_polarity" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_field_shares_61
+    a cr:Field ;
+    sc:name " shares" .
+
+res:exec_6c0cbe5a0af9_onlineNewsCSV_file_records_rowCount
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_6c0cbe5a0af9_onlineNewsCSV_file_records ;
+    dqv:isMeasurementOf beam:rowCount ;
+    dqv:value "39644"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_6c0cbe5a0af9_data_collection .
+

@@ -227,9 +227,8 @@ being utopian (literature R² on log shares ≈ 0.1–0.2).
 - **Data profile**: tick all of rowCount, missingValues, distinctValues,
   minimum, maximum, mean, median, standardDeviation.
 - **Stakeholders**: both students, so `s.associatedWith("res:<given>_<family>")`
-  works per cell. Student A = Murat (TODO: full name + matriculation number),
-  Student B = (TODO: name + matriculation number). Group number: 055
-  (TODO: confirm in TUWEL).
+  works per cell. Student A = Murat, 12551216; Student B = 12402398.
+  Group number: 055 (entered in the download form).
 - Project name: `Online News Popularity Prediction` (keep it stable: cell code
   is matched by box name on re-download — "Keep my code").
 - After generating: place the folder in this repo (it becomes the notebook

@@ -1,0 +1,268 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix beamr: <http://w3id.org/beam/risk#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr055/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:bi2025_project a beam:Project ;
+    rdfs:label "Online News Popularity Prediction"@en ;
+    beam:hasBusinessObjective res:increaseAudienceReachOfPublishedArticles ;
+    beam:hasStakeholder res:student_a,
+        res:student_b ;
+    beam:hasSystem res:bi2025_pipeline ;
+    bi:groupNumber "055" ;
+    bi:hasStudent res:student_a,
+        res:student_b .
+
+res:averageSharesPerArticleUp10Percent a beam:SuccessCriteria ;
+    rdfs:label "Average shares per article up 10 percent"@en ;
+    beam:evaluationMetric res:averageSharesUplift ;
+    rdfs:comment "Measured in portal analytics two quarters after adoption"@en .
+
+res:averageSharesUplift a beam:EvaluationMetric ;
+    rdfs:label "Average Shares Uplift"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:minInclusive 10.0 ;
+            qudt:unit unit:PERCENT ] .
+
+res:bi2025_pipeline a beam:System ;
+    rdfs:label "Online news prediction"@en ;
+    beam:hasData res:cleanData,
+        res:dataProfile,
+        res:featureData,
+        res:onlineNewsCSV,
+        res:predictionResults,
+        res:rawData,
+        res:testData ;
+    beam:hasModel res:sharesPredictionModel ;
+    beam:hasProcess res:dataCleaning,
+        res:dataExploration,
+        res:dataIngestion,
+        res:featureEngineering,
+        res:modelEvaluation,
+        res:modelTraining,
+        res:resultVisualisation ;
+    beam:hasTechnicalObjective res:predictArticleSharesBeforePublication ;
+    beam:hasTechnicalRisk res:dataQualityIssues,
+        res:heavyTailedTargetDistortsTraining,
+        res:popularityBiasAgainstSmallChannels ;
+    beam:profileMetric beam:distinctValues,
+        beam:maximum,
+        beam:mean,
+        beam:median,
+        beam:minimum,
+        beam:missingValues,
+        beam:rowCount,
+        beam:standardDeviation .
+
+res:channelErrorRatio a beam:EvaluationMetric ;
+    rdfs:label "Channel error ratio"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:maxInclusive 150.0 ;
+            qudt:unit unit:PERCENT ] .
+
+res:clearlyBetterThanTheMeanBaseline a beam:SuccessCriteria ;
+    rdfs:label "Clearly better than the mean baseline"@en ;
+    beam:evaluationMetric res:r2OnLogShares ;
+    rdfs:comment "R-squared on log10 shares, test set"@en .
+
+res:comparableErrorAcrossChannels a beam:SuccessCriteria ;
+    rdfs:label "Comparable error across channels"@en ;
+    beam:evaluationMetric res:channelErrorRatio ;
+    rdfs:comment "Worst channel vs overall error."@en .
+
+res:dataQualityIssues a beamr:Risk ;
+    rdfs:label "Data quality issues"@en ;
+    beam:impact "Medium" ;
+    beam:likelihood "High" ;
+    beam:successCriteria res:enoughPlausibleRowsToTrustTraining ;
+    rdfs:comment "Corrupt rows, zero-content articles, sentinel values, missing channel."@en .
+
+res:dataQualityScore a beam:EvaluationMetric ;
+    rdfs:label "Data quality score"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:minInclusive 95.0 ;
+            qudt:unit unit:PERCENT ] .
+
+res:enoughPlausibleRowsToTrustTraining a beam:SuccessCriteria ;
+    rdfs:label "Enough plausible rows to trust training"@en ;
+    beam:evaluationMetric res:dataQualityScore ;
+    rdfs:comment "Rows passing plausibility checks after cleaning."@en .
+
+res:fastEnoughForTheEditorialDashboard a beam:SuccessCriteria ;
+    rdfs:label "Fast enough for the editorial dashboard"@en ;
+    beam:evaluationMetric res:predictionTimePerArticle ;
+    rdfs:comment "Per article, average on test data."@en .
+
+res:heavyTailedTargetDistortsTraining a beamr:Risk ;
+    rdfs:label "Heavy-tailed target distorts training"@en ;
+    beam:impact "High" ;
+    beam:likelihood "High" ;
+    beam:successCriteria res:robustOnTypicalArticles ;
+    rdfs:comment "Viral outliers dominate squared losses."@en .
+
+res:medianAbsolutePercentageError a beam:EvaluationMetric ;
+    rdfs:label "Median absolute percentage error"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:maxInclusive 60.0 ;
+            qudt:unit unit:PERCENT ] .
+
+res:noSystematicOverOrUnderPrediction a beam:SuccessCriteria ;
+    rdfs:label "No systematic over- or under-prediction"@en ;
+    beam:evaluationMetric res:shareOfOverPredictions ;
+    rdfs:comment "Over- and under-prediction balance."@en .
+
+res:popularityBiasAgainstSmallChannels a beamr:Risk ;
+    rdfs:label "Popularity bias against small channels"@en ;
+    beam:impact "High" ;
+    beam:likelihood "Medium" ;
+    beam:successCriteria res:comparableErrorAcrossChannels ;
+    rdfs:comment "Model under-serves minority channels and reinforces clickbait."@en .
+
+res:predictArticleSharesBeforePublication a beam:TechnicalObjective ;
+    rdfs:label "Predict article shares before publication"@en ;
+    beam:contributesTo res:increaseAudienceReachOfPublishedArticles ;
+    beam:successCriteria res:clearlyBetterThanTheMeanBaseline,
+        res:fastEnoughForTheEditorialDashboard,
+        res:noSystematicOverOrUnderPrediction,
+        res:withinFactor2ForAtLeastHalfOfTheArticles ;
+    rdfs:comment "Regression on log-transformed shares"@en .
+
+res:predictionTimePerArticle a beam:EvaluationMetric ;
+    rdfs:label "Prediction time per article"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:maxExclusive 10.0 ;
+            qudt:unit unit:MilliSEC ] .
+
+res:r2OnLogShares a beam:EvaluationMetric ;
+    rdfs:label "R2 on log shares"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:minInclusive 0.10 ;
+            qudt:unit unit:UNITLESS ] .
+
+res:robustOnTypicalArticles a beam:SuccessCriteria ;
+    rdfs:label "Robust on typical articles"@en ;
+    beam:evaluationMetric res:medianAbsolutePercentageError ;
+    rdfs:comment "Error on the non-viral majority stays bounded."@en .
+
+res:shareOfOverPredictions a beam:EvaluationMetric ;
+    rdfs:label "Share of over predictions"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:maxExclusive 60.0 ;
+            qudt:minExclusive 40.0 ;
+            qudt:unit unit:PERCENT ] .
+
+res:shareWithinFactor2 a beam:EvaluationMetric ;
+    rdfs:label "Share within factor 2"@en ;
+    beam:threshold [ a qudt:QuantityValue ;
+            qudt:minInclusive 50.0 ;
+            qudt:unit unit:PERCENT ] .
+
+res:withinFactor2ForAtLeastHalfOfTheArticles a beam:SuccessCriteria ;
+    rdfs:label "Within factor 2 for at least half of the articles"@en ;
+    beam:evaluationMetric res:shareWithinFactor2 ;
+    rdfs:comment "Prediction between 0.5x and 2x actual shares, on test data"@en .
+
+res:increaseAudienceReachOfPublishedArticles a beam:BusinessObjective ;
+    rdfs:label "Increase audience reach of published articles"@en ;
+    beam:successCriteria res:averageSharesPerArticleUp10Percent ;
+    rdfs:comment "Editors place and promote articles using predicted shares"@en .
+
+res:onlineNewsCSV a beam:Data,
+        sc:Dataset ;
+    rdfs:label "Online News CSV"@en ;
+    beam:usedBy res:dataIngestion ;
+    sc:description "Statistics of 39,644 Mashable.com articles published Jan 2013 - Jan 2015 with their number of social shares; 61 attributes (58 predictive, url and timedelta non-predictive, target = shares); no missing values. Fernandes, Vinagre & Cortez, EPIA 2015."@en ;
+    sc:license <https://creativecommons.org/licenses/by/4.0/> ;
+    sc:name "Online News Popularity"@en ;
+    sc:url <https://archive.ics.uci.edu/dataset/332/online+news+popularity> .
+
+res:resultVisualisation a beam:Process ;
+    rdfs:label "Result Visualisation"@en ;
+    beam:use res:predictionResults .
+
+res:student_a a beam:Stakeholder,
+        bi:Student ;
+    rdfs:label "Student A"@en ;
+    bi:studentId "12551216" ;
+    bi:studentRole bi:StudentA .
+
+res:student_b a beam:Stakeholder,
+        bi:Student ;
+    rdfs:label "Student B"@en ;
+    bi:studentId "12402398" ;
+    bi:studentRole bi:StudentB .
+
+res:cleanData a beam:Data ;
+    rdfs:label "Clean Data"@en ;
+    beam:producedBy res:dataCleaning ;
+    beam:usedBy res:featureEngineering .
+
+res:dataExploration a beam:Process ;
+    rdfs:label "Data Exploration"@en ;
+    beam:produce res:dataProfile ;
+    beam:use res:rawData .
+
+res:dataIngestion a beam:Process ;
+    rdfs:label "Data Ingestion"@en ;
+    beam:produce res:rawData ;
+    beam:use res:onlineNewsCSV .
+
+res:dataProfile a beam:Data ;
+    rdfs:label "Data Profile"@en ;
+    beam:producedBy res:dataExploration ;
+    beam:usedBy res:dataCleaning .
+
+res:featureData a beam:Data ;
+    rdfs:label "Feature Data"@en ;
+    beam:producedBy res:featureEngineering ;
+    beam:usedBy res:modelTraining .
+
+res:featureEngineering a beam:Engineer ;
+    rdfs:label "Feature Engineering"@en ;
+    beam:produce res:featureData ;
+    beam:use res:cleanData .
+
+res:modelTraining a beam:Train ;
+    rdfs:label "Model Training"@en ;
+    beam:produce res:sharesPredictionModel ;
+    beam:use res:featureData .
+
+res:predictionResults a beam:Data ;
+    rdfs:label "Prediction Results"@en ;
+    beam:producedBy res:modelEvaluation ;
+    beam:usedBy res:resultVisualisation .
+
+res:sharesPredictionModel a beam:Model ;
+    rdfs:label "Shares Prediction Model"@en ;
+    beam:producedBy res:modelTraining ;
+    beam:usedBy res:modelEvaluation .
+
+res:testData a beam:Data ;
+    rdfs:label "Test Data"@en ;
+    beam:producedBy res:dataCleaning ;
+    beam:usedBy res:modelEvaluation .
+
+res:modelEvaluation a beam:Infer ;
+    rdfs:label "Model Evaluation"@en ;
+    beam:produce res:predictionResults ;
+    beam:use res:sharesPredictionModel,
+        res:testData .
+
+res:rawData a beam:Data ;
+    rdfs:label "Raw Data"@en ;
+    beam:producedBy res:dataIngestion ;
+    beam:usedBy res:dataCleaning,
+        res:dataExploration .
+
+res:dataCleaning a beam:Transform ;
+    rdfs:label "Data Cleaning"@en ;
+    beam:produce res:cleanData,
+        res:testData ;
+    beam:use res:dataProfile,
+        res:rawData .
+

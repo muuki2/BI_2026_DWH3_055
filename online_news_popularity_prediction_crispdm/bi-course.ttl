@@ -1,0 +1,100 @@
+@prefix beam: <http://w3id.org/beam/core#>.
+@prefix bi: <http://w3id.org/beam/ext-bi#>.
+@prefix dct: <http://purl.org/dc/terms/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix owl: <http://www.w3.org/2002/07/owl#>.
+@prefix prov: <http://www.w3.org/ns/prov#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix sc: <https://schema.org/>.
+@prefix vann: <http://purl.org/vocab/vann/>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+# Terms of the TU Wien Business Intelligence course assignment: the group and its two students,
+# and how the code students write in their notebook is tied to the project model. Everything that
+# holds for any BEAM project is in beam-core.ttl; only what exists because of the assignment is here.
+
+# ---------------------------------------------------------------
+# Ontology header
+# ---------------------------------------------------------------
+<http://w3id.org/beam/ext-bi#> a owl:Ontology ;
+    dct:title "BEAM extension for the BI course assignment"@en ;
+    dct:description "Course-specific terms used by the CRISP-DM notebook export of Tool4Boxology for the TU Wien Business Intelligence course: the group, its two students, and the bindings between notebook cells and the project model. Extends BEAM; terms that hold for any BEAM project belong in BEAM itself."@en ;
+    dct:creator [ a foaf:Person ; foaf:name "Fajar J. Ekaputra" ] ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:modified "2026-12-06"^^xsd:date ;
+    vann:preferredNamespacePrefix "bi" ;
+    vann:preferredNamespaceUri "http://w3id.org/beam/ext-bi#" ;
+    owl:versionInfo "0.1.0" ;
+    owl:imports <http://w3id.org/beam/core#> .
+
+# ---------------------------------------------------------------
+# Groups and students
+# ---------------------------------------------------------------
+
+bi:groupNumber a owl:DatatypeProperty ;
+    rdfs:label "group number"@en ;
+    rdfs:domain beam:Project ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The number of the course group that does the project, as entered in the download form (digits only)."@en .
+
+bi:Student a owl:Class ;
+    rdfs:label "Student"@en ;
+    rdfs:subClassOf beam:Stakeholder, prov:Person ;
+    rdfs:comment "One of the two students of a course group (Student A or Student B), and a stakeholder of the group's project."@en .
+
+bi:hasStudent a owl:ObjectProperty ;
+    rdfs:label "has student"@en ;
+    rdfs:domain beam:Project ;
+    rdfs:subPropertyOf beam:hasStakeholder ;
+    rdfs:range bi:Student ;
+    rdfs:comment "Relates a group project to a student of the group, who is one of its stakeholders."@en .
+
+bi:studentId a owl:DatatypeProperty ;
+    rdfs:label "student ID"@en ;
+    rdfs:domain bi:Student ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The student's ID (matriculation number)."@en .
+
+bi:StudentRole a owl:Class ;
+    rdfs:label "Student role"@en ;
+    rdfs:comment "The part a student takes in the group assignment."@en ;
+    owl:oneOf (bi:StudentA bi:StudentB) .
+
+bi:StudentA a bi:StudentRole ;
+    rdfs:label "Student A"@en .
+
+bi:StudentB a bi:StudentRole ;
+    rdfs:label "Student B"@en .
+
+bi:studentRole a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "student role"@en ;
+    rdfs:domain bi:Student ;
+    rdfs:range bi:StudentRole ;
+    rdfs:comment "The student's role in the group: Student A or Student B."@en .
+
+# ---------------------------------------------------------------
+# Notebook bindings (written by project2nb.py to-ttl)
+# ---------------------------------------------------------------
+
+bi:implements a owl:ObjectProperty ;
+    rdfs:label "implements"@en ;
+    rdfs:domain sc:SoftwareSourceCode ;
+    rdfs:comment "Relates the code a student wrote in a notebook cell to the model element the cell stands for (a process, or an install, setup, data collection, results or report cell)."@en .
+
+bi:cellRole a owl:DatatypeProperty ;
+    rdfs:label "cell role"@en ;
+    rdfs:domain sc:SoftwareSourceCode ;
+    rdfs:range [
+        a rdfs:Datatype ;
+        owl:oneOf ( "setup_install" "setup_project" "setup_system" "business_understanding" "data_collection"
+                    "process" "results" "report" )
+    ] ;
+    rdfs:comment """The kind of notebook cell the code belongs to, one of:
+setup_install: Install libraries, the libraries the notebook uses (implements res:installLibraries);
+setup_project: Project setup (implements the beam:Project);
+setup_system: System setup (implements the beam:System);
+business_understanding: stakeholders, objectives, risks and success criteria (implements res:businessUnderstanding);
+data_collection: Initial data collection, only when the form names source datasets (implements res:initialDataCollection);
+process: one cell per process box, in data-flow order (implements that beam:Process);
+results: metric values and the execution bundle (implements res:compileResults);
+report: the project report (implements res:projectReport)."""@en .
