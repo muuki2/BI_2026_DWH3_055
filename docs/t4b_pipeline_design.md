@@ -121,13 +121,19 @@ are not needed for the CRISP-DM export.)
 |---|---|---|
 | `id-data` (blue rectangle) | beam:Data | Online News CSV, Raw Data, Data Profile, Clean Data, Feature Data, Test Data, Prediction Results |
 | `id-model` (purple hexagon, "AI & Models") | beam:Model | Shares Prediction Model |
-| any process shape, type switched to **Process** via the badge above the box (no own palette item; slide 32: "the badge above a box or card changes its type") | beam:Process | Data Ingestion, Data Exploration, Results Visualization |
+| `id-process` (grey, first item in Processes & Actions — only visible in **BEAM View**; if missing, click "BEAM View" in the toolbar and/or hard-refresh the page) | beam:Process | Data Ingestion, Data Exploration, Results Visualization |
 | `id-transform` (yellow) | beam:Transform | Data Cleaning |
 | `id-engineering` | beam:Engineer | Feature Engineering |
 | `id-training` (orange) | beam:Train | Model Training |
 | `id-deduce` (pink, the plain one) | beam:Infer | Model Evaluation |
 | `nn:deduce`, `ss:deduce`, `co:deduce`, `infe:deduce` | Infer subtypes | **not used** — plain deduce is right for scikit-learn inference |
 | `id-symbol` (green), `id-actor` (triangle) | full BEAM only | **not used** — the CRISP-DM export ignores them |
+
+The student manual is in the repo root (`BI_T4B_manual_061226.pdf`); Steps
+2–8 cover cards, boxes, thresholds, saving the `.boxology` file and the
+CRISP-DM export. The tool keeps the drawing only in the local browser:
+**Save the `.boxology` file after every larger change** (it also stores the
+download-form entries) — it is part of the final submission zip.
 
 Plus the **cards** (palette sections *BEAM Annotation* and *BEAM Risk*):
 1 System card, 1 Business Objective, 1 Technical Objective (both are Context
