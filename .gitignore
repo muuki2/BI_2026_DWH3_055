@@ -23,3 +23,5 @@ report/*.synctex.gz
 # assignment PDFs (course material, not ours to redistribute)
 *.pdf
 !report/report.pdf
+# the notebook's auto-generated project report is ours - keep it
+!online_news_popularity_prediction_crispdm/provenance/*/report.pdf
