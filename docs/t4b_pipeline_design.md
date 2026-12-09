@@ -111,6 +111,35 @@ Process boxes (rectangles) and arrows (`use →` into the box, `produce →` out
 | 6 | Model Evaluation | Infer | Shares Prediction Model, Test Data | Prediction Results | Evaluation |
 | 7 | Results Visualization | Process | Prediction Results | — (no output ⇒ deployment box) | Deployment |
 
+### Which T4B palette item to use for each box
+
+(BEAM manual pp. 23–30: the process type decides the CRISP-DM phase; Infer
+steps are the pink *deduce* shapes; Symbol and Actor belong to full BEAM and
+are not needed for the CRISP-DM export.)
+
+| Palette item | BEAM type | Use for |
+|---|---|---|
+| `id-data` (blue rectangle) | beam:Data | Online News CSV, Raw Data, Data Profile, Clean Data, Feature Data, Test Data, Prediction Results |
+| `id-model` (purple hexagon, "AI & Models") | beam:Model | Shares Prediction Model |
+| grey process box (`id-process`) | beam:Process | Data Ingestion, Data Exploration, Results Visualization |
+| `id-transform` (yellow) | beam:Transform | Data Cleaning |
+| `id-engineering` | beam:Engineer | Feature Engineering |
+| `id-training` (orange) | beam:Train | Model Training |
+| `id-deduce` (pink, the plain one) | beam:Infer | Model Evaluation |
+| `nn:deduce`, `ss:deduce`, `co:deduce`, `infe:deduce` | Infer subtypes | **not used** — plain deduce is right for scikit-learn inference |
+| `id-symbol` (green), `id-actor` (triangle) | full BEAM only | **not used** — the CRISP-DM export ignores them |
+
+Plus the **cards** (separate palette section): 1 Business Objective, 1
+Technical Objective, 3 Risk cards, 6 Success Criteria cards, 7 Evaluation
+Metric cards with thresholds — contents in section 4, connected
+objective/risk → success criterion → metric (diagram checklist items 1–3).
+
+Flow rules (manual p. 27): data boxes and process boxes must alternate —
+never two data boxes or two process boxes connected directly; the Model is
+its own box with an arrow into the Infer step; one process may have several
+outputs (Feature Engineering → Feature Data + Test Data). Our pipeline:
+**15 boxes, 16 arrows.**
+
 Notes:
 - Data Profile flows into Data Cleaning on purpose: the exploration findings
   (broken row, zero-content articles, keyword sentinels) justify the cleaning
