@@ -1,0 +1,14 @@
+# 188.429 Business Intelligence WS2026 - Assignment 3, Group 055
+# Python 3.10+. Install into a virtual environment:
+#   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.5
+matplotlib>=3.8
+seaborn>=0.13
+ucimlrepo>=0.0.7
+jupyterlab>=4.2
+ipykernel>=6.29
+# Provenance (used by the T4B-generated notebook)
+rdflib>=7.0
+starvers @ git+https://github.com/AllStarsAT/starvers.git

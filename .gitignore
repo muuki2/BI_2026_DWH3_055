@@ -1,0 +1,20 @@
+# environment
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+
+# raw data is downloaded by src/download_data.py (and by the notebook's
+# Initial data collection cell) - not versioned, 24 MB
+data/raw/
+
+# LaTeX build artifacts
+report/*.aux
+report/*.log
+report/*.out
+report/*.synctex.gz
+
+# assignment PDFs (course material, not ours to redistribute)
+*.pdf
+!report/report.pdf
