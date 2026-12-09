@@ -33,6 +33,48 @@ AUC 0.73 at threshold 1400 — remains our literature anchor for Section 5.)
 
 ## 3. The drawing: boxes and arrows
 
+Overview of the drawing (rounded = Data boxes, hexagon = Model box,
+rectangles = process boxes; arrows are `beam:use` into a process and
+`beam:produce` out of it). Renders in VS Code preview / GitLab / GitHub:
+
+```mermaid
+flowchart LR
+    subgraph DU["Data Understanding"]
+        CSV(["Online News CSV<br/><i>sc:Dataset</i>"]) --> ING["Data Ingestion<br/><i>beam:Process</i>"]
+        ING --> RAW(["Raw Data"])
+        RAW --> EXP["Data Exploration<br/><i>beam:Process</i>"]
+        EXP --> PROF(["Data Profile"])
+    end
+    subgraph DP["Data Preparation"]
+        CLEAN["Data Cleaning<br/><i>beam:Transform</i>"] --> CD(["Clean Data"])
+        CD --> FE["Feature Engineering<br/><i>beam:Engineer</i>"]
+        FE --> FD(["Feature Data"])
+        FE --> TD(["Test Data"])
+    end
+    RAW --> CLEAN
+    PROF --> CLEAN
+    subgraph MO["Modeling"]
+        TRAIN["Model Training<br/><i>beam:Train</i>"] --> MODEL{{"Shares Prediction Model<br/><i>beam:Model</i>"}}
+    end
+    FD --> TRAIN
+    subgraph EV["Evaluation"]
+        EVAL["Model Evaluation<br/><i>beam:Infer</i>"] --> PRED(["Prediction Results"])
+    end
+    MODEL --> EVAL
+    TD --> EVAL
+    subgraph DE["Deployment"]
+        VIZ["Results Visualization<br/><i>beam:Process</i><br/>(no output)"]
+    end
+    PRED --> VIZ
+
+    classDef data fill:#cce3fd,stroke:#1b64be,color:#191919
+    classDef model fill:#f2e4c9,stroke:#8a6d1a,color:#191919
+    classDef proc fill:#ffffff,stroke:#666666,color:#191919
+    class CSV,RAW,PROF,CD,FD,TD,PRED data
+    class MODEL model
+    class ING,EXP,CLEAN,FE,TRAIN,EVAL,VIZ proc
+```
+
 Data/Model boxes (ellipses), with the variable name the notebook will derive:
 
 | Box label | Type | Variable |
