@@ -121,7 +121,7 @@ are not needed for the CRISP-DM export.)
 |---|---|---|
 | `id-data` (blue rectangle) | beam:Data | Online News CSV, Raw Data, Data Profile, Clean Data, Feature Data, Test Data, Prediction Results |
 | `id-model` (purple hexagon, "AI & Models") | beam:Model | Shares Prediction Model |
-| grey process box (`id-process`) | beam:Process | Data Ingestion, Data Exploration, Results Visualization |
+| any process shape, type switched to **Process** via the badge above the box (no own palette item; slide 32: "the badge above a box or card changes its type") | beam:Process | Data Ingestion, Data Exploration, Results Visualization |
 | `id-transform` (yellow) | beam:Transform | Data Cleaning |
 | `id-engineering` | beam:Engineer | Feature Engineering |
 | `id-training` (orange) | beam:Train | Model Training |
@@ -129,10 +129,15 @@ are not needed for the CRISP-DM export.)
 | `nn:deduce`, `ss:deduce`, `co:deduce`, `infe:deduce` | Infer subtypes | **not used** — plain deduce is right for scikit-learn inference |
 | `id-symbol` (green), `id-actor` (triangle) | full BEAM only | **not used** — the CRISP-DM export ignores them |
 
-Plus the **cards** (separate palette section): 1 Business Objective, 1
-Technical Objective, 3 Risk cards, 6 Success Criteria cards, 7 Evaluation
-Metric cards with thresholds — contents in section 4, connected
-objective/risk → success criterion → metric (diagram checklist items 1–3).
+Plus the **cards** (palette sections *BEAM Annotation* and *BEAM Risk*):
+1 System card, 1 Business Objective, 1 Technical Objective (both are Context
+cards — pick the subtype with the badge above the card), 3 Risk cards
+(impact/likelihood by double-click), 6 Success Criteria cards, 7 Evaluation
+Metric cards — contents in section 4, connected objective/risk → success
+criterion → metric. Thresholds: double-click the metric → Add property →
+threshold → enter the bare number (`85`, not `85%`), pick the comparison,
+*Add other bound* for the 40–60 range; unit `%`, a QUDT code like `MilliSEC`,
+or empty (for R²). Keep **Rules: ON** while drawing.
 
 Flow rules (manual p. 27): data boxes and process boxes must alternate —
 never two data boxes or two process boxes connected directly; the Model is
