@@ -107,8 +107,8 @@ data_box(92, 90, "Data Profile")
 proc_box(73, 68, "Data Cleaning", "beam:Transform")
 data_box(54, 68, "Clean Data")
 proc_box(35, 68, "Feature Engineering", "beam:Engineer")
-data_box(14, 73, "Feature Data")
-data_box(14, 61.5, "Test Data")
+data_box(14, 70, "Feature Data")
+data_box(87.5, 59.5, "Test Data")
 
 # --- Modeling ----------------------------------------------------------------
 proc_box(35, 47, "Model Training", "beam:Train")
@@ -128,8 +128,8 @@ DRAW_CLUSTERS = False
 CLUSTERS = [
     ("C1", ["Online News CSV", "Data Ingestion", "Raw Data"]),
     ("C2", ["Data Exploration", "Data Profile"]),
-    ("C3", ["Data Cleaning", "Clean Data"]),
-    ("C4", ["Feature Engineering", "Feature Data", "Test Data"]),
+    ("C3", ["Data Cleaning", "Clean Data", "Test Data"]),
+    ("C4", ["Feature Engineering", "Feature Data"]),
     ("C5", ["Model Training", "Shares Prediction Model"]),
     ("C6", ["Model Evaluation", "Prediction Results"]),
     ("C7", ["Results Visualization"]),
@@ -158,11 +158,11 @@ arrow("Data Profile", "Data Cleaning", rad=0.15)
 arrow("Data Cleaning", "Clean Data")
 arrow("Clean Data", "Feature Engineering")
 arrow("Feature Engineering", "Feature Data")
-arrow("Feature Engineering", "Test Data")
+arrow("Data Cleaning", "Test Data", rad=-0.15)
 arrow("Feature Data", "Model Training", rad=-0.12)
 arrow("Model Training", "Shares Prediction Model")
 arrow("Shares Prediction Model", "Model Evaluation")
-arrow("Test Data", "Model Evaluation", rad=0.25)
+arrow("Test Data", "Model Evaluation", rad=-0.1)
 arrow("Model Evaluation", "Prediction Results")
 arrow("Prediction Results", "Results Visualization")
 

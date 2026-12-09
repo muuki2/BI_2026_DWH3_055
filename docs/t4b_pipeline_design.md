@@ -56,9 +56,9 @@ flowchart LR
     end
     subgraph DP["Data Preparation"]
         CLEAN["Data Cleaning<br/><i>beam:Transform</i>"] --> CD(["Clean Data"])
+        CLEAN --> TD(["Test Data"])
         CD --> FE["Feature Engineering<br/><i>beam:Engineer</i>"]
         FE --> FD(["Feature Data"])
-        FE --> TD(["Test Data"])
     end
     RAW --> CLEAN
     PROF --> CLEAN
@@ -105,8 +105,8 @@ Process boxes (rectangles) and arrows (`use →` into the box, `produce →` out
 |---|---|---|---|---|---|
 | 1 | Data Ingestion | Process | Online News CSV | Raw Data | Data Understanding |
 | 2 | Data Exploration | Process | Raw Data | Data Profile | Data Understanding |
-| 3 | Data Cleaning | Transform | Raw Data, Data Profile | Clean Data | Data Preparation |
-| 4 | Feature Engineering | Engineer | Clean Data | Feature Data, Test Data | Data Preparation |
+| 3 | Data Cleaning | Transform | Raw Data, Data Profile | Clean Data, Test Data | Data Preparation |
+| 4 | Feature Engineering | Engineer | Clean Data | Feature Data | Data Preparation |
 | 5 | Model Training | Train | Feature Data | Shares Prediction Model | Modeling |
 | 6 | Model Evaluation | Infer | Shares Prediction Model, Test Data | Prediction Results | Evaluation |
 | 7 | Results Visualization | Process | Prediction Results | — (no output ⇒ deployment box) | Deployment |
@@ -163,8 +163,8 @@ one cluster; arrows crossing cluster borders are normal.
 |---|---|
 | C1 | Online News CSV, **Data Ingestion**, Raw Data |
 | C2 | **Data Exploration**, Data Profile |
-| C3 | **Data Cleaning**, Clean Data |
-| C4 | **Feature Engineering**, Feature Data, Test Data |
+| C3 | **Data Cleaning**, Clean Data, Test Data |
+| C4 | **Feature Engineering**, Feature Data |
 | C5 | **Model Training**, Shares Prediction Model |
 | C6 | **Model Evaluation**, Prediction Results |
 | C7 | **Results Visualization** (alone) |
@@ -178,10 +178,13 @@ Notes:
 - Data Profile flows into Data Cleaning on purpose: the exploration findings
   (broken row, zero-content articles, keyword sentinels) justify the cleaning
   steps, and the arrow makes that machine-readable.
-- Feature Engineering produces both Feature Data (train+validation) and Test
-  Data, so the test split goes through identical feature transformations.
-  The train/validation split itself happens inside Model Training (Section 4c,
-  final submission) and will be documented there.
+- Data Cleaning (a Transform) produces both Clean Data (train+validation) and
+  Test Data: the Boxology rule allows several outputs for a Transform but
+  exactly one for an Engineer, and this is also the worked example's shape.
+  The Model Evaluation cell re-applies the feature mapping to the test rows in
+  code (as the manual's own example does), so train and test get identical
+  features. The train/validation split happens inside Model Training
+  (Section 4c, final submission) and will be documented there.
 
 ## 4. Objectives, success criteria, metrics (enter in T4B)
 
