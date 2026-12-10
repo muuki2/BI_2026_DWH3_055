@@ -10,5 +10,5 @@ ucimlrepo>=0.0.7
 jupyterlab>=4.2
 ipykernel>=6.29
 # Provenance (used by the T4B-generated notebook)
-rdflib>=7.0
+rdflib>=6.2.0
 starvers @ git+https://github.com/AllStarsAT/starvers.git
