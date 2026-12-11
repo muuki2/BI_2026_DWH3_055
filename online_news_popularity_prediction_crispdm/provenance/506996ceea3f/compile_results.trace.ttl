@@ -1,0 +1,30 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr055/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:exec_506996ceea3f_compile_results
+    a prov:Activity ;
+    rdfs:label "Compile results"@en ;
+    prov:startedAtTime "2026-12-11T17:50:44+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-11T17:50:44+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "0.00014"^^xsd:decimal ;
+    prov:used res:exec_506996ceea3f_rawData, res:exec_506996ceea3f_dataProfile, res:exec_506996ceea3f_cleanData, res:exec_506996ceea3f_testData, res:exec_506996ceea3f_featureData ;
+    prov:wasAssociatedWith res:student_b, res:exec_506996ceea3f_environment ;
+    rdfs:comment "phase: -; status: ok"@en ;
+    sc:codeRepository <https://github.com/muuki2/BI_2026_DWH3_055> ;
+    sc:license <https://spdx.org/licenses/MIT> ;
+    rdfs:comment "Interim submission for 11 December 2026. Business Understanding, Data Understanding and Data Preparation have been implemented. Model training, model evaluation and deployment are reserved for the final submission in January 2027."@en ;
+    rdfs:comment "Performance metric values are intentionally left unmeasured at this stage because the final prediction model has not yet been trained or evaluated."@en ;
+    rdfs:comment "Data preparation retained 37401 observations, including 29874 training and validation observations and 7527 independent test observations. Feature engineering produced 53 selected predictors."@en ;
+    rdfs:comment "Runs after the interim hand-in of 11 December 2026 repeat the same data understanding and data preparation code. They add the repository and the code licence to every step and file Data Exploration under data understanding. Run 50efdc3e8fa6 kept its traces in provenance/ only, because the executing machine could not verify the TLS certificate of the triplestore; the notebook was therefore run once more."@en .
+

@@ -1,0 +1,562 @@
+\documentclass[sigplan,screen,nonacm]{acmart}
+\usepackage{longtable,tabularx,multicol,balance}
+\definecolor{met}{HTML}{1A7F37}
+\definecolor{notmet}{HTML}{CF222E}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\settopmatter{printfolios=true}
+\begin{document}
+\title{Online News Popularity Prediction}
+\subtitle{CRISP-DM project report}
+\author{Murat Kolic}
+\affiliation{\department{Student ID 12551216}\institution{TU Wien}\country{Austria}}
+\author{Julia Bogdani}
+\affiliation{\department{Student ID 12402398}\institution{TU Wien}\country{Austria}}
+\renewcommand{\shortauthors}{Murat Kolic and Julia Bogdani}
+\begin{abstract}
+This interim report presents the business understanding, data understanding and data preparation phases of an online news popularity prediction project following the CRISP-DM methodology. The original dataset contains 39,644 articles and 61 attributes. After data cleaning, 37,401 observations were retained. Six additional predictive features and a logarithmic target were created, resulting in 53 selected predictors. The processing steps and methodological decisions are documented using PROV-O. Model training and evaluation are reserved for the final submission in January 2027.
+\end{abstract}
+\keywords{CRISP-DM, Online News Popularity, Data Analytics, Feature Engineering, PROV-O, Machine Learning}
+\maketitle
+\balance
+
+\section{Run summary}
+This report was generated from the PROV-O execution bundle of run \texttt{506996ceea3f}. The run executed 6 notebook cells without errors. 0 of 0 metrics met their threshold. The project was drawn in the BEAM notation~\cite{beam} with Tool4Boxology~\cite{tool4boxology}; the notebook follows the phases of CRISP-DM~\cite{crispdm} and records every cell's run with PROV-O~\cite{provo}. Appendix~\ref{app:pipeline} lists every cell's run, Appendix~\ref{app:values} the values the cells produced, Appendix~\ref{app:profiles} the data profiles of the tables, and Appendices~\ref{app:environment} and~\ref{app:files} the software environment and the provenance files.
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\captionof{table}{The run this report is about}
+\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Project & Online News Popularity Prediction (\texttt{res:\allowbreak{}bi2025\_\allowbreak{}project}) \\
+Students & Student A (12551216) and Student B (12402398), group 055 \\
+Run & \texttt{506996ceea3f} \\
+Execution bundle & \texttt{provenance/\allowbreak{}506996ceea3f/\allowbreak{}execution\_\allowbreak{}bundle.\allowbreak{}ttl} (11,783 triples) \\
+Generated & 2026-12-11 17:50:44+01:00 \\
+Git commit & \texttt{e96f5517\allowbreak{}20c6b075\allowbreak{}af23bf27\allowbreak{}d7a1104d\allowbreak{}409b8773} \\
+Environment & Python 3.10.11 on macOS-26.6.2-arm64-arm-64bit \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\section{Business understanding}
+\subsection{Stakeholders}
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\captionof{table}{The project's stakeholders and the cells each of them ran}
+\small
+\begin{tabularx}{\linewidth}{@{}L{1.6cm}L{2cm}Y@{}}
+\toprule
+\textbf{Name} & \textbf{IRI} & \textbf{Cells run} \\
+\midrule
+Murat Kolic & \texttt{res:\allowbreak{}student\_\allowbreak{}a} & Describe the datasets, Data Ingestion, Data Exploration \\
+Julia Bogdani & \texttt{res:\allowbreak{}student\_\allowbreak{}b} & Describe the datasets, Data Exploration, Data Cleaning, Feature Engineering, Compile results \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\subsection{Business objectives}
+\begin{itemize}
+\item \textbf{Increase audience reach of published articles}
+\begin{itemize}
+\item Average shares per article up 10 percent (measured by Average Shares Uplift): \emph{not evaluated}
+\end{itemize}
+\end{itemize}
+\subsection{Technical objectives}
+\begin{itemize}
+\item \textbf{Predict article shares before publication}
+\begin{itemize}
+\item Clearly better than the mean baseline (measured by R2 on log shares): \emph{not evaluated}
+\item Fast enough for the editorial dashboard (measured by Prediction time per article): \emph{not evaluated}
+\item No systematic over- or under-prediction (measured by Share of over predictions): \emph{not evaluated}
+\item Within factor 2 for at least half of the articles (measured by Share within factor 2): \emph{not evaluated}
+\end{itemize}
+\end{itemize}
+\subsection{Risks}
+\begin{itemize}
+\item \textbf{Data quality issues}, impact Medium, likelihood High
+\begin{itemize}
+\item Enough plausible rows to trust training (measured by Data quality score): \emph{not evaluated}
+\end{itemize}
+\item \textbf{Heavy-tailed target distorts training}, impact High, likelihood High
+\begin{itemize}
+\item Robust on typical articles (measured by Median absolute percentage error): \emph{not evaluated}
+\end{itemize}
+\item \textbf{Popularity bias against small channels}, impact High, likelihood Medium
+\begin{itemize}
+\item Comparable error across channels (measured by Channel error ratio): \emph{not evaluated}
+\end{itemize}
+\end{itemize}
+\section{Data understanding}
+The data profiles of the tables the cells produced from these datasets are in Appendix~\ref{app:profiles}.
+\subsection{Source datasets}
+\paragraph{Online News Popularity}
+Statistics of 39,644 Mashable.com articles published Jan 2013 - Jan 2015 with their number of social shares; 61 attributes (58 predictive, url and timedelta non-predictive, target = shares); no missing values. Fernandes, Vinagre \& Cortez, EPIA 2015. Source:~\cite{data:onlineNewsCSV}.
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\captionof{table}{Source dataset: Online News Popularity}
+\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Dataset & \texttt{res:\allowbreak{}onlineNewsCSV} \\
+URL & \url{https://archive.ics.uci.edu/dataset/332/online+news+popularity} \\
+License & \url{https://creativecommons.org/licenses/by/4.0/} \\
+File & \texttt{OnlineNewsPopularity.\allowbreak{}csv} \\
+Size & 24311769 B, 39,644 rows, 61 columns \\
+SHA-256 & \texttt{b66d9088\allowbreak{}632308cc\allowbreak{}27fa35af\allowbreak{}847650d1\allowbreak{}74a5a505\allowbreak{}03987c4e\allowbreak{}511de94a\allowbreak{}99d1c218} \\
+Note & Fetched as zip from the UCI static endpoint https://\allowbreak{}archive.ics.uci.edu/\allowbreak{}static/\allowbreak{}public/\allowbreak{}332/\allowbreak{}online+\allowbreak{}news+\allowbreak{}popularity.zip; SHA-256 of the CSV verified against the value recorded at first download (2026-12-09). License CC BY 4.0. Cite: Fernandes, Vinagre \& Cortez, A Proactive Intelligent Decision Support System for Predicting the Popularity of Online News, EPIA 2015. \\
+Note & 39,644 articles x 61 attributes: 58 predictive, 2 non-predictive (url, timedelta), target = shares. All numeric, no missing values. Articles published on Mashable.com Jan 2013 - Jan 2015, shares counted at crawl time (2015-01-08). \\
+Note & The dataset will be used to predict online news popularity before publication and support editorial decision-making and promotional resource allocation. \\
+Note & The target variable is shares. The URL is an article identifier, while timedelta represents the number of days between publication and data collection. \\
+Note & The dataset contains historical observations from a single publisher. Therefore, its generalizability to other publishers and current reader behaviour cannot be assumed. \\
+Note & Differences in article observation periods may affect the comparability of share counts. Potential data leakage and feature availability before publication must be considered during data preparation. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\section{Evaluation}
+0 of 0 metrics met their threshold. The values they were computed from, and where those came from, are in Appendix~\ref{app:values}.
+\emph{None.}
+
+\begin{thebibliography}{99}
+\bibitem{beam} F.~J. Ekaputra, A. Prock, and E. Kiesling. 2025. Towards Supporting AI System Engineering with an Extended Boxology Notation. In \emph{KG-STAR Workshop at ESWC 2025} (CEUR Workshop Proceedings, Vol.~4018). \url{https://ceur-ws.org/Vol-4018/}
+\bibitem{tool4boxology} J.~E. Bendler, Y. Chudasama, M. Forghani, E. Iglesias, D. Purohit, J. Roney, A. ten Teije, F. van Harmelen, and M.-E. Vidal. 2026. Tool4Boxology: A Semantic Toolbox for Constructing and Analysing Neuro-Symbolic Architectures. In \emph{The Semantic Web: 23rd European Semantic Web Conference, ESWC 2026}. Springer, 191--211. \url{https://doi.org/10.1007/978-3-032-25159-6_11}
+\bibitem{crispdm} P. Chapman, J. Clinton, R. Kerber, T. Khabaza, T. Reinartz, C. Shearer, and R. Wirth. 2000. \emph{CRISP-DM 1.0: Step-by-step data mining guide}. SPSS.
+\bibitem{provo} T. Lebo, S. Sahoo, and D. McGuinness (Eds.). 2013. \emph{PROV-O: The PROV Ontology}. W3C Recommendation. \url{https://www.w3.org/TR/prov-o/}
+\bibitem{data:onlineNewsCSV} \emph{Online News Popularity}. Dataset. \url{https://archive.ics.uci.edu/dataset/332/online+news+popularity} License: \url{https://creativecommons.org/licenses/by/4.0/}
+\end{thebibliography}
+\appendix
+\onecolumn
+\section{Pipeline execution}\label{app:pipeline}
+Every cell's run is a \texttt{prov:Activity}; the values it produces are entities generated by it. Times are wall-clock start times; CPU is the cell's CPU time in seconds.
+{\footnotesize
+\begin{longtable}{@{}L{3cm}L{2.3cm}L{2.2cm}rrL{4.4cm}@{}}
+\toprule
+\textbf{Cell} & \textbf{Phase} & \textbf{By} & \textbf{Start} & \textbf{CPU s} & \textbf{Inputs $\rightarrow$ outputs} \\
+\midrule
+\endhead
+Describe the datasets & Data Understanding & Murat Kolic, Julia Bogdani & 17:50:29 & -- & OnlineNewsPopularity.csv $\rightarrow$ -- \\
+Data Ingestion & Data Understanding & Murat Kolic & 17:50:30 & 0.1143 & OnlineNewsPopularity.csv $\rightarrow$ raw\_\allowbreak{}\allowbreak{}data \\
+Data Exploration & Data Understanding & Murat Kolic, Julia Bogdani & 17:50:33 & 1.363 & raw\_\allowbreak{}\allowbreak{}data $\rightarrow$ data\_\allowbreak{}\allowbreak{}profile \\
+Data Cleaning & Data Preparation & Julia Bogdani & 17:50:35 & 0.04098 & raw\_\allowbreak{}\allowbreak{}data, data\_\allowbreak{}\allowbreak{}profile $\rightarrow$ clean\_\allowbreak{}\allowbreak{}data, test\_\allowbreak{}\allowbreak{}data \\
+Feature Engineering & Data Preparation & Julia Bogdani & 17:50:41 & 0.02834 & clean\_\allowbreak{}\allowbreak{}data $\rightarrow$ feature\_\allowbreak{}\allowbreak{}data \\
+Compile results & Results & Julia Bogdani & 17:50:44 & 0.00014 & raw\_\allowbreak{}\allowbreak{}data, data\_\allowbreak{}\allowbreak{}profile, clean\_\allowbreak{}\allowbreak{}data, test\_\allowbreak{}\allowbreak{}data, feature\_\allowbreak{}\allowbreak{}data $\rightarrow$ -- \\
+\bottomrule
+\end{longtable}}
+
+\subsection{Notes recorded with the runs}
+\begin{description}
+\item[{Data Ingestion}] Read with pandas.read\_\allowbreak{}csv, no type coercion needed: all 60 non-url attributes parse as numeric. Header names in the raw CSV have a leading space (e.g. ' timedelta'); stripped on ingestion so that attribute names are clean in all downstream traces. \newline Row count 39,644 matches the UCI documentation; url is unique per row, so one row = one article.
+\item[{Data Exploration}] Target shares is extremely right-skewed (median 1,400, mean 3,395, max 843,300, skewness 34): modeling and error metrics work on log10(shares); 53.4\% of articles reach the literature popularity threshold of 1,400. \newline Data quality: no missing values and no duplicate URLs, but 1 corrupt row (token rates \textgreater{} 1, n\_\allowbreak{}unique\_\allowbreak{}tokens = 701), 1,181 zero-content articles (3.0\%) whose text statistics are all zero, 6,134 articles (15.5\%) with no channel flag, and -1 used as a missing-value sentinel in the kw\_* attributes (22,980 rows). These findings flow into Data Cleaning via the Data Profile box. \newline No strong single predictor: best |Spearman| with shares is kw\_\allowbreak{}avg\_\allowbreak{}avg at +0.26, then kw\_\allowbreak{}max\_\allowbreak{}avg +0.22 and self\_\allowbreak{}reference\_\allowbreak{}avg\_\allowbreak{}sharess +0.19; channel and weekend membership also matter (World -0.17, is\_\allowbreak{}weekend +0.15). Signal is spread over many weak attributes, so the task is genuinely hard and multivariate models are required. \newline Group structure relevant for bias (items 2e/\allowbreak{}2f): Lifestyle (5.3\%) and Social Media (5.9\%) are small minorities; median shares range from 1,100 (World) to 2,100 (Social Media); weekend articles have median 1,900 vs 1,400 on weekdays. Channel is our protected-attribute analogue for the Section 5 bias evaluation. \newline This step is CRISP-DM data understanding (report Section 2). T4B derived the data preparation phase for it because the box reads Raw Data instead of the dataset file; runs recorded up to the interim submission (2026-12-11) carry that label, later runs carry data understanding. \newline The dataset does not explicitly identify sensitive demographic attributes such as age, gender or ethnicity. However, article categories have unequal representation. Lifestyle and Social Media are among the smallest groups. News channel will therefore be used as a subgroup attribute for evaluating potential differences in prediction performance. \newline The dataset represents one publisher during a historical period. Reader preferences, editorial policies and social media algorithms may have changed since data collection. A model trained on these observations may not generalize to other publishers or current audiences. \newline Differences in article exposure and promotional budgets may influence the observed number of shares independently of article quality. Predicting popularity could also reinforce existing preferences and disadvantage less popular but socially important content. \newline Domain experts should clarify how social shares were measured, whether articles received different promotional support, why some articles contain no text or channel information, and whether keyword and self-reference statistics were available before publication. \newline Data preparation should address the corrupted token-rate record, zero-content articles and negative keyword-share sentinels. Missing channel information should be preserved as an identifiable subgroup rather than automatically removing these observations. \newline The URL and timedelta attributes should not be used as model predictors. Timedelta may be retained temporarily for observation-period checks and chronological splitting. A logarithmic target transformation should be considered because shares have a strongly right-skewed distribution. \newline Extreme popularity values should not be removed solely because they are large, as viral articles may represent valid observations. Any learned preprocessing parameters must be estimated using training data only to prevent data leakage.
+\item[{Data Cleaning}] Data cleaning started with 39644 observations. Removed 0 duplicate URLs, 1 invalid token-rate observations, 1181 zero-content articles and 0 invalid target values. \newline Zero-content articles were excluded because the intended prediction scenario relies on textual and editorial article characteristics. This limits the intended application to articles containing text. \newline Negative keyword sentinel values affected 21913 observations, with 22707 individual sentinel values. Negative sentinels were replaced with zero as a fixed numerical placeholder. General and individual binary missingness indicators were created to distinguish unavailable statistics from genuine zeros. \newline The previous cleaning iteration converted negative keyword sentinels to NaN. Automatic profiling then produced a mean-of-empty-slice warning. The revised method uses fixed numerical placeholders and missingness indicators without estimating replacement parameters from the test dataset. \newline A fixed set of missingness indicators was created for all original keyword attributes to ensure a consistent feature schema for training and testing. \newline Missing channel information was retained as a separate Other category to avoid unnecessarily excluding underrepresented observations. \newline Excluded 1061 articles observed for fewer than 30 days to reduce potential bias from unequal time available to accumulate shares. The 30-day threshold is a methodological assumption and does not fully eliminate observation-time bias. \newline A chronological split was applied using timedelta, with a cutoff of 156.0 days. The earlier 29874 observations form the training and validation dataset, while 7527 later observations are reserved for final testing. Articles from the same publication day were kept together. \newline URL and timedelta were excluded from the prediction attributes. Timedelta was used only for chronological ordering and observation-period filtering. \newline Removing all observations with missing keyword statistics was considered but rejected because it would substantially reduce the available dataset. A fixed numerical placeholder with missingness indicators was selected instead of deleting records or estimating missing values from the entire dataset. \newline Removing or clipping extremely popular articles was considered but rejected because high share counts may represent legitimate viral articles. A logarithmic target transformation is preferred. \newline Feature standardization was considered but deferred until model selection. Any required scaling must be fitted using training data only. \newline After cleaning, 37401 of 39644 observations were retained, corresponding to 94.34 percent data retention. \newline Final verification: training missing values = 0, test missing values = 0, training infinite values = 0, test infinite values = 0. Matching training and test columns: True. \newline The availability of historical keyword and self-reference share statistics before article publication remains uncertain. Their potential for temporal data leakage must be considered during feature selection and modeling.
+\item[{Feature Engineering}] Six derived predictive attributes were created from article content and metadata. The transformations are deterministic and do not require estimating parameters from training or test observations. \newline Title-content ratio represents relative title length. Media count combines the number of images and videos. Media density and hyperlink density normalize these characteristics by article length. \newline Self-link ratio measures the proportion of hyperlinks pointing to the publisher's own content. Articles without hyperlinks receive a ratio of zero. Sentiment intensity measures the absolute polarity of article text. \newline The original shares target is strongly right-skewed. A base-10 logarithmic transformation was created to reduce the influence of extreme values during modeling. The original target is retained for evaluation and interpretation in the original share-count scale. \newline Both shares and log\_\allowbreak{}shares are explicitly excluded from the predictor list to prevent target leakage. The logarithmic target is intended for regression training. \newline Historical keyword and self-reference share statistics are excluded from the initial predictor set because their availability before publication cannot currently be established. Their use would require further verification of the original feature collection process. \newline The same engineer\_\allowbreak{}features function must be applied to the held-out test data during model evaluation. The identical predictor\_\allowbreak{}columns list must be used for both training and prediction. \newline Additional polynomial features and automatic feature selection were considered but deferred to avoid unnecessary dimensionality and complexity before model selection and validation. \newline Standardization is not performed at this stage. If required by the selected regression algorithm, scaling parameters must be fitted using the training partition only. \newline Potential external data sources include historical website traffic, audience engagement statistics, social media trends, planned promotional budgets, publication time and information about competing news events. These could help explain differences in article popularity. \newline Search-interest indicators such as historical Google Trends data could provide information about public interest in article topics. Only information available at the intended prediction time should be used. \newline External data sources are discussed as potential extensions but are not integrated in the interim submission. Their availability, licensing, temporal alignment and data quality would require verification. \newline Feature engineering produced 77 attributes for 29874 observations, with 6 new predictive attributes and one transformed target. Missing values: 0. Infinite values: 0.
+\item[{Compile results}] Interim submission for 11 December 2026. Business Understanding, Data Understanding and Data Preparation have been implemented. Model training, model evaluation and deployment are reserved for the final submission in January 2027. \newline Performance metric values are intentionally left unmeasured at this stage because the final prediction model has not yet been trained or evaluated. \newline Data preparation retained 37401 observations, including 29874 training and validation observations and 7527 independent test observations. Feature engineering produced 53 selected predictors. \newline Runs after the interim hand-in of 11 December 2026 repeat the same data understanding and data preparation code. They add the repository and the code licence to every step and file Data Exploration under data understanding. Run 50efdc3e8fa6 kept its traces in provenance/ only, because the executing machine could not verify the TLS certificate of the triplestore; the notebook was therefore run once more.
+\end{description}
+\section{Values produced}\label{app:values}
+Each value a cell produced, the cell that generated it, what it was derived from, and the first 12 hex digits of its SHA-256 fingerprint.
+{\footnotesize
+\begin{longtable}{@{}L{2.8cm}L{2.8cm}L{3cm}L{2cm}L{4cm}@{}}
+\toprule
+\textbf{Value} & \textbf{Generated by} & \textbf{Derived from} & \textbf{SHA-256} & \textbf{Description} \\
+\midrule
+\endhead
+\texttt{raw\_\allowbreak{}data} & Data Ingestion & OnlineNewsPopularity.csv & \texttt{33d0e6394120} & -- \\
+\texttt{data\_\allowbreak{}profile} & Data Exploration & raw\_\allowbreak{}\allowbreak{}data & \texttt{22d8b09a39fd} & -- \\
+\texttt{clean\_\allowbreak{}data} & Data Cleaning & raw\_\allowbreak{}\allowbreak{}data, data\_\allowbreak{}\allowbreak{}profile & \texttt{c9d63ced5671} & -- \\
+\texttt{test\_\allowbreak{}data} & Data Cleaning & raw\_\allowbreak{}\allowbreak{}data, data\_\allowbreak{}\allowbreak{}profile & \texttt{e5f3547ee7f7} & -- \\
+\texttt{feature\_\allowbreak{}data} & Feature Engineering & clean\_\allowbreak{}\allowbreak{}data & \texttt{e1ebbe48d97f} & -- \\
+\bottomrule
+\end{longtable}}
+
+\section{Data profiles}\label{app:profiles}
+The columns of every table a cell produced (Croissant) and the statistics computed on them (DQV measurements).
+\subsection{raw\_\allowbreak{}data}
+39,644 rows, 61 columns; generated by Data Ingestion.
+{\footnotesize
+\begin{longtable}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Median} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{url} & Text & 0 & 39,644 & -- & -- & -- & -- & -- \\
+\texttt{timedelta} & Float & 0 & 724 & 8 & 731 & 354.5 & 339 & 214.2 \\
+\texttt{n\_\allowbreak{}tokens\_\allowbreak{}title} & Float & 0 & 20 & 2 & 23 & 10.4 & 10 & 2.114 \\
+\texttt{n\_\allowbreak{}tokens\_\allowbreak{}content} & Float & 0 & 2406 & 0 & 8474 & 546.5 & 409 & 471.1 \\
+\texttt{n\_\allowbreak{}unique\_\allowbreak{}tokens} & Float & 0 & 27,281 & 0 & 701 & 0.5482 & 0.5392 & 3.521 \\
+\texttt{n\_\allowbreak{}non\_\allowbreak{}stop\_\allowbreak{}words} & Float & 0 & 1451 & 0 & 1042 & 0.9965 & 1 & 5.231 \\
+\texttt{n\_\allowbreak{}non\_\allowbreak{}stop\_\allowbreak{}unique\_\allowbreak{}tokens} & Float & 0 & 22,930 & 0 & 650 & 0.6892 & 0.6905 & 3.265 \\
+\texttt{num\_\allowbreak{}hrefs} & Float & 0 & 133 & 0 & 304 & 10.88 & 8 & 11.33 \\
+\texttt{num\_\allowbreak{}self\_\allowbreak{}hrefs} & Float & 0 & 59 & 0 & 116 & 3.294 & 3 & 3.855 \\
+\texttt{num\_\allowbreak{}imgs} & Float & 0 & 91 & 0 & 128 & 4.544 & 1 & 8.309 \\
+\texttt{num\_\allowbreak{}videos} & Float & 0 & 53 & 0 & 91 & 1.25 & 0 & 4.108 \\
+\texttt{average\_\allowbreak{}token\_\allowbreak{}length} & Float & 0 & 30,136 & 0 & 8.042 & 4.548 & 4.664 & 0.8444 \\
+\texttt{num\_\allowbreak{}keywords} & Float & 0 & 10 & 1 & 10 & 7.224 & 7 & 1.909 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}lifestyle} & Float & 0 & 2 & 0 & 1 & 0.05295 & 0 & 0.2239 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}entertainment} & Float & 0 & 2 & 0 & 1 & 0.178 & 0 & 0.3825 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}bus} & Float & 0 & 2 & 0 & 1 & 0.1579 & 0 & 0.3646 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}socmed} & Float & 0 & 2 & 0 & 1 & 0.0586 & 0 & 0.2349 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}tech} & Float & 0 & 2 & 0 & 1 & 0.1853 & 0 & 0.3885 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}world} & Float & 0 & 2 & 0 & 1 & 0.2126 & 0 & 0.4091 \\
+\texttt{kw\_\allowbreak{}min\_\allowbreak{}min} & Float & 0 & 26 & -1 & 377 & 26.11 & -1 & 69.63 \\
+\texttt{kw\_\allowbreak{}max\_\allowbreak{}min} & Float & 0 & 1076 & 0 & 298,400 & 1154 & 660 & 3858 \\
+\texttt{kw\_\allowbreak{}avg\_\allowbreak{}min} & Float & 0 & 17,003 & -1 & 42,828 & 312.4 & 235.5 & 620.8 \\
+\texttt{kw\_\allowbreak{}min\_\allowbreak{}max} & Float & 0 & 1021 & 0 & 843,300 & 13,612 & 1400 & 57,986 \\
+\texttt{kw\_\allowbreak{}max\_\allowbreak{}max} & Float & 0 & 35 & 0 & 843,300 & 752,324 & 843,300 & 214,502 \\
+\texttt{kw\_\allowbreak{}avg\_\allowbreak{}max} & Float & 0 & 30,834 & 0 & 843,300 & 259,282 & 244,572 & 135,102 \\
+\texttt{kw\_\allowbreak{}min\_\allowbreak{}avg} & Float & 0 & 15,982 & -1 & 3613 & 1117 & 1024 & 1137 \\
+\texttt{kw\_\allowbreak{}max\_\allowbreak{}avg} & Float & 0 & 19,438 & 0 & 298,400 & 5657 & 4356 & 6099 \\
+\texttt{kw\_\allowbreak{}avg\_\allowbreak{}avg} & Float & 0 & 39,300 & 0 & 43,568 & 3136 & 2870 & 1318 \\
+\texttt{self\_\allowbreak{}reference\_\allowbreak{}min\_\allowbreak{}shares} & Float & 0 & 1255 & 0 & 843,300 & 3999 & 1200 & 19,739 \\
+\texttt{self\_\allowbreak{}reference\_\allowbreak{}max\_\allowbreak{}shares} & Float & 0 & 1137 & 0 & 843,300 & 10,329 & 2800 & 41,028 \\
+\texttt{self\_\allowbreak{}reference\_\allowbreak{}avg\_\allowbreak{}sharess} & Float & 0 & 8626 & 0 & 843,300 & 6402 & 2200 & 24,211 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}monday} & Float & 0 & 2 & 0 & 1 & 0.168 & 0 & 0.3739 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}tuesday} & Float & 0 & 2 & 0 & 1 & 0.1864 & 0 & 0.3894 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}wednesday} & Float & 0 & 2 & 0 & 1 & 0.1875 & 0 & 0.3904 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}thursday} & Float & 0 & 2 & 0 & 1 & 0.1833 & 0 & 0.3869 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}friday} & Float & 0 & 2 & 0 & 1 & 0.1438 & 0 & 0.3509 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}saturday} & Float & 0 & 2 & 0 & 1 & 0.06188 & 0 & 0.2409 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}sunday} & Float & 0 & 2 & 0 & 1 & 0.06904 & 0 & 0.2535 \\
+\texttt{is\_\allowbreak{}weekend} & Float & 0 & 2 & 0 & 1 & 0.1309 & 0 & 0.3373 \\
+\texttt{LDA\_\allowbreak{}00} & Float & 0 & 39,337 & 0 & 0.927 & 0.1846 & 0.03339 & 0.263 \\
+\texttt{LDA\_\allowbreak{}01} & Float & 0 & 39,098 & 0 & 0.9259 & 0.1413 & 0.03335 & 0.2197 \\
+\texttt{LDA\_\allowbreak{}02} & Float & 0 & 39,525 & 0 & 0.92 & 0.2163 & 0.04 & 0.2821 \\
+\texttt{LDA\_\allowbreak{}03} & Float & 0 & 38,963 & 0 & 0.9265 & 0.2238 & 0.04 & 0.2952 \\
+\texttt{LDA\_\allowbreak{}04} & Float & 0 & 39,370 & 0 & 0.9272 & 0.234 & 0.04073 & 0.2892 \\
+\texttt{global\_\allowbreak{}subjectivity} & Float & 0 & 34,501 & 0 & 1 & 0.4434 & 0.4535 & 0.1167 \\
+\texttt{global\_\allowbreak{}sentiment\_\allowbreak{}polarity} & Float & 0 & 34,695 & -0.3937 & 0.7278 & 0.1193 & 0.1191 & 0.09693 \\
+\texttt{global\_\allowbreak{}rate\_\allowbreak{}positive\_\allowbreak{}words} & Float & 0 & 13,159 & 0 & 0.1555 & 0.03962 & 0.03902 & 0.01743 \\
+\texttt{global\_\allowbreak{}rate\_\allowbreak{}negative\_\allowbreak{}words} & Float & 0 & 10,271 & 0 & 0.1849 & 0.01661 & 0.01534 & 0.01083 \\
+\texttt{rate\_\allowbreak{}positive\_\allowbreak{}words} & Float & 0 & 2284 & 0 & 1 & 0.6822 & 0.7105 & 0.1902 \\
+\texttt{rate\_\allowbreak{}negative\_\allowbreak{}words} & Float & 0 & 2284 & 0 & 1 & 0.2879 & 0.28 & 0.1562 \\
+\texttt{avg\_\allowbreak{}positive\_\allowbreak{}polarity} & Float & 0 & 27,301 & 0 & 1 & 0.3538 & 0.3588 & 0.1045 \\
+\texttt{min\_\allowbreak{}positive\_\allowbreak{}polarity} & Float & 0 & 33 & 0 & 1 & 0.09545 & 0.1 & 0.07131 \\
+\texttt{max\_\allowbreak{}positive\_\allowbreak{}polarity} & Float & 0 & 38 & 0 & 1 & 0.7567 & 0.8 & 0.2478 \\
+\texttt{avg\_\allowbreak{}negative\_\allowbreak{}polarity} & Float & 0 & 13,841 & -1 & 0 & -0.2595 & -0.2533 & 0.1277 \\
+\texttt{min\_\allowbreak{}negative\_\allowbreak{}polarity} & Float & 0 & 54 & -1 & 0 & -0.5219 & -0.5 & 0.2903 \\
+\texttt{max\_\allowbreak{}negative\_\allowbreak{}polarity} & Float & 0 & 49 & -1 & 0 & -0.1075 & -0.1 & 0.09537 \\
+\texttt{title\_\allowbreak{}subjectivity} & Float & 0 & 673 & 0 & 1 & 0.2824 & 0.15 & 0.3242 \\
+\texttt{title\_\allowbreak{}sentiment\_\allowbreak{}polarity} & Float & 0 & 813 & -1 & 1 & 0.07143 & 0 & 0.2655 \\
+\texttt{abs\_\allowbreak{}title\_\allowbreak{}subjectivity} & Float & 0 & 532 & 0 & 0.5 & 0.3418 & 0.5 & 0.1888 \\
+\texttt{abs\_\allowbreak{}title\_\allowbreak{}sentiment\_\allowbreak{}polarity} & Float & 0 & 653 & 0 & 1 & 0.1561 & 0 & 0.2263 \\
+\texttt{shares} & Integer & 0 & 1454 & 1 & 843,300 & 3395 & 1400 & 11,627 \\
+\bottomrule
+\end{longtable}}
+
+\subsection{data\_\allowbreak{}profile}
+60 rows, 11 columns; generated by Data Exploration.
+{\footnotesize
+\begin{longtable}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Median} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{count} & Integer & 0 & 1 & 39,644 & 39,644 & 39,644 & 39,644 & 0 \\
+\texttt{missing} & Integer & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+\texttt{distinct} & Integer & 0 & 46 & 2 & 39,525 & 9333 & 768.5 & 14,135 \\
+\texttt{min} & Float & 0 & 6 & -1 & 8 & 0.07677 & 0 & 1.141 \\
+\texttt{q25} & Float & 0 & 36 & -1 & 843,300 & 17,113 & 0.0286 & 110,736 \\
+\texttt{median} & Float & 0 & 41 & -1 & 843,300 & 18,447 & 0.1346 & 112,792 \\
+\texttt{q75} & Float & 0 & 42 & -0.3 & 843,300 & 20,252 & 0.4557 & 116,176 \\
+\texttt{max} & Float & 0 & 29 & 0 & 843,300 & 110,043 & 1 & 274,122 \\
+\texttt{mean} & Float & 0 & 60 & -0.5219 & 752,324 & 17,695 & 0.3148 & 102,083 \\
+\texttt{std} & Float & 0 & 60 & 0.0108 & 214,502 & 8634 & 0.3847 & 33,447 \\
+\texttt{skewness} & Float & 0 & 60 & -4.576 & 198.8 & 14.09 & 1.66 & 43.52 \\
+\bottomrule
+\end{longtable}}
+
+\subsection{clean\_\allowbreak{}data}
+29,874 rows, 70 columns; generated by Data Cleaning.
+{\footnotesize
+\begin{longtable}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Median} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{n\_\allowbreak{}tokens\_\allowbreak{}title} & Float & 0 & 18 & 2 & 19 & 10.18 & 10 & 2.052 \\
+\texttt{n\_\allowbreak{}tokens\_\allowbreak{}content} & Float & 0 & 2282 & 18 & 8474 & 551.1 & 407 & 472.1 \\
+\texttt{n\_\allowbreak{}unique\_\allowbreak{}tokens} & Float & 0 & 22,256 & 0.115 & 1 & 0.551 & 0.5482 & 0.1044 \\
+\texttt{n\_\allowbreak{}non\_\allowbreak{}stop\_\allowbreak{}words} & Float & 0 & 1408 & 1 & 1 & 1 & 1 & 4.187e-09 \\
+\texttt{n\_\allowbreak{}non\_\allowbreak{}stop\_\allowbreak{}unique\_\allowbreak{}tokens} & Float & 0 & 19,026 & 0.1191 & 1 & 0.6958 & 0.6971 & 0.1026 \\
+\texttt{num\_\allowbreak{}hrefs} & Float & 0 & 129 & 0 & 187 & 11.33 & 8 & 11.33 \\
+\texttt{num\_\allowbreak{}self\_\allowbreak{}hrefs} & Float & 0 & 57 & 0 & 74 & 3.512 & 3 & 4.016 \\
+\texttt{num\_\allowbreak{}imgs} & Float & 0 & 87 & 0 & 128 & 4.682 & 1 & 8.544 \\
+\texttt{num\_\allowbreak{}videos} & Float & 0 & 49 & 0 & 91 & 1.264 & 0 & 4.224 \\
+\texttt{average\_\allowbreak{}token\_\allowbreak{}length} & Float & 0 & 24,100 & 3.6 & 7.696 & 4.685 & 4.668 & 0.2812 \\
+\texttt{num\_\allowbreak{}keywords} & Float & 0 & 10 & 1 & 10 & 7.304 & 7 & 1.916 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}lifestyle} & Float & 0 & 2 & 0 & 1 & 0.05754 & 0 & 0.2329 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}entertainment} & Float & 0 & 2 & 0 & 1 & 0.1703 & 0 & 0.3759 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}bus} & Float & 0 & 2 & 0 & 1 & 0.171 & 0 & 0.3765 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}socmed} & Float & 0 & 2 & 0 & 1 & 0.06849 & 0 & 0.2526 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}tech} & Float & 0 & 2 & 0 & 1 & 0.2018 & 0 & 0.4014 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}world} & Float & 0 & 2 & 0 & 1 & 0.1785 & 0 & 0.383 \\
+\texttt{kw\_\allowbreak{}min\_\allowbreak{}min} & Float & 0 & 25 & 0 & 377 & 35.12 & 4 & 77.74 \\
+\texttt{kw\_\allowbreak{}max\_\allowbreak{}min} & Float & 0 & 1030 & 0 & 298,400 & 1224 & 676 & 4256 \\
+\texttt{kw\_\allowbreak{}avg\_\allowbreak{}min} & Float & 0 & 14,742 & 0 & 42,828 & 343.1 & 263.7 & 682.4 \\
+\texttt{kw\_\allowbreak{}min\_\allowbreak{}max} & Float & 0 & 901 & 0 & 843,300 & 12,156 & 1200 & 56,773 \\
+\texttt{kw\_\allowbreak{}max\_\allowbreak{}max} & Float & 0 & 34 & 0 & 843,300 & 723,602 & 843,300 & 238,938 \\
+\texttt{kw\_\allowbreak{}avg\_\allowbreak{}max} & Float & 0 & 24,332 & 0 & 843,300 & 239,715 & 222,807 & 134,735 \\
+\texttt{kw\_\allowbreak{}min\_\allowbreak{}avg} & Float & 0 & 11,867 & 0 & 3613 & 1059 & 910.8 & 1126 \\
+\texttt{kw\_\allowbreak{}max\_\allowbreak{}avg} & Float & 0 & 14,786 & 0 & 298,400 & 5669 & 4355 & 6476 \\
+\texttt{kw\_\allowbreak{}avg\_\allowbreak{}avg} & Float & 0 & 29,618 & 0 & 43,568 & 3097 & 2842 & 1336 \\
+\texttt{self\_\allowbreak{}reference\_\allowbreak{}min\_\allowbreak{}shares} & Float & 0 & 1195 & 0 & 843,300 & 4252 & 1200 & 21,198 \\
+\texttt{self\_\allowbreak{}reference\_\allowbreak{}max\_\allowbreak{}shares} & Float & 0 & 1035 & 0 & 843,300 & 11,171 & 3100 & 44,143 \\
+\texttt{self\_\allowbreak{}reference\_\allowbreak{}avg\_\allowbreak{}sharess} & Float & 0 & 7110 & 0 & 843,300 & 6900 & 2367 & 26,225 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}monday} & Float & 0 & 2 & 0 & 1 & 0.1683 & 0 & 0.3741 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}tuesday} & Float & 0 & 2 & 0 & 1 & 0.1846 & 0 & 0.388 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}wednesday} & Float & 0 & 2 & 0 & 1 & 0.1883 & 0 & 0.391 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}thursday} & Float & 0 & 2 & 0 & 1 & 0.1844 & 0 & 0.3878 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}friday} & Float & 0 & 2 & 0 & 1 & 0.1441 & 0 & 0.3512 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}saturday} & Float & 0 & 2 & 0 & 1 & 0.06049 & 0 & 0.2384 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}sunday} & Float & 0 & 2 & 0 & 1 & 0.06986 & 0 & 0.2549 \\
+\texttt{is\_\allowbreak{}weekend} & Float & 0 & 2 & 0 & 1 & 0.1303 & 0 & 0.3367 \\
+\texttt{LDA\_\allowbreak{}00} & Float & 0 & 29,720 & 0.01818 & 0.927 & 0.1985 & 0.03352 & 0.2718 \\
+\texttt{LDA\_\allowbreak{}01} & Float & 0 & 29,566 & 0.01818 & 0.9259 & 0.1403 & 0.03334 & 0.2179 \\
+\texttt{LDA\_\allowbreak{}02} & Float & 0 & 29,788 & 0.01818 & 0.92 & 0.1991 & 0.04 & 0.2704 \\
+\texttt{LDA\_\allowbreak{}03} & Float & 0 & 29,482 & 0.01818 & 0.9265 & 0.2172 & 0.04 & 0.2907 \\
+\texttt{LDA\_\allowbreak{}04} & Float & 0 & 29,666 & 0.01818 & 0.9272 & 0.2449 & 0.05 & 0.296 \\
+\texttt{global\_\allowbreak{}subjectivity} & Float & 0 & 27,015 & 0 & 1 & 0.4591 & 0.4583 & 0.08834 \\
+\texttt{global\_\allowbreak{}sentiment\_\allowbreak{}polarity} & Float & 0 & 27,142 & -0.3937 & 0.7278 & 0.1277 & 0.1269 & 0.0961 \\
+\texttt{global\_\allowbreak{}rate\_\allowbreak{}positive\_\allowbreak{}words} & Float & 0 & 11,066 & 0 & 0.1528 & 0.04183 & 0.04054 & 0.01627 \\
+\texttt{global\_\allowbreak{}rate\_\allowbreak{}negative\_\allowbreak{}words} & Float & 0 & 8802 & 0 & 0.1849 & 0.01706 & 0.01554 & 0.01081 \\
+\texttt{rate\_\allowbreak{}positive\_\allowbreak{}words} & Float & 0 & 2014 & 0 & 1 & 0.71 & 0.7222 & 0.1498 \\
+\texttt{rate\_\allowbreak{}negative\_\allowbreak{}words} & Float & 0 & 2014 & 0 & 1 & 0.2899 & 0.2778 & 0.1497 \\
+\texttt{avg\_\allowbreak{}positive\_\allowbreak{}polarity} & Float & 0 & 21,752 & 0 & 1 & 0.3669 & 0.364 & 0.08543 \\
+\texttt{min\_\allowbreak{}positive\_\allowbreak{}polarity} & Float & 0 & 33 & 0 & 1 & 0.09902 & 0.1 & 0.07153 \\
+\texttt{max\_\allowbreak{}positive\_\allowbreak{}polarity} & Float & 0 & 38 & 0 & 1 & 0.7836 & 0.8 & 0.2122 \\
+\texttt{avg\_\allowbreak{}negative\_\allowbreak{}polarity} & Float & 0 & 11,195 & -1 & 0 & -0.265 & -0.2556 & 0.1218 \\
+\texttt{min\_\allowbreak{}negative\_\allowbreak{}polarity} & Float & 0 & 53 & -1 & 0 & -0.5268 & -0.5 & 0.2785 \\
+\texttt{max\_\allowbreak{}negative\_\allowbreak{}polarity} & Float & 0 & 49 & -1 & 0 & -0.1118 & -0.1 & 0.09582 \\
+\texttt{title\_\allowbreak{}subjectivity} & Float & 0 & 570 & 0 & 1 & 0.2804 & 0.125 & 0.3237 \\
+\texttt{title\_\allowbreak{}sentiment\_\allowbreak{}polarity} & Float & 0 & 675 & -1 & 1 & 0.07441 & 0 & 0.264 \\
+\texttt{abs\_\allowbreak{}title\_\allowbreak{}subjectivity} & Float & 0 & 448 & 0 & 0.5 & 0.3424 & 0.5 & 0.1891 \\
+\texttt{abs\_\allowbreak{}title\_\allowbreak{}sentiment\_\allowbreak{}polarity} & Float & 0 & 536 & 0 & 1 & 0.1553 & 0 & 0.2261 \\
+\texttt{shares} & Integer & 0 & 1356 & 1 & 843,300 & 3510 & 1500 & 12,640 \\
+\texttt{keyword\_\allowbreak{}statistics\_\allowbreak{}missing} & Integer & 0 & 2 & 0 & 1 & 0.446 & 0 & 0.4971 \\
+\texttt{kw\_\allowbreak{}min\_\allowbreak{}min\_\allowbreak{}missing} & Integer & 0 & 2 & 0 & 1 & 0.446 & 0 & 0.4971 \\
+\texttt{kw\_\allowbreak{}max\_\allowbreak{}min\_\allowbreak{}missing} & Integer & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+\texttt{kw\_\allowbreak{}avg\_\allowbreak{}min\_\allowbreak{}missing} & Integer & 0 & 2 & 0 & 1 & 0.004084 & 0 & 0.06378 \\
+\texttt{kw\_\allowbreak{}min\_\allowbreak{}max\_\allowbreak{}missing} & Integer & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+\texttt{kw\_\allowbreak{}max\_\allowbreak{}max\_\allowbreak{}missing} & Integer & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+\texttt{kw\_\allowbreak{}avg\_\allowbreak{}max\_\allowbreak{}missing} & Integer & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+\texttt{kw\_\allowbreak{}min\_\allowbreak{}avg\_\allowbreak{}missing} & Integer & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+\texttt{kw\_\allowbreak{}max\_\allowbreak{}avg\_\allowbreak{}missing} & Integer & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+\texttt{kw\_\allowbreak{}avg\_\allowbreak{}avg\_\allowbreak{}missing} & Integer & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}other} & Integer & 0 & 2 & 0 & 1 & 0.1523 & 0 & 0.3593 \\
+\bottomrule
+\end{longtable}}
+
+\subsection{test\_\allowbreak{}data}
+7527 rows, 70 columns; generated by Data Cleaning.
+{\footnotesize
+\begin{longtable}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Median} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{n\_\allowbreak{}tokens\_\allowbreak{}title} & Float & 0 & 18 & 3 & 20 & 11.04 & 11 & 2.163 \\
+\texttt{n\_\allowbreak{}tokens\_\allowbreak{}content} & Float & 0 & 1585 & 24 & 7002 & 605.4 & 473 & 453.7 \\
+\texttt{n\_\allowbreak{}unique\_\allowbreak{}tokens} & Float & 0 & 6992 & 0.1554 & 1 & 0.5327 & 0.5292 & 0.09435 \\
+\texttt{n\_\allowbreak{}non\_\allowbreak{}stop\_\allowbreak{}words} & Float & 0 & 1056 & 1 & 1 & 1 & 1 & 3.379e-09 \\
+\texttt{n\_\allowbreak{}non\_\allowbreak{}stop\_\allowbreak{}unique\_\allowbreak{}tokens} & Float & 0 & 6584 & 0.1463 & 1 & 0.6851 & 0.6843 & 0.09432 \\
+\texttt{num\_\allowbreak{}hrefs} & Float & 0 & 94 & 0 & 186 & 10.72 & 7 & 10.89 \\
+\texttt{num\_\allowbreak{}self\_\allowbreak{}hrefs} & Float & 0 & 36 & 0 & 116 & 2.987 & 2 & 3.176 \\
+\texttt{num\_\allowbreak{}imgs} & Float & 0 & 65 & 0 & 100 & 4.271 & 1 & 7.607 \\
+\texttt{num\_\allowbreak{}videos} & Float & 0 & 42 & 0 & 58 & 1.315 & 0 & 4.028 \\
+\texttt{average\_\allowbreak{}token\_\allowbreak{}length} & Float & 0 & 7077 & 3.718 & 8.042 & 4.696 & 4.692 & 0.2908 \\
+\texttt{num\_\allowbreak{}keywords} & Float & 0 & 10 & 1 & 10 & 6.913 & 7 & 1.898 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}lifestyle} & Float & 0 & 2 & 0 & 1 & 0.03946 & 0 & 0.1947 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}entertainment} & Float & 0 & 2 & 0 & 1 & 0.2108 & 0 & 0.4079 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}bus} & Float & 0 & 2 & 0 & 1 & 0.1339 & 0 & 0.3406 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}socmed} & Float & 0 & 2 & 0 & 1 & 0.03029 & 0 & 0.1714 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}tech} & Float & 0 & 2 & 0 & 1 & 0.1525 & 0 & 0.3595 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}world} & Float & 0 & 2 & 0 & 1 & 0.3239 & 0 & 0.468 \\
+\texttt{kw\_\allowbreak{}min\_\allowbreak{}min} & Float & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+\texttt{kw\_\allowbreak{}max\_\allowbreak{}min} & Float & 0 & 827 & 0 & 57,200 & 905.4 & 621 & 1996 \\
+\texttt{kw\_\allowbreak{}avg\_\allowbreak{}min} & Float & 0 & 4572 & 0 & 8549 & 215.1 & 167.8 & 341.7 \\
+\texttt{kw\_\allowbreak{}min\_\allowbreak{}max} & Float & 0 & 562 & 0 & 843,300 & 16,578 & 2300 & 55,414 \\
+\texttt{kw\_\allowbreak{}max\_\allowbreak{}max} & Float & 0 & 2 & 663,600 & 843,300 & 843,276 & 843,300 & 2071 \\
+\texttt{kw\_\allowbreak{}avg\_\allowbreak{}max} & Float & 0 & 6516 & 106,900 & 843,300 & 309,664 & 293,280 & 105,588 \\
+\texttt{kw\_\allowbreak{}min\_\allowbreak{}avg} & Float & 0 & 3704 & 0 & 3508 & 1264 & 1254 & 1117 \\
+\texttt{kw\_\allowbreak{}max\_\allowbreak{}avg} & Float & 0 & 3848 & 3402 & 116,504 & 5414 & 4187 & 4613 \\
+\texttt{kw\_\allowbreak{}avg\_\allowbreak{}avg} & Float & 0 & 7458 & 889.2 & 32,524 & 3142 & 2881 & 1188 \\
+\texttt{self\_\allowbreak{}reference\_\allowbreak{}min\_\allowbreak{}shares} & Float & 0 & 819 & 0 & 663,600 & 3799 & 1300 & 16,125 \\
+\texttt{self\_\allowbreak{}reference\_\allowbreak{}max\_\allowbreak{}shares} & Float & 0 & 723 & 0 & 837,700 & 9183 & 2900 & 32,981 \\
+\texttt{self\_\allowbreak{}reference\_\allowbreak{}avg\_\allowbreak{}sharess} & Float & 0 & 2557 & 0 & 663,600 & 5759 & 2200 & 18,481 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}monday} & Float & 0 & 2 & 0 & 1 & 0.1679 & 0 & 0.3738 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}tuesday} & Float & 0 & 2 & 0 & 1 & 0.195 & 0 & 0.3963 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}wednesday} & Float & 0 & 2 & 0 & 1 & 0.1806 & 0 & 0.3847 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}thursday} & Float & 0 & 2 & 0 & 1 & 0.1809 & 0 & 0.385 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}friday} & Float & 0 & 2 & 0 & 1 & 0.1431 & 0 & 0.3502 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}saturday} & Float & 0 & 2 & 0 & 1 & 0.06576 & 0 & 0.2479 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}sunday} & Float & 0 & 2 & 0 & 1 & 0.06669 & 0 & 0.2495 \\
+\texttt{is\_\allowbreak{}weekend} & Float & 0 & 2 & 0 & 1 & 0.1325 & 0 & 0.339 \\
+\texttt{LDA\_\allowbreak{}00} & Float & 0 & 7427 & 0.02 & 0.92 & 0.153 & 0.03334 & 0.2402 \\
+\texttt{LDA\_\allowbreak{}01} & Float & 0 & 7353 & 0.01819 & 0.92 & 0.1462 & 0.03338 & 0.2282 \\
+\texttt{LDA\_\allowbreak{}02} & Float & 0 & 7509 & 0.02 & 0.92 & 0.2769 & 0.06687 & 0.3116 \\
+\texttt{LDA\_\allowbreak{}03} & Float & 0 & 7335 & 0.0182 & 0.9199 & 0.2061 & 0.04 & 0.2836 \\
+\texttt{LDA\_\allowbreak{}04} & Float & 0 & 7519 & 0.02 & 0.92 & 0.2177 & 0.05 & 0.2751 \\
+\texttt{global\_\allowbreak{}subjectivity} & Float & 0 & 7318 & 0 & 1 & 0.4498 & 0.4502 & 0.08792 \\
+\texttt{global\_\allowbreak{}sentiment\_\allowbreak{}polarity} & Float & 0 & 7310 & -0.3802 & 0.6192 & 0.1069 & 0.1055 & 0.09402 \\
+\texttt{global\_\allowbreak{}rate\_\allowbreak{}positive\_\allowbreak{}words} & Float & 0 & 4764 & 0 & 0.1364 & 0.03755 & 0.03621 & 0.01555 \\
+\texttt{global\_\allowbreak{}rate\_\allowbreak{}negative\_\allowbreak{}words} & Float & 0 & 3962 & 0 & 0.08333 & 0.01741 & 0.01609 & 0.009903 \\
+\texttt{rate\_\allowbreak{}positive\_\allowbreak{}words} & Float & 0 & 1157 & 0 & 1 & 0.6797 & 0.6923 & 0.1493 \\
+\texttt{rate\_\allowbreak{}negative\_\allowbreak{}words} & Float & 0 & 1157 & 0 & 1 & 0.3202 & 0.3077 & 0.1492 \\
+\texttt{avg\_\allowbreak{}positive\_\allowbreak{}polarity} & Float & 0 & 6392 & 0 & 1 & 0.3573 & 0.355 & 0.08496 \\
+\texttt{min\_\allowbreak{}positive\_\allowbreak{}polarity} & Float & 0 & 29 & 0 & 1 & 0.09633 & 0.1 & 0.06688 \\
+\texttt{max\_\allowbreak{}positive\_\allowbreak{}polarity} & Float & 0 & 33 & 0 & 1 & 0.768 & 0.8 & 0.2134 \\
+\texttt{avg\_\allowbreak{}negative\_\allowbreak{}polarity} & Float & 0 & 4231 & -1 & 0 & -0.2759 & -0.2641 & 0.118 \\
+\texttt{min\_\allowbreak{}negative\_\allowbreak{}polarity} & Float & 0 & 46 & -1 & 0 & -0.575 & -0.5 & 0.2798 \\
+\texttt{max\_\allowbreak{}negative\_\allowbreak{}polarity} & Float & 0 & 42 & -1 & 0 & -0.1072 & -0.1 & 0.09137 \\
+\texttt{title\_\allowbreak{}subjectivity} & Float & 0 & 342 & 0 & 1 & 0.2804 & 0.15 & 0.3235 \\
+\texttt{title\_\allowbreak{}sentiment\_\allowbreak{}polarity} & Float & 0 & 405 & -1 & 1 & 0.05716 & 0 & 0.2639 \\
+\texttt{abs\_\allowbreak{}title\_\allowbreak{}subjectivity} & Float & 0 & 281 & 0 & 0.5 & 0.3436 & 0.5 & 0.1867 \\
+\texttt{abs\_\allowbreak{}title\_\allowbreak{}sentiment\_\allowbreak{}polarity} & Float & 0 & 328 & 0 & 1 & 0.1528 & 0.002841 & 0.2227 \\
+\texttt{shares} & Integer & 0 & 900 & 22 & 284,700 & 2840 & 1300 & 6897 \\
+\texttt{keyword\_\allowbreak{}statistics\_\allowbreak{}missing} & Integer & 0 & 1 & 1 & 1 & 1 & 1 & 0 \\
+\texttt{kw\_\allowbreak{}min\_\allowbreak{}min\_\allowbreak{}missing} & Integer & 0 & 1 & 1 & 1 & 1 & 1 & 0 \\
+\texttt{kw\_\allowbreak{}max\_\allowbreak{}min\_\allowbreak{}missing} & Integer & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+\texttt{kw\_\allowbreak{}avg\_\allowbreak{}min\_\allowbreak{}missing} & Integer & 0 & 2 & 0 & 1 & 0.07373 & 0 & 0.2614 \\
+\texttt{kw\_\allowbreak{}min\_\allowbreak{}max\_\allowbreak{}missing} & Integer & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+\texttt{kw\_\allowbreak{}max\_\allowbreak{}max\_\allowbreak{}missing} & Integer & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+\texttt{kw\_\allowbreak{}avg\_\allowbreak{}max\_\allowbreak{}missing} & Integer & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+\texttt{kw\_\allowbreak{}min\_\allowbreak{}avg\_\allowbreak{}missing} & Integer & 0 & 2 & 0 & 1 & 0.0002657 & 0 & 0.0163 \\
+\texttt{kw\_\allowbreak{}max\_\allowbreak{}avg\_\allowbreak{}missing} & Integer & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+\texttt{kw\_\allowbreak{}avg\_\allowbreak{}avg\_\allowbreak{}missing} & Integer & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}other} & Integer & 0 & 2 & 0 & 1 & 0.1091 & 0 & 0.3118 \\
+\bottomrule
+\end{longtable}}
+
+\subsection{feature\_\allowbreak{}data}
+29,874 rows, 77 columns; generated by Feature Engineering.
+{\footnotesize
+\begin{longtable}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Column} & \textbf{Type} & \textbf{Missing} & \textbf{Distinct} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Median} & \textbf{Std} \\
+\midrule
+\endhead
+\texttt{n\_\allowbreak{}tokens\_\allowbreak{}title} & Float & 0 & 18 & 2 & 19 & 10.18 & 10 & 2.052 \\
+\texttt{n\_\allowbreak{}tokens\_\allowbreak{}content} & Float & 0 & 2282 & 18 & 8474 & 551.1 & 407 & 472.1 \\
+\texttt{n\_\allowbreak{}unique\_\allowbreak{}tokens} & Float & 0 & 22,256 & 0.115 & 1 & 0.551 & 0.5482 & 0.1044 \\
+\texttt{n\_\allowbreak{}non\_\allowbreak{}stop\_\allowbreak{}words} & Float & 0 & 1408 & 1 & 1 & 1 & 1 & 4.187e-09 \\
+\texttt{n\_\allowbreak{}non\_\allowbreak{}stop\_\allowbreak{}unique\_\allowbreak{}tokens} & Float & 0 & 19,026 & 0.1191 & 1 & 0.6958 & 0.6971 & 0.1026 \\
+\texttt{num\_\allowbreak{}hrefs} & Float & 0 & 129 & 0 & 187 & 11.33 & 8 & 11.33 \\
+\texttt{num\_\allowbreak{}self\_\allowbreak{}hrefs} & Float & 0 & 57 & 0 & 74 & 3.512 & 3 & 4.016 \\
+\texttt{num\_\allowbreak{}imgs} & Float & 0 & 87 & 0 & 128 & 4.682 & 1 & 8.544 \\
+\texttt{num\_\allowbreak{}videos} & Float & 0 & 49 & 0 & 91 & 1.264 & 0 & 4.224 \\
+\texttt{average\_\allowbreak{}token\_\allowbreak{}length} & Float & 0 & 24,100 & 3.6 & 7.696 & 4.685 & 4.668 & 0.2812 \\
+\texttt{num\_\allowbreak{}keywords} & Float & 0 & 10 & 1 & 10 & 7.304 & 7 & 1.916 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}lifestyle} & Float & 0 & 2 & 0 & 1 & 0.05754 & 0 & 0.2329 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}entertainment} & Float & 0 & 2 & 0 & 1 & 0.1703 & 0 & 0.3759 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}bus} & Float & 0 & 2 & 0 & 1 & 0.171 & 0 & 0.3765 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}socmed} & Float & 0 & 2 & 0 & 1 & 0.06849 & 0 & 0.2526 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}tech} & Float & 0 & 2 & 0 & 1 & 0.2018 & 0 & 0.4014 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}world} & Float & 0 & 2 & 0 & 1 & 0.1785 & 0 & 0.383 \\
+\texttt{kw\_\allowbreak{}min\_\allowbreak{}min} & Float & 0 & 25 & 0 & 377 & 35.12 & 4 & 77.74 \\
+\texttt{kw\_\allowbreak{}max\_\allowbreak{}min} & Float & 0 & 1030 & 0 & 298,400 & 1224 & 676 & 4256 \\
+\texttt{kw\_\allowbreak{}avg\_\allowbreak{}min} & Float & 0 & 14,742 & 0 & 42,828 & 343.1 & 263.7 & 682.4 \\
+\texttt{kw\_\allowbreak{}min\_\allowbreak{}max} & Float & 0 & 901 & 0 & 843,300 & 12,156 & 1200 & 56,773 \\
+\texttt{kw\_\allowbreak{}max\_\allowbreak{}max} & Float & 0 & 34 & 0 & 843,300 & 723,602 & 843,300 & 238,938 \\
+\texttt{kw\_\allowbreak{}avg\_\allowbreak{}max} & Float & 0 & 24,332 & 0 & 843,300 & 239,715 & 222,807 & 134,735 \\
+\texttt{kw\_\allowbreak{}min\_\allowbreak{}avg} & Float & 0 & 11,867 & 0 & 3613 & 1059 & 910.8 & 1126 \\
+\texttt{kw\_\allowbreak{}max\_\allowbreak{}avg} & Float & 0 & 14,786 & 0 & 298,400 & 5669 & 4355 & 6476 \\
+\texttt{kw\_\allowbreak{}avg\_\allowbreak{}avg} & Float & 0 & 29,618 & 0 & 43,568 & 3097 & 2842 & 1336 \\
+\texttt{self\_\allowbreak{}reference\_\allowbreak{}min\_\allowbreak{}shares} & Float & 0 & 1195 & 0 & 843,300 & 4252 & 1200 & 21,198 \\
+\texttt{self\_\allowbreak{}reference\_\allowbreak{}max\_\allowbreak{}shares} & Float & 0 & 1035 & 0 & 843,300 & 11,171 & 3100 & 44,143 \\
+\texttt{self\_\allowbreak{}reference\_\allowbreak{}avg\_\allowbreak{}sharess} & Float & 0 & 7110 & 0 & 843,300 & 6900 & 2367 & 26,225 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}monday} & Float & 0 & 2 & 0 & 1 & 0.1683 & 0 & 0.3741 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}tuesday} & Float & 0 & 2 & 0 & 1 & 0.1846 & 0 & 0.388 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}wednesday} & Float & 0 & 2 & 0 & 1 & 0.1883 & 0 & 0.391 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}thursday} & Float & 0 & 2 & 0 & 1 & 0.1844 & 0 & 0.3878 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}friday} & Float & 0 & 2 & 0 & 1 & 0.1441 & 0 & 0.3512 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}saturday} & Float & 0 & 2 & 0 & 1 & 0.06049 & 0 & 0.2384 \\
+\texttt{weekday\_\allowbreak{}is\_\allowbreak{}sunday} & Float & 0 & 2 & 0 & 1 & 0.06986 & 0 & 0.2549 \\
+\texttt{is\_\allowbreak{}weekend} & Float & 0 & 2 & 0 & 1 & 0.1303 & 0 & 0.3367 \\
+\texttt{LDA\_\allowbreak{}00} & Float & 0 & 29,720 & 0.01818 & 0.927 & 0.1985 & 0.03352 & 0.2718 \\
+\texttt{LDA\_\allowbreak{}01} & Float & 0 & 29,566 & 0.01818 & 0.9259 & 0.1403 & 0.03334 & 0.2179 \\
+\texttt{LDA\_\allowbreak{}02} & Float & 0 & 29,788 & 0.01818 & 0.92 & 0.1991 & 0.04 & 0.2704 \\
+\texttt{LDA\_\allowbreak{}03} & Float & 0 & 29,482 & 0.01818 & 0.9265 & 0.2172 & 0.04 & 0.2907 \\
+\texttt{LDA\_\allowbreak{}04} & Float & 0 & 29,666 & 0.01818 & 0.9272 & 0.2449 & 0.05 & 0.296 \\
+\texttt{global\_\allowbreak{}subjectivity} & Float & 0 & 27,015 & 0 & 1 & 0.4591 & 0.4583 & 0.08834 \\
+\texttt{global\_\allowbreak{}sentiment\_\allowbreak{}polarity} & Float & 0 & 27,142 & -0.3937 & 0.7278 & 0.1277 & 0.1269 & 0.0961 \\
+\texttt{global\_\allowbreak{}rate\_\allowbreak{}positive\_\allowbreak{}words} & Float & 0 & 11,066 & 0 & 0.1528 & 0.04183 & 0.04054 & 0.01627 \\
+\texttt{global\_\allowbreak{}rate\_\allowbreak{}negative\_\allowbreak{}words} & Float & 0 & 8802 & 0 & 0.1849 & 0.01706 & 0.01554 & 0.01081 \\
+\texttt{rate\_\allowbreak{}positive\_\allowbreak{}words} & Float & 0 & 2014 & 0 & 1 & 0.71 & 0.7222 & 0.1498 \\
+\texttt{rate\_\allowbreak{}negative\_\allowbreak{}words} & Float & 0 & 2014 & 0 & 1 & 0.2899 & 0.2778 & 0.1497 \\
+\texttt{avg\_\allowbreak{}positive\_\allowbreak{}polarity} & Float & 0 & 21,752 & 0 & 1 & 0.3669 & 0.364 & 0.08543 \\
+\texttt{min\_\allowbreak{}positive\_\allowbreak{}polarity} & Float & 0 & 33 & 0 & 1 & 0.09902 & 0.1 & 0.07153 \\
+\texttt{max\_\allowbreak{}positive\_\allowbreak{}polarity} & Float & 0 & 38 & 0 & 1 & 0.7836 & 0.8 & 0.2122 \\
+\texttt{avg\_\allowbreak{}negative\_\allowbreak{}polarity} & Float & 0 & 11,195 & -1 & 0 & -0.265 & -0.2556 & 0.1218 \\
+\texttt{min\_\allowbreak{}negative\_\allowbreak{}polarity} & Float & 0 & 53 & -1 & 0 & -0.5268 & -0.5 & 0.2785 \\
+\texttt{max\_\allowbreak{}negative\_\allowbreak{}polarity} & Float & 0 & 49 & -1 & 0 & -0.1118 & -0.1 & 0.09582 \\
+\texttt{title\_\allowbreak{}subjectivity} & Float & 0 & 570 & 0 & 1 & 0.2804 & 0.125 & 0.3237 \\
+\texttt{title\_\allowbreak{}sentiment\_\allowbreak{}polarity} & Float & 0 & 675 & -1 & 1 & 0.07441 & 0 & 0.264 \\
+\texttt{abs\_\allowbreak{}title\_\allowbreak{}subjectivity} & Float & 0 & 448 & 0 & 0.5 & 0.3424 & 0.5 & 0.1891 \\
+\texttt{abs\_\allowbreak{}title\_\allowbreak{}sentiment\_\allowbreak{}polarity} & Float & 0 & 536 & 0 & 1 & 0.1553 & 0 & 0.2261 \\
+\texttt{shares} & Integer & 0 & 1356 & 1 & 843,300 & 3510 & 1500 & 12,640 \\
+\texttt{keyword\_\allowbreak{}statistics\_\allowbreak{}missing} & Integer & 0 & 2 & 0 & 1 & 0.446 & 0 & 0.4971 \\
+\texttt{kw\_\allowbreak{}min\_\allowbreak{}min\_\allowbreak{}missing} & Integer & 0 & 2 & 0 & 1 & 0.446 & 0 & 0.4971 \\
+\texttt{kw\_\allowbreak{}max\_\allowbreak{}min\_\allowbreak{}missing} & Integer & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+\texttt{kw\_\allowbreak{}avg\_\allowbreak{}min\_\allowbreak{}missing} & Integer & 0 & 2 & 0 & 1 & 0.004084 & 0 & 0.06378 \\
+\texttt{kw\_\allowbreak{}min\_\allowbreak{}max\_\allowbreak{}missing} & Integer & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+\texttt{kw\_\allowbreak{}max\_\allowbreak{}max\_\allowbreak{}missing} & Integer & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+\texttt{kw\_\allowbreak{}avg\_\allowbreak{}max\_\allowbreak{}missing} & Integer & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+\texttt{kw\_\allowbreak{}min\_\allowbreak{}avg\_\allowbreak{}missing} & Integer & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+\texttt{kw\_\allowbreak{}max\_\allowbreak{}avg\_\allowbreak{}missing} & Integer & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+\texttt{kw\_\allowbreak{}avg\_\allowbreak{}avg\_\allowbreak{}missing} & Integer & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+\texttt{data\_\allowbreak{}channel\_\allowbreak{}is\_\allowbreak{}other} & Integer & 0 & 2 & 0 & 1 & 0.1523 & 0 & 0.3593 \\
+\texttt{title\_\allowbreak{}content\_\allowbreak{}ratio} & Float & 0 & 8117 & 0.001062 & 0.4444 & 0.03161 & 0.02433 & 0.02623 \\
+\texttt{media\_\allowbreak{}count} & Float & 0 & 95 & 0 & 140 & 5.946 & 2 & 9.258 \\
+\texttt{media\_\allowbreak{}per\_\allowbreak{}100\_\allowbreak{}words} & Float & 0 & 8543 & 0 & 30.43 & 1.281 & 0.4902 & 1.939 \\
+\texttt{links\_\allowbreak{}per\_\allowbreak{}100\_\allowbreak{}words} & Float & 0 & 10,842 & 0 & 24.43 & 2.585 & 1.988 & 2.196 \\
+\texttt{self\_\allowbreak{}link\_\allowbreak{}ratio} & Float & 0 & 651 & 0 & 1 & 0.4207 & 0.3889 & 0.3134 \\
+\texttt{sentiment\_\allowbreak{}intensity} & Float & 0 & 26,811 & 0 & 0.7278 & 0.1365 & 0.1286 & 0.0832 \\
+\texttt{log\_\allowbreak{}shares} & Float & 0 & 1356 & 0 & 5.926 & 3.257 & 3.176 & 0.4064 \\
+\bottomrule
+\end{longtable}}
+
+\section{Software environment}\label{app:environment}
+Python 3.10.11 on macOS-26.6.2-arm64-arm-64bit, with these imported packages:
+\begin{multicols}{3}\footnotesize
+asttokens \hfill 3.0.2\\
+charset-normalizer \hfill 3.5.3\\
+cycler \hfill 0.12.1\\
+debugpy \hfill 1.8.22\\
+decorator \hfill 5.3.2\\
+defusedxml \hfill 0.7.1\\
+executing \hfill 2.3.0\\
+ipython \hfill 8.39.0\\
+isodate \hfill 0.7.2\\
+jedi \hfill 0.20.2\\
+kiwisolver \hfill 1.5.1\\
+parso \hfill 0.8.8\\
+pillow \hfill 12.3.0\\
+prompt\_\allowbreak{}toolkit \hfill 3.0.53\\
+psutil \hfill 7.2.2\\
+pure\_\allowbreak{}eval \hfill 0.2.4\\
+python-dateutil \hfill 3.0.0\\
+pytz \hfill 2026.6\\
+rdflib \hfill 6.2.0\\
+setuptools \hfill 65.4.0\\
+six \hfill 1.17.0\\
+SPARQLWrapper \hfill 2.0.0\\
+stack-data \hfill 0.6.3\\
+starvers \hfill 0.8.5\\
+tornado \hfill 6.5.10\\
+wcwidth \hfill 0.9.6\\
+\end{multicols}
+\section{Provenance files}\label{app:files}
+The traces this report was made from, in \texttt{provenance/\allowbreak{}506996ceea3f}.
+{\small
+\begin{longtable}{@{}lr@{}}
+\toprule
+\textbf{File} & \textbf{Bytes} \\
+\midrule
+\endhead
+\texttt{01\_\allowbreak{}dataIngestion.\allowbreak{}trace.\allowbreak{}ttl} & 147,894 \\
+\texttt{02\_\allowbreak{}dataExploration.\allowbreak{}trace.\allowbreak{}ttl} & 30,915 \\
+\texttt{03\_\allowbreak{}dataCleaning.\allowbreak{}trace.\allowbreak{}ttl} & 347,031 \\
+\texttt{04\_\allowbreak{}featureEngineering.\allowbreak{}trace.\allowbreak{}ttl} & 198,839 \\
+\texttt{compile\_\allowbreak{}results.\allowbreak{}trace.\allowbreak{}ttl} & 2383 \\
+\texttt{data\_\allowbreak{}collection.\allowbreak{}trace.\allowbreak{}ttl} & 14,669 \\
+\texttt{execution\_\allowbreak{}bundle.\allowbreak{}ttl} & 744,404 \\
+\bottomrule
+\end{longtable}}
+
+\end{document}
