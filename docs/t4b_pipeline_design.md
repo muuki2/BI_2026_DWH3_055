@@ -104,16 +104,33 @@ Process boxes (rectangles) and arrows (`use →` into the box, `produce →` out
 | # | Box label | Type | uses | produces | CRISP-DM phase it lands in |
 |---|---|---|---|---|---|
 | 1 | Data Ingestion | Process | Online News CSV | Raw Data | Data Understanding |
-| 2 | Data Exploration | Process | Raw Data | Data Profile | Data Understanding |
+| 2 | Data Exploration | Process | Raw Data | Data Profile | Data Understanding (set by hand, see below) |
 | 3 | Data Cleaning | Transform | Raw Data, Data Profile | Clean Data, Test Data | Data Preparation |
 | 4 | Feature Engineering | Engineer | Clean Data | Feature Data | Data Preparation |
 | 5 | Model Training | Train | Feature Data | Shares Prediction Model | Modeling |
 | 6 | Model Evaluation | Infer | Shares Prediction Model, Test Data | Prediction Results | Evaluation |
 | 7 | Results Visualization | Process | Prediction Results | — (no output ⇒ deployment box) | Deployment |
 
+**Phase of Data Exploration.** T4B counts a grey Process box as data
+understanding only when it has no input or reads just the dataset file (student
+manual, Step 6). Data Exploration reads Raw Data, so the export files it under
+data preparation. In the notebook its phase is set to `data_understanding` by
+hand, in generated code: the `PROCESSES` entry in the System setup cell, the
+header comment and the `Step(...)` argument of the Data Exploration cell, and
+the "3. Data Preparation" heading, which now sits below that cell. Downloading
+the notebook again from T4B ("Keep my code") resets all of this; re-apply it
+afterwards. The two submitted interim runs (`6c0cbe5a0af9`, `d6cdf208c0cb`)
+were recorded before the change and keep the data preparation label.
+
+**Repository and licence in the provenance.** `REPOSITORY` and `CODE_LICENSE`
+are defined in the YOUR CODE block of the Project setup cell; every step cell
+records them on its run with `s.add("sc:codeRepository", REPOSITORY)` and
+`s.add("sc:license", CODE_LICENSE)`.
+
 ### Which T4B palette item to use for each box
 
-(BEAM manual pp. 23–30: the process type decides the CRISP-DM phase; Infer
+(BEAM manual pp. 23–30: the process type decides the CRISP-DM phase, and for a
+grey Process also its inputs and outputs, see the note above; Infer
 steps are the pink *deduce* shapes; Symbol and Actor belong to full BEAM and
 are not needed for the CRISP-DM export.)
 

@@ -32,5 +32,5 @@ s.note("39,644 articles x 61 attributes: 58 predictive, 2 non-predictive "
        "(url, timedelta), target = shares. All numeric, no missing values. "
        "Articles published on Mashable.com Jan 2013 - Jan 2015, shares counted "
        "at crawl time (2015-01-08).")
-# TODO: replace with your real stakeholder IRI from the generated STAKEHOLDER list
+# Student A - download and checksum verification
 s.associatedWith("res:student_a")

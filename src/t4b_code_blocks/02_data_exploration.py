@@ -144,5 +144,11 @@ s.note("Group structure relevant for bias (items 2e/2f): Lifestyle (5.3%) and "
        "1,100 (World) to 2,100 (Social Media); weekend articles have median "
        "1,900 vs 1,400 on weekdays. Channel is our protected-attribute "
        "analogue for the Section 5 bias evaluation.")
-# TODO: replace with your real stakeholder IRI
 s.associatedWith("res:student_a")
+# REPOSITORY and CODE_LICENSE are set in the YOUR CODE block of the Project setup cell.
+s.add("sc:codeRepository", REPOSITORY)
+s.add("sc:license", CODE_LICENSE)
+s.note("This step is CRISP-DM data understanding (report Section 2). T4B derived the "
+       "data preparation phase for it because the box reads Raw Data instead of the "
+       "dataset file; runs recorded up to the interim submission (2026-12-11) carry "
+       "that label, later runs carry data understanding.")

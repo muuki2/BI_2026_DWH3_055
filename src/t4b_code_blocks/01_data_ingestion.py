@@ -15,5 +15,7 @@ s.note("Read with pandas.read_csv, no type coercion needed: all 60 non-url "
        "attribute names are clean in all downstream traces.")
 s.note("Row count 39,644 matches the UCI documentation; url is unique per row, "
        "so one row = one article.")
-# TODO: replace with your real stakeholder IRI
 s.associatedWith("res:student_a")
+# REPOSITORY and CODE_LICENSE are set in the YOUR CODE block of the Project setup cell.
+s.add("sc:codeRepository", REPOSITORY)
+s.add("sc:license", CODE_LICENSE)
