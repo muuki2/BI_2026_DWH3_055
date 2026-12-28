@@ -1,0 +1,80 @@
+attribute,origin,meaning,logical_type,unit,preprocessing,role,leakage_risk
+url,original,Article address,URI,none,"Deduplicate and check disjointness, then remove",identifier,High. Identity and date can be encoded in the URL.
+timedelta,original,Age at dataset acquisition,integer,days,"Require >=30, order descending and keep whole days together. Remove from X.",split only,High. Depends on future acquisition date.
+n_tokens_title,original,Headline length,integer,tokens,Keep supplied count,predictor,Low if computed from the frozen draft. Later edits could leak.
+n_tokens_content,original,Body length,integer,tokens,Require >0,predictor,Low if computed from the frozen draft. Later edits could leak.
+n_unique_tokens,original,Distinct token rate in body,real,fraction,"Exclude rows outside [0,1]. Upstream tokenizer and exact denominator unverified.",predictor,Low if computed from the frozen draft. Later edits could leak.
+n_non_stop_words,original,Body non-stopword rate,real,fraction,"Exclude rows outside [0,1]. Upstream tokenizer and exact denominator unverified.",predictor,Low if computed from the frozen draft. Later edits could leak.
+n_non_stop_unique_tokens,original,Distinct non-stopword rate in body,real,fraction,"Exclude rows outside [0,1]. Upstream tokenizer and exact denominator unverified.",predictor,Low if computed from the frozen draft. Later edits could leak.
+num_hrefs,original,All hyperlinks,integer,links,Keep supplied count,predictor,Low if computed from the frozen draft. Later edits could leak.
+num_self_hrefs,original,Links to other Mashable stories,integer,links,Keep supplied count,predictor,Low if computed from the frozen draft. Later edits could leak.
+num_imgs,original,Embedded images,integer,images,Keep supplied count,predictor,Low if computed from the frozen draft. Later edits could leak.
+num_videos,original,Embedded videos,integer,videos,Keep supplied count,predictor,Low if computed from the frozen draft. Later edits could leak.
+average_token_length,original,Mean body word length,real,characters per token (assumed),Keep supplied value,predictor,Low if computed from the frozen draft. Later edits could leak.
+num_keywords,original,Assigned metadata keywords,integer,keywords,Keep supplied count,predictor,Conditional on metadata being assigned before scoring.
+data_channel_is_lifestyle,original,Assigned to Lifestyle,binary,0/1,Keep as channel flag and subgroup key,predictor,Conditional on metadata being assigned before scoring. Also a potential editorial preference proxy.
+data_channel_is_entertainment,original,Assigned to Entertainment,binary,0/1,Keep as channel flag and subgroup key,predictor,Conditional on metadata being assigned before scoring. Also a potential editorial preference proxy.
+data_channel_is_bus,original,Assigned to Business,binary,0/1,Keep as channel flag and subgroup key,predictor,Conditional on metadata being assigned before scoring. Also a potential editorial preference proxy.
+data_channel_is_socmed,original,Assigned to Social media,binary,0/1,Keep as channel flag and subgroup key,predictor,Conditional on metadata being assigned before scoring. Also a potential editorial preference proxy.
+data_channel_is_tech,original,Assigned to Technology,binary,0/1,Keep as channel flag and subgroup key,predictor,Conditional on metadata being assigned before scoring. Also a potential editorial preference proxy.
+data_channel_is_world,original,Assigned to World,binary,0/1,Keep as channel flag and subgroup key,predictor,Conditional on metadata being assigned before scoring. Also a potential editorial preference proxy.
+kw_min_min,original,Minimum share statistic for lowest-ranked keyword (ranked by average shares),numeric,shares,Flag negative values before replacing with zero,excluded,High. Historical share snapshots and timestamps cannot be verified.
+kw_max_min,original,Maximum share statistic for lowest-ranked keyword (ranked by average shares),numeric,shares,Flag negative values before replacing with zero,excluded,High. Historical share snapshots and timestamps cannot be verified.
+kw_avg_min,original,Mean share statistic for lowest-ranked keyword (ranked by average shares),numeric,shares,Flag negative values before replacing with zero,excluded,High. Historical share snapshots and timestamps cannot be verified.
+kw_min_max,original,Minimum share statistic for highest-ranked keyword (ranked by average shares),numeric,shares,Flag negative values before replacing with zero,excluded,High. Historical share snapshots and timestamps cannot be verified.
+kw_max_max,original,Maximum share statistic for highest-ranked keyword (ranked by average shares),numeric,shares,Flag negative values before replacing with zero,excluded,High. Historical share snapshots and timestamps cannot be verified.
+kw_avg_max,original,Mean share statistic for highest-ranked keyword (ranked by average shares),numeric,shares,Flag negative values before replacing with zero,excluded,High. Historical share snapshots and timestamps cannot be verified.
+kw_min_avg,original,Minimum share statistic for average keyword (ranked by average shares),numeric,shares,Flag negative values before replacing with zero,excluded,High. Historical share snapshots and timestamps cannot be verified.
+kw_max_avg,original,Maximum share statistic for average keyword (ranked by average shares),numeric,shares,Flag negative values before replacing with zero,excluded,High. Historical share snapshots and timestamps cannot be verified.
+kw_avg_avg,original,Mean share statistic for average keyword (ranked by average shares),numeric,shares,Flag negative values before replacing with zero,excluded,High. Historical share snapshots and timestamps cannot be verified.
+self_reference_min_shares,original,Minimum popularity of linked Mashable articles,numeric,shares,Keep for audit only,excluded,High. Historical share snapshots and timestamps cannot be verified.
+self_reference_max_shares,original,Maximum popularity of linked Mashable articles,numeric,shares,Keep for audit only,excluded,High. Historical share snapshots and timestamps cannot be verified.
+self_reference_avg_sharess,original,Mean popularity of linked Mashable articles,numeric,shares,Keep for audit only,excluded,High. Historical share snapshots and timestamps cannot be verified.
+weekday_is_monday,original,Publication on Monday,binary,0/1,Retain flag. Use scheduled day at inference.,predictor,Conditional. Actual publication date may differ from schedule.
+weekday_is_tuesday,original,Publication on Tuesday,binary,0/1,Retain flag. Use scheduled day at inference.,predictor,Conditional. Actual publication date may differ from schedule.
+weekday_is_wednesday,original,Publication on Wednesday,binary,0/1,Retain flag. Use scheduled day at inference.,predictor,Conditional. Actual publication date may differ from schedule.
+weekday_is_thursday,original,Publication on Thursday,binary,0/1,Retain flag. Use scheduled day at inference.,predictor,Conditional. Actual publication date may differ from schedule.
+weekday_is_friday,original,Publication on Friday,binary,0/1,Retain flag. Use scheduled day at inference.,predictor,Conditional. Actual publication date may differ from schedule.
+weekday_is_saturday,original,Publication on Saturday,binary,0/1,Retain flag. Use scheduled day at inference.,predictor,Conditional. Actual publication date may differ from schedule.
+weekday_is_sunday,original,Publication on Sunday,binary,0/1,Retain flag. Use scheduled day at inference.,predictor,Conditional. Actual publication date may differ from schedule.
+is_weekend,original,Publication on Weekend,binary,0/1,Retain flag. Use scheduled day at inference.,predictor,Conditional. Actual publication date may differ from schedule.
+LDA_00,original,Affinity to latent topic 0,real,unitless affinity,Keep in feature table only,excluded,High temporal risk. Publication-time vocabulary and topic fit unverified.
+LDA_01,original,Affinity to latent topic 1,real,unitless affinity,Keep in feature table only,excluded,High temporal risk. Publication-time vocabulary and topic fit unverified.
+LDA_02,original,Affinity to latent topic 2,real,unitless affinity,Keep in feature table only,excluded,High temporal risk. Publication-time vocabulary and topic fit unverified.
+LDA_03,original,Affinity to latent topic 3,real,unitless affinity,Keep in feature table only,excluded,High temporal risk. Publication-time vocabulary and topic fit unverified.
+LDA_04,original,Affinity to latent topic 4,real,unitless affinity,Keep in feature table only,excluded,High temporal risk. Publication-time vocabulary and topic fit unverified.
+global_subjectivity,original,Article body subjectivity,real,unitless score,Keep supplied value,predictor,Low if computed from the frozen draft. Later edits could leak.
+global_sentiment_polarity,original,Article body sentiment polarity,real,unitless score,Keep supplied value,predictor,Low if computed from the frozen draft. Later edits could leak.
+global_rate_positive_words,original,Fraction of positive words in body,real,fraction,Keep supplied value,predictor,Low if computed from the frozen draft. Later edits could leak.
+global_rate_negative_words,original,Fraction of negative words in body,real,fraction,Keep supplied value,predictor,Low if computed from the frozen draft. Later edits could leak.
+rate_positive_words,original,Fraction of positive words among non-neutral tokens,real,fraction,Keep supplied value,predictor,Low if computed from the frozen draft. Later edits could leak.
+rate_negative_words,original,Fraction of negative words among non-neutral tokens,real,fraction,Keep supplied value,predictor,Low if computed from the frozen draft. Later edits could leak.
+avg_positive_polarity,original,Mean sentiment of positive words,real,unitless score,Keep supplied value,predictor,Low if computed from the frozen draft. Later edits could leak.
+min_positive_polarity,original,Minimum sentiment of positive words,real,unitless score,Keep supplied value,predictor,Low if computed from the frozen draft. Later edits could leak.
+max_positive_polarity,original,Maximum sentiment of positive words,real,unitless score,Keep supplied value,predictor,Low if computed from the frozen draft. Later edits could leak.
+avg_negative_polarity,original,Mean sentiment of negative words,real,unitless score,Keep supplied value,predictor,Low if computed from the frozen draft. Later edits could leak.
+min_negative_polarity,original,Minimum sentiment of negative words,real,unitless score,Keep supplied value,predictor,Low if computed from the frozen draft. Later edits could leak.
+max_negative_polarity,original,Maximum sentiment of negative words,real,unitless score,Keep supplied value,predictor,Low if computed from the frozen draft. Later edits could leak.
+title_subjectivity,original,Headline subjectivity,real,unitless score,Keep supplied value,predictor,Low if computed from the frozen draft. Later edits could leak.
+title_sentiment_polarity,original,Headline sentiment polarity,real,unitless score,Keep supplied value,predictor,Low if computed from the frozen draft. Later edits could leak.
+abs_title_subjectivity,original,Headline subjectivity distance from 0.5 (paper Table 2),real,unitless score,Keep supplied value,predictor,Low if computed from the frozen draft. Later edits could leak.
+abs_title_sentiment_polarity,original,Magnitude of headline polarity,real,unitless score,Keep supplied value,predictor,Low if computed from the frozen draft. Later edits could leak.
+shares,original,Cumulative social shares at acquisition,integer,shares,Require finite positive count. Preserve raw evaluation scale.,evaluation target,Direct target leakage if included in X.
+kw_min_min_missing,derived,Negative placeholder in kw_min_min,binary,0/1,int(kw_min_min < 0) before replacement,audit only,High. Historical share snapshots and timestamps cannot be verified.
+kw_min_max_missing,derived,Negative placeholder in kw_min_max,binary,0/1,int(kw_min_max < 0) before replacement,audit only,High. Historical share snapshots and timestamps cannot be verified.
+kw_min_avg_missing,derived,Negative placeholder in kw_min_avg,binary,0/1,int(kw_min_avg < 0) before replacement,audit only,High. Historical share snapshots and timestamps cannot be verified.
+kw_max_min_missing,derived,Negative placeholder in kw_max_min,binary,0/1,int(kw_max_min < 0) before replacement,audit only,High. Historical share snapshots and timestamps cannot be verified.
+kw_max_max_missing,derived,Negative placeholder in kw_max_max,binary,0/1,int(kw_max_max < 0) before replacement,audit only,High. Historical share snapshots and timestamps cannot be verified.
+kw_max_avg_missing,derived,Negative placeholder in kw_max_avg,binary,0/1,int(kw_max_avg < 0) before replacement,audit only,High. Historical share snapshots and timestamps cannot be verified.
+kw_avg_min_missing,derived,Negative placeholder in kw_avg_min,binary,0/1,int(kw_avg_min < 0) before replacement,audit only,High. Historical share snapshots and timestamps cannot be verified.
+kw_avg_max_missing,derived,Negative placeholder in kw_avg_max,binary,0/1,int(kw_avg_max < 0) before replacement,audit only,High. Historical share snapshots and timestamps cannot be verified.
+kw_avg_avg_missing,derived,Negative placeholder in kw_avg_avg,binary,0/1,int(kw_avg_avg < 0) before replacement,audit only,High. Historical share snapshots and timestamps cannot be verified.
+keyword_statistics_missing,derived,Any negative keyword statistic,binary,0/1,OR of nine keyword flags,audit only,High. Historical share snapshots and timestamps cannot be verified.
+data_channel_is_other,derived,No listed channel flag active,binary,0/1,int(sum of six channel flags == 0),predictor,Conditional on metadata being assigned before scoring. Residual category may mix different topics.
+title_content_ratio,derived,Relative headline length,real,tokens per body token,"n_tokens_title / max(n_tokens_content,1)",predictor,Low if computed from the frozen draft. Later edits could leak.
+media_count,derived,Multimedia items,integer,items,num_imgs + num_videos,predictor,Low if computed from the frozen draft. Later edits could leak.
+media_per_100_words,derived,Multimedia density,real,items per 100 tokens,"100 * media_count / max(n_tokens_content,1)",predictor,Low if computed from the frozen draft. Later edits could leak.
+links_per_100_words,derived,Link density,real,links per 100 tokens,"100 * num_hrefs / max(n_tokens_content,1)",predictor,Low if computed from the frozen draft. Later edits could leak.
+self_link_ratio,derived,Internal link proportion,real,fraction,num_self_hrefs / num_hrefs if num_hrefs > 0 else 0,predictor,Low if computed from the frozen draft. Later edits could leak.
+sentiment_intensity,derived,Body polarity magnitude,real,unitless score,abs(global_sentiment_polarity),predictor,Low if computed from the frozen draft. Later edits could leak.
+log_shares,derived,Base-ten log of positive share count,real,log10(shares),"log10(shares), invert predictions with 10 ** z",training target,Direct target leakage if included in X.
