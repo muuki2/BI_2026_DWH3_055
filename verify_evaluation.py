@@ -30,7 +30,7 @@ with TemporaryDirectory() as temp:
     s = MagicMock()
     REPOSITORY = CODE_LICENSE = ""
     TRACE_DIR = Path(temp)
-    Iri = exec_iri = t_value = engineer_features = lambda x: x
+    Iri = exec_iri = t_value = t_str = engineer_features = lambda x: x
     t_block = display = lambda *a: None
     try:
         exec(block(25).replace("final_test = False","final_test = True"))
