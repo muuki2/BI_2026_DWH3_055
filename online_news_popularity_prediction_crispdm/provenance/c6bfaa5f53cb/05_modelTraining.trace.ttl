@@ -1,0 +1,94 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr055/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:exec_c6bfaa5f53cb_05_modelTraining
+    a prov:Activity, pplan:Activity ;
+    rdfs:label "Model Training"@en ;
+    pplan:correspondsToStep res:modelTraining ;
+    prov:startedAtTime "2026-12-28T12:58:04+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-28T12:58:06+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "0.921875"^^xsd:decimal ;
+    prov:used res:exec_c6bfaa5f53cb_featureData ;
+    prov:wasAssociatedWith res:student_b, res:exec_c6bfaa5f53cb_environment ;
+    rdfs:comment "phase: modeling; status: ok"@en ;
+    a mls:Run ;
+    mls:executes res:exec_c6bfaa5f53cb_sharesPredictionModel_implementation ;
+    mls:hasOutput res:exec_c6bfaa5f53cb_sharesPredictionModel ;
+    mls:hasInput res:exec_c6bfaa5f53cb_sharesPredictionModel_setting_constant, res:exec_c6bfaa5f53cb_sharesPredictionModel_setting_quantile, res:exec_c6bfaa5f53cb_sharesPredictionModel_setting_strategy ;
+    sc:codeRepository <https://github.com/muuki2/BI_2026_DWH3_055> ;
+    sc:license <https://spdx.org/licenses/MIT> ;
+    res:partition "validation" ;
+    res:validationCutoffDays "258"^^xsd:integer ;
+    res:fitRows "23885"^^xsd:integer ;
+    res:primary "Log mean" ;
+    res:validationRows "5989"^^xsd:integer ;
+    res:targetScale "log10 shares" ;
+    res:estimatorSettings "{'constant': None, 'quantile': None, 'strategy': 'mean'}" ;
+    res:LogmeanLogConstant "3.2560819415063977"^^xsd:decimal ;
+    res:MedianLogConstant "3.1760912590556813"^^xsd:decimal ;
+    res:RawmeanLogConstant "3.555967996643417"^^xsd:decimal ;
+    rdfs:comment "Mean log shares minimizes squared log loss, raw mean minimizes squared share loss and median minimizes absolute share loss on training. Whole publication days stay together."@en ;
+    rdfs:comment "AI assistance: OpenAI Codex helped implement and check Student B evaluation, documentation and provenance."@en .
+
+res:exec_c6bfaa5f53cb_sharesPredictionModel
+    a prov:Entity, pplan:Entity ;
+    pplan:correspondsToVariable res:sharesPredictionModel ;
+    prov:wasGeneratedBy res:exec_c6bfaa5f53cb_05_modelTraining ;
+    prov:wasDerivedFrom res:exec_c6bfaa5f53cb_featureData ;
+    prov:generatedAtTime "2026-12-28T12:58:06+01:00"^^xsd:dateTime ;
+    sc:sha256 "46b1c695e42d3cf447b1c00f639d0d74f4365a75841ad8fa07a45061a8b00471" ;
+    a mls:Model ;
+    mls:hasQuality res:exec_c6bfaa5f53cb_sharesPredictionModel_learned_n_features_in, res:exec_c6bfaa5f53cb_sharesPredictionModel_learned_feature_names_in .
+
+res:exec_c6bfaa5f53cb_sharesPredictionModel_implementation
+    a mls:Implementation ;
+    rdfs:label "sklearn.dummy.DummyRegressor" ;
+    sc:softwareVersion "scikit-learn 1.10.0" ;
+    mls:hasHyperParameter res:exec_c6bfaa5f53cb_sharesPredictionModel_hyperParameter_constant, res:exec_c6bfaa5f53cb_sharesPredictionModel_hyperParameter_quantile, res:exec_c6bfaa5f53cb_sharesPredictionModel_hyperParameter_strategy .
+
+res:exec_c6bfaa5f53cb_sharesPredictionModel_hyperParameter_constant
+    a mls:HyperParameter ;
+    rdfs:label "constant" .
+
+res:exec_c6bfaa5f53cb_sharesPredictionModel_setting_constant
+    a mls:HyperParameterSetting ;
+    mls:specifiedBy res:exec_c6bfaa5f53cb_sharesPredictionModel_hyperParameter_constant .
+
+res:exec_c6bfaa5f53cb_sharesPredictionModel_hyperParameter_quantile
+    a mls:HyperParameter ;
+    rdfs:label "quantile" .
+
+res:exec_c6bfaa5f53cb_sharesPredictionModel_setting_quantile
+    a mls:HyperParameterSetting ;
+    mls:specifiedBy res:exec_c6bfaa5f53cb_sharesPredictionModel_hyperParameter_quantile .
+
+res:exec_c6bfaa5f53cb_sharesPredictionModel_hyperParameter_strategy
+    a mls:HyperParameter ;
+    rdfs:label "strategy" .
+
+res:exec_c6bfaa5f53cb_sharesPredictionModel_setting_strategy
+    a mls:HyperParameterSetting ;
+    mls:specifiedBy res:exec_c6bfaa5f53cb_sharesPredictionModel_hyperParameter_strategy ;
+    mls:hasValue "mean" .
+
+res:exec_c6bfaa5f53cb_sharesPredictionModel_learned_n_features_in
+    a mls:ModelCharacteristic ;
+    rdfs:label "n_features_in_" ;
+    mls:hasValue "53"^^xsd:integer .
+
+res:exec_c6bfaa5f53cb_sharesPredictionModel_learned_feature_names_in
+    a mls:ModelCharacteristic ;
+    rdfs:label "feature_names_in_" ;
+    mls:hasValue "n_tokens_title, n_tokens_content, n_unique_tokens, n_non_stop_words, n_non_stop_unique_tokens, num_hrefs, num_self_hrefs, num_imgs, num_videos, average_token_length, num_keywords, data_channel_is_lifestyle, data_channel_is_entertainment, data_channel_is_bus, data_channel_is_socmed, data_channel_is_tech, data_channel_is_world, weekday_is_monday, weekday_is_tuesday, weekday_is_wednesday, weekday_is_thursday, weekday_is_friday, weekday_is_saturday, weekday_is_sunday, is_weekend, LDA_00, LDA_01, LDA_02, LDA_03, LDA_04, global_subjectivity, global_sentiment_polarity, global_rate_positive_words, global_rate_negative_words, rate_positive_words, rate_negative_words, avg_positive_polarity, min_positive_polarity, max_positive_polarity, avg_negative_polarity, min_negative_polarity, max_negative_polarity, title_subjectivity, title_sentiment_polarity, abs_title_subjectivity, abs_title_sentiment_polarity, data_channel_is_other, title_content_ratio, media_count, media_per_100_words, links_per_100_words, self_link_ratio, sentiment_intensity" .
+

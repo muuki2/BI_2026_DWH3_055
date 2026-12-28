@@ -1,0 +1,1075 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr055/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:exec_0437fb4a4cbb_06_modelEvaluation
+    a prov:Activity, pplan:Activity ;
+    rdfs:label "Model Evaluation"@en ;
+    pplan:correspondsToStep res:modelEvaluation ;
+    prov:startedAtTime "2026-12-28T12:54:56+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-28T12:54:57+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "0.21875"^^xsd:decimal ;
+    prov:used res:exec_0437fb4a4cbb_sharesPredictionModel, res:exec_0437fb4a4cbb_testData ;
+    prov:wasAssociatedWith res:student_b, res:exec_0437fb4a4cbb_environment ;
+    rdfs:comment "phase: evaluation; status: ok"@en ;
+    sc:codeRepository <https://github.com/muuki2/BI_2026_DWH3_055> ;
+    sc:license <https://spdx.org/licenses/MIT> ;
+    res:partition "validation" ;
+    res:evalRows "5989"^^xsd:integer ;
+    res:primary "Log mean" ;
+    res:warmMeanMilliseconds "0.055523000191897154"^^xsd:decimal ;
+    sc:citation <https://cs229.stanford.edu/proj2016/poster/JohnsonWeinberger-PredictingSocialMediaShares-poster.pdf> ;
+    res:publishedTestRMSEShares "12254"^^xsd:integer ;
+    sc:citation <https://doi.org/10.3390/app13148438> ;
+    rdfs:comment "validation Log mean RMSE 6921.4 shares vs Johnson & Weinberger (2016) test 12254. Different samples and protocols prevent ranking. See EVALUATION.md."@en ;
+    rdfs:comment "Channel proxy for editorial exposure, not demographic fairness. Worst median absolute log10 error: other, n=773, 128.0% of pooled error. Positive signed log error means overprediction. Descriptive differences may reflect article mix."@en .
+
+res:exec_0437fb4a4cbb_predictionResults
+    a prov:Entity, pplan:Entity, sc:Dataset ;
+    pplan:correspondsToVariable res:predictionResults ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation ;
+    prov:wasDerivedFrom res:exec_0437fb4a4cbb_sharesPredictionModel, res:exec_0437fb4a4cbb_testData ;
+    prov:generatedAtTime "2026-12-28T12:54:57+01:00"^^xsd:dateTime ;
+    cr:recordSet res:exec_0437fb4a4cbb_predictionResults_records ;
+    sc:sha256 "2a51ce054700f23d66aeef2334a8def05082a7d5e9f339a028b7886ab417f000" .
+
+res:exec_0437fb4a4cbb_predictionResults_records
+    a cr:RecordSet ;
+    cr:field res:exec_0437fb4a4cbb_predictionResults_field_model, res:exec_0437fb4a4cbb_predictionResults_field_channel, res:exec_0437fb4a4cbb_predictionResults_field_n, res:exec_0437fb4a4cbb_predictionResults_field_MAE, res:exec_0437fb4a4cbb_predictionResults_field_RMSE, res:exec_0437fb4a4cbb_predictionResults_field_logRMSE, res:exec_0437fb4a4cbb_predictionResults_field_medianLogError, res:exec_0437fb4a4cbb_predictionResults_field_signedLogError, res:exec_0437fb4a4cbb_predictionResults_field_r2OnLogShares, res:exec_0437fb4a4cbb_predictionResults_field_medianAbsolutePercentageError, res:exec_0437fb4a4cbb_predictionResults_field_shareOfOverPredictions, res:exec_0437fb4a4cbb_predictionResults_field_shareWithinFactor2, res:exec_0437fb4a4cbb_predictionResults_field_channelErrorRatio .
+
+res:exec_0437fb4a4cbb_predictionResults_records_rowCount
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_records ;
+    dqv:isMeasurementOf beam:rowCount ;
+    dqv:value "24"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_model
+    a cr:Field ;
+    sc:name "model" ;
+    cr:dataType sc:Text .
+
+res:exec_0437fb4a4cbb_predictionResults_field_model_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_model ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_model_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_model ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_channel
+    a cr:Field ;
+    sc:name "channel" ;
+    cr:dataType sc:Text .
+
+res:exec_0437fb4a4cbb_predictionResults_field_channel_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_channel ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_channel_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_channel ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "8"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_n
+    a cr:Field ;
+    sc:name "n" ;
+    cr:dataType sc:Integer .
+
+res:exec_0437fb4a4cbb_predictionResults_field_n_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_n ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_n_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_n ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "8"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_n_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_n ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "308"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_n_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_n ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "5989"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_n_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_n ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "1497.25"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_n_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_n ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "949.0"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_n_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_n ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "1775.9503334712156"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_MAE
+    a cr:Field ;
+    sc:name "MAE" ;
+    cr:dataType sc:Float .
+
+res:exec_0437fb4a4cbb_predictionResults_field_MAE_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_MAE ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_MAE_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_MAE ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "24"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_MAE_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_MAE ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "1329.3788903924221"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_MAE_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_MAE ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "5040.693303753621"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_MAE_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_MAE ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "2559.2858048229136"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_MAE_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_MAE ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "2176.7590756774725"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_MAE_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_MAE ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "1083.6068552193108"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_RMSE
+    a cr:Field ;
+    sc:name "RMSE" ;
+    cr:dataType sc:Float .
+
+res:exec_0437fb4a4cbb_predictionResults_field_RMSE_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_RMSE ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_RMSE_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_RMSE ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "24"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_RMSE_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_RMSE ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "3283.4106973832722"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_RMSE_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_RMSE ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "13812.575759850302"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_RMSE_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_RMSE ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "6334.649926433182"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_RMSE_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_RMSE ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "5599.177577373594"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_RMSE_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_RMSE ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "3106.51216824028"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_logRMSE
+    a cr:Field ;
+    sc:name "logRMSE" ;
+    cr:dataType sc:Float .
+
+res:exec_0437fb4a4cbb_predictionResults_field_logRMSE_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_logRMSE ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_logRMSE_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_logRMSE ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "24"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_logRMSE_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_logRMSE ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.2962640962066504"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_logRMSE_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_logRMSE ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "0.5406113699972631"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_logRMSE_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_logRMSE ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.4074944194955423"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_logRMSE_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_logRMSE ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.3842002357838331"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_logRMSE_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_logRMSE ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "0.07569583792175773"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_medianLogError
+    a cr:Field ;
+    sc:name "medianLogError" ;
+    cr:dataType sc:Float .
+
+res:exec_0437fb4a4cbb_predictionResults_field_medianLogError_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_medianLogError ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_medianLogError_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_medianLogError ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "22"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_medianLogError_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_medianLogError ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "0.16633142176652482"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_medianLogError_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_medianLogError ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "0.5145753114851921"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_medianLogError_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_medianLogError ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.2795332351742818"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_medianLogError_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_medianLogError ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.2525749891599529"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_medianLogError_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_medianLogError ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "0.103766220373815"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_signedLogError
+    a cr:Field ;
+    sc:name "signedLogError" ;
+    cr:dataType sc:Float .
+
+res:exec_0437fb4a4cbb_predictionResults_field_signedLogError_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_signedLogError ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_signedLogError_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_signedLogError ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "24"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_signedLogError_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_signedLogError ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "-0.26480236789601935"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_signedLogError_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_signedLogError ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "0.4079699416569734"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_signedLogError_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_signedLogError ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "0.03913394197064612"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_signedLogError_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_signedLogError ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "0.0020265811897453986"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_signedLogError_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_signedLogError ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "0.19303708988628285"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_r2OnLogShares
+    a cr:Field ;
+    sc:name "r2OnLogShares" ;
+    cr:dataType sc:Float .
+
+res:exec_0437fb4a4cbb_predictionResults_field_r2OnLogShares_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_r2OnLogShares ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_r2OnLogShares_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_r2OnLogShares ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "24"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_r2OnLogShares_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_r2OnLogShares ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "-1.501018815405435"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_r2OnLogShares_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_r2OnLogShares ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "-0.00003520641290211124"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_r2OnLogShares_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_r2OnLogShares ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "-0.2973552247808128"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_r2OnLogShares_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_r2OnLogShares ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "-0.1295549608879697"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_r2OnLogShares_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_r2OnLogShares ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "0.3807244795964157"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_medianAbsolutePercentageError
+    a cr:Field ;
+    sc:name "medianAbsolutePercentageError" ;
+    cr:dataType sc:Float .
+
+res:exec_0437fb4a4cbb_predictionResults_field_medianAbsolutePercentageError_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_medianAbsolutePercentageError ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_medianAbsolutePercentageError_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_medianAbsolutePercentageError ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "21"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_medianAbsolutePercentageError_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_medianAbsolutePercentageError ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "36.36363636363637"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_medianAbsolutePercentageError_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_medianAbsolutePercentageError ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "227.02075094677147"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_medianAbsolutePercentageError_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_medianAbsolutePercentageError ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "77.69755422566324"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_medianAbsolutePercentageError_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_medianAbsolutePercentageError ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "56.29163582531458"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_medianAbsolutePercentageError_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_medianAbsolutePercentageError ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "50.22645138050975"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_shareOfOverPredictions
+    a cr:Field ;
+    sc:name "shareOfOverPredictions" ;
+    cr:dataType sc:Float .
+
+res:exec_0437fb4a4cbb_predictionResults_field_shareOfOverPredictions_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_shareOfOverPredictions ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_shareOfOverPredictions_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_shareOfOverPredictions ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "24"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_shareOfOverPredictions_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_shareOfOverPredictions ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "30.76923076923077"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_shareOfOverPredictions_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_shareOfOverPredictions ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "89.44519621109607"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_shareOfOverPredictions_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_shareOfOverPredictions ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "60.542576301674785"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_shareOfOverPredictions_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_shareOfOverPredictions ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "62.42871177221387"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_shareOfOverPredictions_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_shareOfOverPredictions ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "18.60494254335183"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_shareWithinFactor2
+    a cr:Field ;
+    sc:name "shareWithinFactor2" ;
+    cr:dataType sc:Float .
+
+res:exec_0437fb4a4cbb_predictionResults_field_shareWithinFactor2_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_shareWithinFactor2 ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "0"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_shareWithinFactor2_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_shareWithinFactor2 ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "24"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_shareWithinFactor2_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_shareWithinFactor2 ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "21.541010770505387"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_shareWithinFactor2_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_shareWithinFactor2 ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "78.15384615384615"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_shareWithinFactor2_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_shareWithinFactor2 ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "57.00621550170388"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_shareWithinFactor2_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_shareWithinFactor2 ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "60.22727272727272"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_shareWithinFactor2_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_shareWithinFactor2 ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "16.928220176386255"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_channelErrorRatio
+    a cr:Field ;
+    sc:name "channelErrorRatio" ;
+    cr:dataType sc:Float .
+
+res:exec_0437fb4a4cbb_predictionResults_field_channelErrorRatio_missingValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_channelErrorRatio ;
+    dqv:isMeasurementOf beam:missingValues ;
+    dqv:value "21"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_channelErrorRatio_distinctValues
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_channelErrorRatio ;
+    dqv:isMeasurementOf beam:distinctValues ;
+    dqv:value "3"^^xsd:integer ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_channelErrorRatio_minimum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_channelErrorRatio ;
+    dqv:isMeasurementOf beam:minimum ;
+    dqv:value "123.35206825500457"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_channelErrorRatio_maximum
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_channelErrorRatio ;
+    dqv:isMeasurementOf beam:maximum ;
+    dqv:value "133.55450539349832"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_channelErrorRatio_mean
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_channelErrorRatio ;
+    dqv:isMeasurementOf beam:mean ;
+    dqv:value "128.30577534386182"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_channelErrorRatio_median
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_channelErrorRatio ;
+    dqv:isMeasurementOf beam:median ;
+    dqv:value "128.01075238308263"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_predictionResults_field_channelErrorRatio_standardDeviation
+    a dqv:QualityMeasurement ;
+    dqv:computedOn res:exec_0437fb4a4cbb_predictionResults_field_channelErrorRatio ;
+    dqv:isMeasurementOf beam:standardDeviation ;
+    dqv:value "5.107612925992858"^^xsd:decimal ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation .
+
+res:exec_0437fb4a4cbb_score_0
+    a prov:Entity ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation ;
+    res:model "Log mean" ;
+    res:channel "bus" ;
+    res:n "894"^^xsd:integer ;
+    res:MAE "1850.414685234766"^^xsd:decimal ;
+    res:RMSE "5207.142023142962"^^xsd:decimal ;
+    res:logRMSE "0.3440314073153223"^^xsd:decimal ;
+    res:medianLogError "0.21468925634817282"^^xsd:decimal ;
+    res:signedLogError "-0.0042077634472085625"^^xsd:decimal ;
+    res:r2OnLogShares "-0.00014961371977895155"^^xsd:decimal ;
+    res:medianAbsolutePercentageError "50.279830121476074"^^xsd:decimal ;
+    res:shareOfOverPredictions "60.738255033557046"^^xsd:decimal ;
+    res:shareWithinFactor2 "69.35123042505593"^^xsd:decimal .
+
+res:exec_0437fb4a4cbb_score_1
+    a prov:Entity ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation ;
+    res:model "Log mean" ;
+    res:channel "entertainment" ;
+    res:n "1207"^^xsd:integer ;
+    res:MAE "2136.0150152242563"^^xsd:decimal ;
+    res:RMSE "7131.524792112085"^^xsd:decimal ;
+    res:logRMSE "0.38382009744711465"^^xsd:decimal ;
+    res:medianLogError "0.2715546281626051"^^xsd:decimal ;
+    res:signedLogError "0.08627299315363307"^^xsd:decimal ;
+    res:r2OnLogShares "-0.05321206774385012"^^xsd:decimal ;
+    res:medianAbsolutePercentageError "69.43461082275063"^^xsd:decimal ;
+    res:shareOfOverPredictions "74.31648715824359"^^xsd:decimal ;
+    res:shareWithinFactor2 "58.16072908036454"^^xsd:decimal .
+
+res:exec_0437fb4a4cbb_score_2
+    a prov:Entity ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation ;
+    res:model "Log mean" ;
+    res:channel "lifestyle" ;
+    res:n "308"^^xsd:integer ;
+    res:MAE "2912.296339664534"^^xsd:decimal ;
+    res:RMSE "6341.04340611053"^^xsd:decimal ;
+    res:logRMSE "0.43100383579297746"^^xsd:decimal ;
+    res:medianLogError "0.2490680368135081"^^xsd:decimal ;
+    res:signedLogError "-0.13004636225560448"^^xsd:decimal ;
+    res:r2OnLogShares "-0.10015890414643858"^^xsd:decimal ;
+    res:medianAbsolutePercentageError "50.279830121476074"^^xsd:decimal ;
+    res:shareOfOverPredictions "47.4025974025974"^^xsd:decimal ;
+    res:shareWithinFactor2 "61.038961038961034"^^xsd:decimal .
+
+res:exec_0437fb4a4cbb_score_3
+    a prov:Entity ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation ;
+    res:model "Log mean" ;
+    res:channel "other" ;
+    res:n "773"^^xsd:integer ;
+    res:MAE "4845.798915673592"^^xsd:decimal ;
+    res:RMSE "13715.007782973711"^^xsd:decimal ;
+    res:logRMSE "0.506256573689777"^^xsd:decimal ;
+    res:medianLogError "0.28295408790669896"^^xsd:decimal ;
+    res:signedLogError "-0.18481168544530294"^^xsd:decimal ;
+    res:r2OnLogShares "-0.15375575685847664"^^xsd:decimal ;
+    res:medianAbsolutePercentageError "59.92537863427304"^^xsd:decimal ;
+    res:shareOfOverPredictions "43.59637774902975"^^xsd:decimal ;
+    res:shareWithinFactor2 "54.85122897800776"^^xsd:decimal .
+
+res:exec_0437fb4a4cbb_score_4
+    a prov:Entity ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation ;
+    res:model "Log mean" ;
+    res:channel "socmed" ;
+    res:n "325"^^xsd:integer ;
+    res:MAE "1513.043233734022"^^xsd:decimal ;
+    res:RMSE "3372.2819334743012"^^xsd:decimal ;
+    res:logRMSE "0.2962640962066504"^^xsd:decimal ;
+    res:medianLogError "0.17690069545877307"^^xsd:decimal ;
+    res:signedLogError "-0.08307680962775213"^^xsd:decimal ;
+    res:r2OnLogShares "-0.08534314464850667"^^xsd:decimal ;
+    res:medianAbsolutePercentageError "38.71984318905484"^^xsd:decimal ;
+    res:shareOfOverPredictions "46.15384615384615"^^xsd:decimal ;
+    res:shareWithinFactor2 "78.15384615384615"^^xsd:decimal .
+
+res:exec_0437fb4a4cbb_score_5
+    a prov:Entity ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation ;
+    res:model "Log mean" ;
+    res:channel "tech" ;
+    res:n "1004"^^xsd:integer ;
+    res:MAE "1627.0409952481616"^^xsd:decimal ;
+    res:RMSE "4383.261230443871"^^xsd:decimal ;
+    res:logRMSE "0.3103354915061444"^^xsd:decimal ;
+    res:medianLogError "0.17690069545877307"^^xsd:decimal ;
+    res:signedLogError "-0.06330123530593194"^^xsd:decimal ;
+    res:r2OnLogShares "-0.04341278332213494"^^xsd:decimal ;
+    res:medianAbsolutePercentageError "38.71984318905484"^^xsd:decimal ;
+    res:shareOfOverPredictions "50.99601593625498"^^xsd:decimal ;
+    res:shareWithinFactor2 "74.40239043824701"^^xsd:decimal .
+
+res:exec_0437fb4a4cbb_score_6
+    a prov:Entity ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation ;
+    res:model "Log mean" ;
+    res:channel "world" ;
+    res:n "1478"^^xsd:integer ;
+    res:MAE "1450.793851058275"^^xsd:decimal ;
+    res:RMSE "3725.4049569013455"^^xsd:decimal ;
+    res:logRMSE "0.35009493228235133"^^xsd:decimal ;
+    res:medianLogError "0.25608194150639774"^^xsd:decimal ;
+    res:signedLogError "0.10808388651995415"^^xsd:decimal ;
+    res:r2OnLogShares "-0.10535416491746274"^^xsd:decimal ;
+    res:medianAbsolutePercentageError "63.94163285979209"^^xsd:decimal ;
+    res:shareOfOverPredictions "74.69553450608932"^^xsd:decimal ;
+    res:shareWithinFactor2 "64.61434370771313"^^xsd:decimal .
+
+res:exec_0437fb4a4cbb_score_7
+    a prov:Entity ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation ;
+    res:model "Log mean" ;
+    res:channel "ALL" ;
+    res:n "5989"^^xsd:integer ;
+    res:MAE "2194.822542739149"^^xsd:decimal ;
+    res:RMSE "6921.449205631583"^^xsd:decimal ;
+    res:logRMSE "0.37569526572532513"^^xsd:decimal ;
+    res:medianLogError "0.22103931321326487"^^xsd:decimal ;
+    res:signedLogError "-0.0022291483234258796"^^xsd:decimal ;
+    res:r2OnLogShares "-0.00003520641290211124"^^xsd:decimal ;
+    res:medianAbsolutePercentageError "54.916050963557176"^^xsd:decimal ;
+    res:shareOfOverPredictions "61.59625980965102"^^xsd:decimal ;
+    res:shareWithinFactor2 "64.95241275672066"^^xsd:decimal ;
+    res:channelErrorRatio "128.01075238308263"^^xsd:decimal .
+
+res:exec_0437fb4a4cbb_score_8
+    a prov:Entity ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation ;
+    res:model "Median" ;
+    res:channel "bus" ;
+    res:n "894"^^xsd:integer ;
+    res:MAE "1827.5458612975392"^^xsd:decimal ;
+    res:RMSE "5278.438598490213"^^xsd:decimal ;
+    res:logRMSE "0.35415996701739083"^^xsd:decimal ;
+    res:medianLogError "0.18563657696191171"^^xsd:decimal ;
+    res:signedLogError "-0.08419844589792495"^^xsd:decimal ;
+    res:r2OnLogShares "-0.05990691267463566"^^xsd:decimal ;
+    res:medianAbsolutePercentageError "43.376068376068375"^^xsd:decimal ;
+    res:shareOfOverPredictions "46.19686800894854"^^xsd:decimal ;
+    res:shareWithinFactor2 "72.48322147651007"^^xsd:decimal .
+
+res:exec_0437fb4a4cbb_score_9
+    a prov:Entity ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation ;
+    res:model "Median" ;
+    res:channel "entertainment" ;
+    res:n "1207"^^xsd:integer ;
+    res:MAE "2014.9950289975145"^^xsd:decimal ;
+    res:RMSE "7180.156494118574"^^xsd:decimal ;
+    res:logRMSE "0.37405120676772813"^^xsd:decimal ;
+    res:medianLogError "0.21514506332185013"^^xsd:decimal ;
+    res:signedLogError "0.006282310702916677"^^xsd:decimal ;
+    res:r2OnLogShares "-0.00028216245589796074"^^xsd:decimal ;
+    res:medianAbsolutePercentageError "55.44041450777202"^^xsd:decimal ;
+    res:shareOfOverPredictions "64.70588235294117"^^xsd:decimal ;
+    res:shareWithinFactor2 "70.4225352112676"^^xsd:decimal .
+
+res:exec_0437fb4a4cbb_score_10
+    a prov:Entity ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation ;
+    res:model "Median" ;
+    res:channel "lifestyle" ;
+    res:n "308"^^xsd:integer ;
+    res:MAE "2959.224025974026"^^xsd:decimal ;
+    res:RMSE "6458.964182818718"^^xsd:decimal ;
+    res:logRMSE "0.4614843554025521"^^xsd:decimal ;
+    res:medianLogError "0.2384771252473037"^^xsd:decimal ;
+    res:signedLogError "-0.2100370447063209"^^xsd:decimal ;
+    res:r2OnLogShares "-0.2612672328286292"^^xsd:decimal ;
+    res:medianAbsolutePercentageError "51.61290322580645"^^xsd:decimal ;
+    res:shareOfOverPredictions "34.74025974025974"^^xsd:decimal ;
+    res:shareWithinFactor2 "59.41558441558441"^^xsd:decimal .
+
+res:exec_0437fb4a4cbb_score_11
+    a prov:Entity ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation ;
+    res:model "Median" ;
+    res:channel "other" ;
+    res:n "773"^^xsd:integer ;
+    res:MAE "4912.335058214748"^^xsd:decimal ;
+    res:RMSE "13812.575759850302"^^xsd:decimal ;
+    res:logRMSE "0.5406113699972631"^^xsd:decimal ;
+    res:medianLogError "0.2710667722865381"^^xsd:decimal ;
+    res:signedLogError "-0.26480236789601935"^^xsd:decimal ;
+    res:r2OnLogShares "-0.3156576060999585"^^xsd:decimal ;
+    res:medianAbsolutePercentageError "57.14285714285714"^^xsd:decimal ;
+    res:shareOfOverPredictions "33.11772315653299"^^xsd:decimal ;
+    res:shareWithinFactor2 "54.20439844760673"^^xsd:decimal .
+
+res:exec_0437fb4a4cbb_score_12
+    a prov:Entity ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation ;
+    res:model "Median" ;
+    res:channel "socmed" ;
+    res:n "325"^^xsd:integer ;
+    res:MAE "1573.916923076923"^^xsd:decimal ;
+    res:RMSE "3479.730405560841"^^xsd:decimal ;
+    res:logRMSE "0.3278134612488924"^^xsd:decimal ;
+    res:medianLogError "0.16633142176652482"^^xsd:decimal ;
+    res:signedLogError "-0.16306749207846855"^^xsd:decimal ;
+    res:r2OnLogShares "-0.3288090822777747"^^xsd:decimal ;
+    res:medianAbsolutePercentageError "36.36363636363637"^^xsd:decimal ;
+    res:shareOfOverPredictions "30.76923076923077"^^xsd:decimal ;
+    res:shareWithinFactor2 "73.84615384615385"^^xsd:decimal .
+
+res:exec_0437fb4a4cbb_score_13
+    a prov:Entity ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation ;
+    res:model "Median" ;
+    res:channel "tech" ;
+    res:n "1004"^^xsd:integer ;
+    res:MAE "1670.7988047808765"^^xsd:decimal ;
+    res:RMSE "4468.74718488196"^^xsd:decimal ;
+    res:logRMSE "0.3359071963972807"^^xsd:decimal ;
+    res:medianLogError "0.17609125905568135"^^xsd:decimal ;
+    res:signedLogError "-0.14329191775664835"^^xsd:decimal ;
+    res:r2OnLogShares "-0.2224521719500705"^^xsd:decimal ;
+    res:medianAbsolutePercentageError "37.5"^^xsd:decimal ;
+    res:shareOfOverPredictions "33.56573705179283"^^xsd:decimal ;
+    res:shareWithinFactor2 "73.30677290836654"^^xsd:decimal .
+
+res:exec_0437fb4a4cbb_score_14
+    a prov:Entity ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation ;
+    res:model "Median" ;
+    res:channel "world" ;
+    res:n "1478"^^xsd:integer ;
+    res:MAE "1329.3788903924221"^^xsd:decimal ;
+    res:RMSE "3765.6923283471615"^^xsd:decimal ;
+    res:logRMSE "0.33417594647042104"^^xsd:decimal ;
+    res:medianLogError "0.1861966953369083"^^xsd:decimal ;
+    res:signedLogError "0.028093204069237765"^^xsd:decimal ;
+    res:r2OnLogShares "-0.0071175799022848985"^^xsd:decimal ;
+    res:medianAbsolutePercentageError "50.0"^^xsd:decimal ;
+    res:shareOfOverPredictions "63.26116373477673"^^xsd:decimal ;
+    res:shareWithinFactor2 "75.10148849797022"^^xsd:decimal .
+
+res:exec_0437fb4a4cbb_score_15
+    a prov:Entity ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation ;
+    res:model "Median" ;
+    res:channel "ALL" ;
+    res:n "5989"^^xsd:integer ;
+    res:MAE "2158.6956086157957"^^xsd:decimal ;
+    res:RMSE "6987.409711918816"^^xsd:decimal ;
+    res:logRMSE "0.3845803741205516"^^xsd:decimal ;
+    res:medianLogError "0.20296340545598257"^^xsd:decimal ;
+    res:signedLogError "-0.08221983077414227"^^xsd:decimal ;
+    res:r2OnLogShares "-0.04789575262215484"^^xsd:decimal ;
+    res:medianAbsolutePercentageError "50.0"^^xsd:decimal ;
+    res:shareOfOverPredictions "48.90632826849224"^^xsd:decimal ;
+    res:shareWithinFactor2 "69.89480714643513"^^xsd:decimal ;
+    res:channelErrorRatio "133.55450539349832"^^xsd:decimal .
+
+res:exec_0437fb4a4cbb_score_16
+    a prov:Entity ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation ;
+    res:model "Raw mean" ;
+    res:channel "bus" ;
+    res:n "894"^^xsd:integer ;
+    res:MAE "2734.3670602846696"^^xsd:decimal ;
+    res:RMSE "5143.512903391507"^^xsd:decimal ;
+    res:logRMSE "0.4536138844025151"^^xsd:decimal ;
+    res:medianLogError "0.4078198307021381"^^xsd:decimal ;
+    res:signedLogError "0.29567829168981075"^^xsd:decimal ;
+    res:r2OnLogShares "-0.7387673072339112"^^xsd:decimal ;
+    res:medianAbsolutePercentageError "132.32099181843554"^^xsd:decimal ;
+    res:shareOfOverPredictions "84.3400447427293"^^xsd:decimal ;
+    res:shareWithinFactor2 "36.35346756152125"^^xsd:decimal .
+
+res:exec_0437fb4a4cbb_score_17
+    a prov:Entity ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation ;
+    res:model "Raw mean" ;
+    res:channel "entertainment" ;
+    res:n "1207"^^xsd:integer ;
+    res:MAE "3266.9026958956015"^^xsd:decimal ;
+    res:RMSE "7106.692750969241"^^xsd:decimal ;
+    res:logRMSE "0.5375812947204991"^^xsd:decimal ;
+    res:medianLogError "0.5145753114851921"^^xsd:decimal ;
+    res:signedLogError "0.38615904829065234"^^xsd:decimal ;
+    res:r2OnLogShares "-1.0660874597730854"^^xsd:decimal ;
+    res:medianAbsolutePercentageError "227.02075094677147"^^xsd:decimal ;
+    res:shareOfOverPredictions "86.57829328914664"^^xsd:decimal ;
+    res:shareWithinFactor2 "21.541010770505387"^^xsd:decimal .
+
+res:exec_0437fb4a4cbb_score_18
+    a prov:Entity ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation ;
+    res:model "Raw mean" ;
+    res:channel "lifestyle" ;
+    res:n "308"^^xsd:integer ;
+    res:MAE "3260.0561827642737"^^xsd:decimal ;
+    res:RMSE "5919.916556256976"^^xsd:decimal ;
+    res:logRMSE "0.44463217541063904"^^xsd:decimal ;
+    res:medianLogError "0.3574790548600746"^^xsd:decimal ;
+    res:signedLogError "0.1698396928814148"^^xsd:decimal ;
+    res:r2OnLogShares "-0.17083291016521618"^^xsd:decimal ;
+    res:medianAbsolutePercentageError "88.50426415763832"^^xsd:decimal ;
+    res:shareOfOverPredictions "70.12987012987013"^^xsd:decimal ;
+    res:shareWithinFactor2 "41.23376623376623"^^xsd:decimal .
+
+res:exec_0437fb4a4cbb_score_19
+    a prov:Entity ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation ;
+    res:model "Raw mean" ;
+    res:channel "other" ;
+    res:n "773"^^xsd:integer ;
+    res:MAE "5040.693303753621"^^xsd:decimal ;
+    res:RMSE "13265.797391165315"^^xsd:decimal ;
+    res:logRMSE "0.4851623129293173"^^xsd:decimal ;
+    res:medianLogError "0.37987673758773566"^^xsd:decimal ;
+    res:signedLogError "0.11507436969171632"^^xsd:decimal ;
+    res:r2OnLogShares "-0.05961145736896056"^^xsd:decimal ;
+    res:medianAbsolutePercentageError "84.4947057740755"^^xsd:decimal ;
+    res:shareOfOverPredictions "65.84734799482536"^^xsd:decimal ;
+    res:shareWithinFactor2 "39.58602846054334"^^xsd:decimal .
+
+res:exec_0437fb4a4cbb_score_20
+    a prov:Entity ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation ;
+    res:model "Raw mean" ;
+    res:channel "socmed" ;
+    res:n "325"^^xsd:integer ;
+    res:MAE "2123.31374554355"^^xsd:decimal ;
+    res:RMSE "3283.4106973832722"^^xsd:decimal ;
+    res:logRMSE "0.35759880780214487"^^xsd:decimal ;
+    res:medianLogError "0.300695491540111"^^xsd:decimal ;
+    res:signedLogError "0.21680924550926717"^^xsd:decimal ;
+    res:r2OnLogShares "-0.58125221021358"^^xsd:decimal ;
+    res:medianAbsolutePercentageError "85.3174356717776"^^xsd:decimal ;
+    res:shareOfOverPredictions "80.3076923076923"^^xsd:decimal ;
+    res:shareWithinFactor2 "51.07692307692307"^^xsd:decimal .
+
+res:exec_0437fb4a4cbb_score_21
+    a prov:Entity ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation ;
+    res:model "Raw mean" ;
+    res:channel "tech" ;
+    res:n "1004"^^xsd:integer ;
+    res:MAE "2302.6195649472447"^^xsd:decimal ;
+    res:RMSE "4301.203200289879"^^xsd:decimal ;
+    res:logRMSE "0.38506291417327027"^^xsd:decimal ;
+    res:medianLogError "0.3255190752651429"^^xsd:decimal ;
+    res:signedLogError "0.2365848198310873"^^xsd:decimal ;
+    res:r2OnLogShares "-0.6064109162601778"^^xsd:decimal ;
+    res:medianAbsolutePercentageError "99.84601446747146"^^xsd:decimal ;
+    res:shareOfOverPredictions "79.6812749003984"^^xsd:decimal ;
+    res:shareWithinFactor2 "47.70916334661355"^^xsd:decimal .
+
+res:exec_0437fb4a4cbb_score_22
+    a prov:Entity ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation ;
+    res:model "Raw mean" ;
+    res:channel "world" ;
+    res:n "1478"^^xsd:integer ;
+    res:MAE "2672.253147255271"^^xsd:decimal ;
+    res:RMSE "3981.979418502819"^^xsd:decimal ;
+    res:logRMSE "0.5266154274042113"^^xsd:decimal ;
+    res:medianLogError "0.5145753114851921"^^xsd:decimal ;
+    res:signedLogError "0.4079699416569734"^^xsd:decimal ;
+    res:r2OnLogShares "-1.501018815405435"^^xsd:decimal ;
+    res:medianAbsolutePercentageError "199.76902170120718"^^xsd:decimal ;
+    res:shareOfOverPredictions "89.44519621109607"^^xsd:decimal ;
+    res:shareWithinFactor2 "23.00405953991881"^^xsd:decimal .
+
+res:exec_0437fb4a4cbb_score_23
+    a prov:Entity ;
+    prov:wasGeneratedBy res:exec_0437fb4a4cbb_06_modelEvaluation ;
+    res:model "Raw mean" ;
+    res:channel "ALL" ;
+    res:n "5989"^^xsd:integer ;
+    res:MAE "3045.537835379096"^^xsd:decimal ;
+    res:RMSE "6800.255319660388"^^xsd:decimal ;
+    res:logRMSE "0.4793136736626768"^^xsd:decimal ;
+    res:medianLogError "0.41715985695628177"^^xsd:decimal ;
+    res:signedLogError "0.29765690681359336"^^xsd:decimal ;
+    res:r2OnLogShares "-0.6277341757381834"^^xsd:decimal ;
+    res:medianAbsolutePercentageError "139.81521736096573"^^xsd:decimal ;
+    res:shareOfOverPredictions "81.93354483219235"^^xsd:decimal ;
+    res:shareWithinFactor2 "33.44464852229086"^^xsd:decimal ;
+    res:channelErrorRatio "123.35206825500457"^^xsd:decimal .
+
