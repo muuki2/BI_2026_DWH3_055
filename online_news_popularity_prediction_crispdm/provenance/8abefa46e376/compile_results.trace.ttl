@@ -1,0 +1,137 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr055/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:exec_8abefa46e376_compile_results
+    a prov:Activity ;
+    rdfs:label "Compile results"@en ;
+    prov:startedAtTime "2026-12-28T13:30:28+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-28T13:30:28+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "0.078125"^^xsd:decimal ;
+    prov:used res:exec_8abefa46e376_rawData, res:exec_8abefa46e376_dataProfile, res:exec_8abefa46e376_cleanData, res:exec_8abefa46e376_testData, res:exec_8abefa46e376_featureData, res:exec_8abefa46e376_sharesPredictionModel, res:exec_8abefa46e376_predictionResults ;
+    prov:wasAssociatedWith res:student_b, res:exec_8abefa46e376_environment ;
+    rdfs:comment "phase: -; status: ok"@en ;
+    sc:codeRepository <https://github.com/muuki2/BI_2026_DWH3_055> ;
+    sc:license <https://spdx.org/licenses/MIT> ;
+    res:partition "validation" ;
+    res:primary "Log mean" ;
+    res:qualityDenominator "37401"^^xsd:integer ;
+    rdfs:comment "Quality covers all retained rows. It measures post-cleaning validity separately from coverage."@en ;
+    res:retainedPercent "94.34214509131269"^^xsd:decimal ;
+    rdfs:comment "validation only, Log mean. Uplift unobserved. Randomize editorial teams to assisted vs usual workflow and compare mean 30-day shares per article with uncertainty against +10%."@en .
+
+res:exec_8abefa46e376_channelErrorRatio_value
+    a qudt:QuantityValue ;
+    qudt:numericValue "128.01075238308263"^^xsd:decimal ;
+    qudt:unit unit:PERCENT .
+
+res:exec_8abefa46e376_channelErrorRatio_result
+    a prov:Entity, beam:EvaluationResult ;
+    rdfs:label "Channel error ratio result"@en ;
+    rdfs:comment "Threshold <= 150 PERCENT met"@en ;
+    beam:evaluatedAgainst res:comparableErrorAcrossChannels ;
+    prov:wasGeneratedBy res:exec_8abefa46e376_compile_results ;
+    beam:measuredValue res:exec_8abefa46e376_channelErrorRatio_value ;
+    beam:meetsSuccessCriteria "true"^^xsd:boolean ;
+    prov:generatedAtTime "2026-12-28T13:30:28+01:00"^^xsd:dateTime .
+
+res:exec_8abefa46e376_dataQualityScore_value
+    a qudt:QuantityValue ;
+    qudt:numericValue "100.0"^^xsd:decimal ;
+    qudt:unit unit:PERCENT .
+
+res:exec_8abefa46e376_dataQualityScore_result
+    a prov:Entity, beam:EvaluationResult ;
+    rdfs:label "Data quality score result"@en ;
+    rdfs:comment "Threshold >= 95 PERCENT met"@en ;
+    beam:evaluatedAgainst res:enoughPlausibleRowsToTrustTraining ;
+    prov:wasGeneratedBy res:exec_8abefa46e376_compile_results ;
+    beam:measuredValue res:exec_8abefa46e376_dataQualityScore_value ;
+    beam:meetsSuccessCriteria "true"^^xsd:boolean ;
+    prov:generatedAtTime "2026-12-28T13:30:28+01:00"^^xsd:dateTime .
+
+res:exec_8abefa46e376_medianAbsolutePercentageError_value
+    a qudt:QuantityValue ;
+    qudt:numericValue "54.916050963557176"^^xsd:decimal ;
+    qudt:unit unit:PERCENT .
+
+res:exec_8abefa46e376_medianAbsolutePercentageError_result
+    a prov:Entity, beam:EvaluationResult ;
+    rdfs:label "Median absolute percentage error result"@en ;
+    rdfs:comment "Threshold <= 60 PERCENT met"@en ;
+    beam:evaluatedAgainst res:robustOnTypicalArticles ;
+    prov:wasGeneratedBy res:exec_8abefa46e376_compile_results ;
+    beam:measuredValue res:exec_8abefa46e376_medianAbsolutePercentageError_value ;
+    beam:meetsSuccessCriteria "true"^^xsd:boolean ;
+    prov:generatedAtTime "2026-12-28T13:30:28+01:00"^^xsd:dateTime .
+
+res:exec_8abefa46e376_predictionTimePerArticle_value
+    a qudt:QuantityValue ;
+    qudt:numericValue "0.02459400042425841"^^xsd:decimal ;
+    qudt:unit unit:MilliSEC .
+
+res:exec_8abefa46e376_predictionTimePerArticle_result
+    a prov:Entity, beam:EvaluationResult ;
+    rdfs:label "Prediction time per article result"@en ;
+    rdfs:comment "Threshold < 10 MilliSEC met"@en ;
+    beam:evaluatedAgainst res:fastEnoughForTheEditorialDashboard ;
+    prov:wasGeneratedBy res:exec_8abefa46e376_compile_results ;
+    beam:measuredValue res:exec_8abefa46e376_predictionTimePerArticle_value ;
+    beam:meetsSuccessCriteria "true"^^xsd:boolean ;
+    prov:generatedAtTime "2026-12-28T13:30:28+01:00"^^xsd:dateTime .
+
+res:exec_8abefa46e376_r2OnLogShares_value
+    a qudt:QuantityValue ;
+    qudt:numericValue "-0.00003520641290211124"^^xsd:decimal ;
+    qudt:unit unit:UNITLESS .
+
+res:exec_8abefa46e376_r2OnLogShares_result
+    a prov:Entity, beam:EvaluationResult ;
+    rdfs:label "R2 on log shares result"@en ;
+    rdfs:comment "Threshold >= 0.1 UNITLESS NOT met"@en ;
+    beam:evaluatedAgainst res:clearlyBetterThanTheMeanBaseline ;
+    prov:wasGeneratedBy res:exec_8abefa46e376_compile_results ;
+    beam:measuredValue res:exec_8abefa46e376_r2OnLogShares_value ;
+    beam:meetsSuccessCriteria "false"^^xsd:boolean ;
+    prov:generatedAtTime "2026-12-28T13:30:28+01:00"^^xsd:dateTime .
+
+res:exec_8abefa46e376_shareOfOverPredictions_value
+    a qudt:QuantityValue ;
+    qudt:numericValue "61.59625980965102"^^xsd:decimal ;
+    qudt:unit unit:PERCENT .
+
+res:exec_8abefa46e376_shareOfOverPredictions_result
+    a prov:Entity, beam:EvaluationResult ;
+    rdfs:label "Share of over predictions result"@en ;
+    rdfs:comment "Threshold > 40 and < 60 PERCENT NOT met"@en ;
+    beam:evaluatedAgainst res:noSystematicOverOrUnderPrediction ;
+    prov:wasGeneratedBy res:exec_8abefa46e376_compile_results ;
+    beam:measuredValue res:exec_8abefa46e376_shareOfOverPredictions_value ;
+    beam:meetsSuccessCriteria "false"^^xsd:boolean ;
+    prov:generatedAtTime "2026-12-28T13:30:28+01:00"^^xsd:dateTime .
+
+res:exec_8abefa46e376_shareWithinFactor2_value
+    a qudt:QuantityValue ;
+    qudt:numericValue "64.95241275672066"^^xsd:decimal ;
+    qudt:unit unit:PERCENT .
+
+res:exec_8abefa46e376_shareWithinFactor2_result
+    a prov:Entity, beam:EvaluationResult ;
+    rdfs:label "Share within factor 2 result"@en ;
+    rdfs:comment "Threshold >= 50 PERCENT met"@en ;
+    beam:evaluatedAgainst res:withinFactor2ForAtLeastHalfOfTheArticles ;
+    prov:wasGeneratedBy res:exec_8abefa46e376_compile_results ;
+    beam:measuredValue res:exec_8abefa46e376_shareWithinFactor2_value ;
+    beam:meetsSuccessCriteria "true"^^xsd:boolean ;
+    prov:generatedAtTime "2026-12-28T13:30:28+01:00"^^xsd:dateTime .
+

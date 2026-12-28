@@ -4,6 +4,17 @@ Julia Bogdani (12402398) • Murat Kolic (12551216, A) • 11 January 2027
 
 ## Reproduction
 
+Audit run `8abefa46e376` uses notebook commit `440745b`. From the repository root, after obtaining the checksum-verified CSV via the notebook, run both checks with assertions enabled.
+
+```sh
+python verify_evaluation.py 8abefa46e376
+python audit_validation.py 8abefa46e376
+```
+
+The second script independently derives the calendar boundaries and recomputes the 24 validation rows. It requires the untracked CSV under the notebook's OnlineNewsPopularity directory. The first script also tests stale state and a synthetic final fit. These checks assume the current baseline protocol and group 055, so extend them for the final model. The archived validation trace is local only. Use a fresh kernel and a new run ID for the final execution. Never switch the test flag interactively after fitting.
+
+The drawing specifies final inference. During validation, Evaluation substitutes Clean Data and Feature Data for Test Data in its execution trace. The history of whole-dataset exploration, cleaning, profiling and quality checks includes the future holdout. No holdout predictions entered model comparison. The data are not a blind external sample. Avoid changing predictors based on full-data correlations. Treat LDA features as provisional until their training corpus is known. Run an exclusion sensitivity analysis on development data only. Warm latency covers prediction and inverse transformation on 100 evenly spaced articles and excludes feature preparation and dashboard overhead.
+
 Run the project notebook from online_news_popularity_prediction_crispdm in a clean bi_analytics kernel through **Metrics and execution bundle**. For local checks set BEAM_TRIPLESTORE=off before starting Jupyter. The submitted run still needs course synchronization. The report cell is deliberately outside this check. Use the repository requirements and the bundle's software versions. Run `python verify_evaluation.py RUN_ID` from the repository root against a baseline run. It executes the test branch on synthetic observations only and checks the stored validation graph and CSV. Each run has its own scores.csv and evaluation.png. Timing varies with hardware and load.
 
 ## Handoff for 4a–g and 5a

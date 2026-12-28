@@ -49,7 +49,10 @@ with TemporaryDirectory() as temp:
     final_test = True
     test_data["shares"] *= 1.1
     exec(block(28))
-    assert len(train) == 20 and np.isclose(summary.loc["Selected","MAE"], 27.775)
+    # Synthetic outcomes are 10% above 10, 100, 1000 and 10000.
+    assert len(train) == 20
+    np.testing.assert_allclose(predictions["Selected"], [10, 100, 1000, 10000])
+    assert np.isclose(summary.loc["Selected","MAE"], np.mean([1,10,100,1000]))
     a = scores(np.array([10.,20.,30.]), np.array([5.,40.,30.]))
     assert a["shareWithinFactor2"] == 100 and np.isclose(a["shareOfOverPredictions"],100/3)
     assert a["medianAbsolutePercentageError"] == 50
