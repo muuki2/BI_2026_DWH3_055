@@ -39,8 +39,17 @@ with TemporaryDirectory() as temp:
     else:
         raise AssertionError("Test gate failed")
     exec(block(25).replace("final_test = False","final_test = True").replace("selected_estimator = None","selected_estimator = LinearRegression()"))
+    final_test = False
+    try:
+        exec(block(28))
+    except RuntimeError as error:
+        assert "Training state" in str(error)
+    else:
+        raise AssertionError("Stale split accepted")
+    final_test = True
+    test_data["shares"] *= 1.1
     exec(block(28))
-    assert len(train) == 20 and summary.loc["Selected","MAE"] < 1e-9
+    assert len(train) == 20 and np.isclose(summary.loc["Selected","MAE"], 27.775)
     a = scores(np.array([10.,20.,30.]), np.array([5.,40.,30.]))
     assert a["shareWithinFactor2"] == 100 and np.isclose(a["shareOfOverPredictions"],100/3)
     assert a["medianAbsolutePercentageError"] == 50
