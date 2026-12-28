@@ -1,0 +1,32 @@
+@prefix beam: <http://w3id.org/beam/core#> .
+@prefix bi: <http://w3id.org/beam/ext-bi#> .
+@prefix cr: <http://mlcommons.org/croissant/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix res: <http://tuwien.ac.at/194-01/bi2026/gr055/> .
+@prefix sc: <https://schema.org/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+res:exec_840947ec63e7_07_resultVisualisation
+    a prov:Activity, pplan:Activity ;
+    rdfs:label "Result Visualisation"@en ;
+    pplan:correspondsToStep res:resultVisualisation ;
+    prov:startedAtTime "2026-12-28T12:59:02+01:00"^^xsd:dateTime ;
+    prov:endedAtTime "2026-12-28T12:59:03+01:00"^^xsd:dateTime ;
+    beam:cpuSeconds "0.875"^^xsd:decimal ;
+    prov:used res:exec_840947ec63e7_predictionResults ;
+    prov:wasAssociatedWith res:student_b, res:exec_840947ec63e7_environment ;
+    rdfs:comment "phase: deployment; status: ok"@en ;
+    sc:codeRepository <https://github.com/muuki2/BI_2026_DWH3_055> ;
+    sc:license <https://spdx.org/licenses/MIT> ;
+    res:partition "validation" ;
+    rdfs:comment "Lowest log RMSE among displayed methods: Log mean. Inspect other and large negative errors on viral articles before deployment."@en ;
+    rdfs:comment "Keep in shadow mode. Section 1 and 2 risks include feedback loops, clickbait and lost visibility for small channels. Retain editor veto and log overrides. Never automatically reject stories."@en ;
+    rdfs:comment "Review weekly after labels mature. Pause on schema failure, ratio above 150%, factor-two coverage below 50% or overprediction outside (40,60)%. Investigate mix and drift before revalidation. Never infer uplift from predictions."@en ;
+    rdfs:comment "Git, CSV hash, split and settings support replay. Timing depends on hardware. Unequal exposure at crawl time and unknown upstream feature fitting limit transportability."@en .
+
